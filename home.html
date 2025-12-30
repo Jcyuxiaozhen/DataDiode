@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据二极管系统 - 系统状态</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <script src="JS/chart.min.js"></script>
+    <script src="JS/logout.js"></script>
+    <!-- <script>
+        // 检查 Chart.js 是否加载成功，如果失败则尝试备用 CDN
+        window.addEventListener('load', function() {
+            if (typeof Chart === 'undefined') {
+                console.warn('主 Chart.js CDN 加载失败，尝试备用 CDN...');
+                var script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js';
+                script.onerror = function() {
+                    console.error('备用 Chart.js CDN 也加载失败，请检查网络连接');
+                    // 可以在这里添加更多备用方案或显示错误信息
+                };
+                document.head.appendChild(script);
+            }
+        });
+    </script> -->
+    <style>
+        .top-header {
+            background: linear-gradient(to right, #212830, #212830);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            margin-right: 15px;
+            height: 48px;
+        }
+
+        .system-name {
+            font-size: 40px;
+            position: relative;
+            padding-left: 15px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+        }
+
+        .system-name::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 40px;
+            /* 调整这个值来控制边框高度 */
+            width: 1px;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .current-time {
+            margin-right: 20px;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 4px;
+            width: 180px;
+            text-align: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info i {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 15px;
+            transition: background 0.3s;
+            width: 68px;
+            height: 31px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* 顶部导航菜单 */
+        .top-nav {
+            background: #34495e;
+            display: flex;
+            padding: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            padding: 14px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-item:hover {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .nav-item.active {
+            background: #3498db;
+            color: white;
+            border-bottom-color: #1a6a9e;
+        }
+
+        .nav-item i {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .main-container {
+            flex: 1;
+            padding: 0px;
+        }
+
+        .audit-header {
+            background-color: #2c3e50;
+            color: white;
+            font-weight: 600;
+            border-radius: 8px 8px 0 0 !important;
+            padding: 12px 20px;
+            width: 100%;
+            margin-top: 0px;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 6px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            min-height: 400px;
+        }
+
+        .module-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        /* 第一行：系统信息和资源使用率 */
+        .row-1 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* 第二行：接口状态 */
+        .row-2 {
+            margin-bottom: 20px;
+        }
+
+        /* 第三行：流量监控 */
+        .row-3 {
+            margin-bottom: 20px;
+        }
+
+        .status-card {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-header {
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h2 {
+            font-size: 18px;
+            color: #2c3e50;
+        }
+
+        .card-content {
+            color: #7f8c8d;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table tr {
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-table td {
+            padding: 10px 5px;
+        }
+
+        .info-table td:first-child {
+            font-weight: 500;
+            color: #2c3e50;
+            width: 40%;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-online {
+            background-color: #2ecc71;
+        }
+
+        .status-offline {
+            background-color: #e74c3c;
+        }
+
+        .status-warning {
+            background-color: #f39c12;
+        }
+
+        .progress-container {
+            margin: 15px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+
+        .progress-bar {
+            height: 12px;
+            background-color: #f0f0f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+
+        .cpu-progress {
+            background: linear-gradient(90deg, #52c41a, #87d068);
+        }
+
+        .memory-progress {
+            background: linear-gradient(90deg, #1890ff, #69c0ff);
+        }
+
+        .ssd-progress {
+            background: linear-gradient(90deg, #722ed1, #b37feb);
+        }
+
+        .sd-progress {
+            background: linear-gradient(90deg, #fa8c16, #ffc069);
+        }
+
+        .progress-fill.warning {
+            background: linear-gradient(90deg, #faad14, #ffc53d);
+        }
+
+        .progress-fill.danger {
+            background: linear-gradient(90deg, #f5222d, #ff7875);
+        }
+
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: #7f8c8d;
+            font-size: 14px;
+            background: white;
+            border-top: 1px solid #eee;
+        }
+
+        @media (max-width: 1200px) {
+            .interface-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .top-nav {
+                flex-wrap: wrap;
+            }
+
+            .nav-item {
+                padding: 12px 15px;
+                flex: 1 0 33.33%;
+            }
+
+            .nav-item i {
+                margin-right: 5px;
+            }
+
+            .row-1 {
+                grid-template-columns: 1fr;
+            }
+
+            .interface-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 10px;
+            }
+
+            .header-left,
+            .header-right {
+                width: 100%;
+                justify-content: center;
+                margin: 5px 0;
+            }
+
+            .nav-item {
+                flex: 1 0 50%;
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .nav-item i {
+                font-size: 14px;
+            }
+
+            .interface-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            /* padding-bottom: 15px; */
+            /* border-bottom: 1px solid #ddd; */
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 28px;
+        }
+
+        .mode-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .mode-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stats-box {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-card.critical {
+            border-left: 4px solid #e74c3c;
+        }
+
+        .stat-card.warning {
+            border-left: 4px solid #f39c12;
+        }
+
+        .stat-card.info {
+            border-left: 4px solid #3498db;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #F8FAFF;
+            color: #333;
+            padding: 15px;
+            text-align: left;
+            font-weight: 500;
+            border-bottom: 1px solid #ddd;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f7fd;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-link {
+            color: #2ecc71;
+        }
+
+        .status-down {
+            color: #e74c3c;
+        }
+
+        .traffic {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+        }
+
+        .in-traffic {
+            color: #3498db;
+        }
+
+        .out-traffic {
+            color: #9b59b6;
+        }
+
+        .last-updated {
+            text-align: right;
+            padding: 10px 15px;
+            color: #7f8c8d;
+            font-size: 13px;
+            background-color: #f9f9f9;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            th,
+            td {
+                padding: 10px;
+            }
+
+        }
+    </style>
+    <style>
+        .single-port,
+        .dual-port {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .port-icon {
+            font-size: 24px;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            height: 320px;
+            /* 减小图表容器高度 */
+        }
+
+        .chart-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+
+<body onload="loadSystemInfo(); waitForChartJS();">
+    <script>
+        // 等待 Chart.js 库加载完成
+        function waitForChartJS() {
+            if (typeof Chart !== 'undefined') {
+                // Chart.js 已加载，可以安全调用图表函数
+                loadEventChart();
+                loadAlertChart();
+            } else {
+                // Chart.js 还未加载，等待 100ms 后重试
+                setTimeout(waitForChartJS, 100);
+            }
+        }
+    </script>
+    <div class="top-header">
+        <div class="header-left">
+            <div class="logo"><img src="./pic/log.png" alt="CRSC"></div>
+            <div class="system-name">数据二极管</div>
+        </div>
+        <div class="header-right">
+            <div class="current-time" id="current-time">2025-09-05 17:00:29</div>
+            <div class="user-info">
+                <i class="fas fa-user"></i>
+                <span>管理员 (admin123)</span>
+            </div>
+            <button class="logout-btn" onclick="location.href='index.html'"
+                style="width: 78px; height: 31px; font-size: 14px;">
+                <i class="fas fa-sign-out-alt"></i> 退出
+            </button>
+        </div>
+    </div>
+
+    <!-- 顶部导航菜单 -->
+    <div class="top-nav">
+        <a href="home.html" class="nav-item">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>首页</span>
+        </a>
+        <a href="config.html" class="nav-item">
+            <i class="fas fa-cog"></i>
+            <span>配置管理</span>
+        </a>
+        <a href="alert.html" class="nav-item">
+            <i class="fas fa-bell"></i>
+            <span>告警管理</span>
+        </a>
+        <a href="audit.html" class="nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            <span>日志审计</span>
+        </a>
+        <a href="admin.html" class="nav-item">
+            <i class="fas fa-user-shield"></i>
+            <span>系统管理</span>
+        </a>
+    </div>
+
+    <div class="main-container">
+        <div class="content-area">
+            <h1 class="audit-header">系统状态总览</h1>
+
+            <!-- 第一行：系统信息和资源使用率 -->
+            <div class="row-1">
+                <!-- 系统信息卡片 -->
+                <div class="status-card">
+                    <div class="card-header">
+                        <h2>系统信息</h2>
+                    </div>
+                    <div class="card-content">
+
+
+                        <table class="info-table">
+                            <tr>
+                                <td>系统版本</td>
+                                <td id="systemVersion">加载中...</td>
+                            </tr>
+                            <tr>
+                                <td>系统运行时间</td>
+                                <td id="systemUptime">加载中...</td>
+                            </tr>
+                            <tr>
+                                <td>设备运行状态</td>
+                                <td id="deviceStatus">
+                                    <span class="status-indicator status-online"></span>
+                                    加载中...
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>工作模式</td>
+                                <td id="operationMode">
+                                    <span id="modeLoadingText">加载中...</span>
+
+                                    <div class="single-port" id="singlePortDisplay" style="display:none;">
+                                        <span class="port-icon">🔌</span>
+                                        <span>单端口模式运行中</span>
+                                    </div>
+
+                                    <div class="dual-port" id="dualPortDisplay" style="display:none;">
+                                        <span class="port-icon">🔌🔌</span>
+                                        <span>双端口模式运行中</span>
+                                    </div>
+
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+
+                <!-- 资源使用率卡片 -->
+                <div class="status-card">
+                    <div class="card-header">
+                        <h2>系统资源使用率</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>CPU使用率</span>
+                                <span id="cpuUsageText">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="cpuUsageBar" class="progress-fill cpu-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>内存使用率</span>
+                                <span id="memoryUsageText">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="memoryUsageBar" class="progress-fill memory-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>SSD存储使用率</span>
+                                <span id="ssdUsageText">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="ssdUsageBar" class="progress-fill ssd-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>SD卡存储使用率</span>
+                                <span id="sdUsageText">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="sdUsageBar" class="progress-fill sd-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-container">
+                <header>
+                    <h1 class="audit-header">告警信息 </h1>
+
+                </header>
+
+                <div class="chart-container">
+                    <h2 class="chart-title">告警级别分布</h2>
+                    <canvas id="alertChart"></canvas>
+                </div>
+
+                <!-- 统计信息 -->
+                <div class="main-container">
+                    <header>
+                        <h1 class="audit-header"> 事件统计 </h1>
+                    </header>
+
+                    <div class="chart-container">
+                        <h2 class="chart-title">事件类型分布</h2>
+                        <canvas id="eventChart"></canvas>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+            <!-- 网卡状态监控面板 -->
+
+
+            <div class="main-container">
+                <header>
+
+                    <h1 class="audit-header">网卡状态监控面板 </h1>
+                    <!--div class="mode-selector">
+                <div class="mode-option">
+                    <input type="radio" id="single-mode" name="network-mode" value="single"  id="singlePortMode"  checked>
+                    <label for="single-mode">单端口模式</label>
+                </div>
+                <div class="mode-option">
+                    <input type="radio" id="dual-mode" name="network-mode" value="dual" id="dualPortMode" >
+                    <label for="dual-mode">双端口模式</label>
+                </div>
+            </div-->
+                </header>
+                <div class="stats-box">
+                    <div id="networkInterfaceContainer">
+                        <p>加载网卡状态中...</p>
+                    </div>
+                </div>
+                <!--div class="stats-box">
+            <table id="interface-table">
+                <!-- 表格内容将通过JavaScript动态生成 >
+            </table>
+            <div class="last-updated">
+                最后更新: <span id="update-time">--:--:--</span>
+            </div>
+        </div-->
+            </div>
+
+
+            <div class="footer">
+                <p>© 北京全路通信信号研究设计院集团有限公司 | <a href="#">版权所有</a> </p>
+            </div>
+            <script>
+                // 系统信息获取和更新函数
+                function loadSystemInfo() {
+                    fetch('/cgi-bin/system_info.cgi')
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error('网络响应不正常');
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            updateSystemInfo(data);
+                            updateNetworkInterfaces(data);
+                        })
+                        .catch(error => {
+                            console.error('获取系统信息失败:', error);
+                            // showErrorState();
+                        });
+                }
+
+
+                function updateSystemInfo(data) {
+                    //	alert(data.system_version);
+                    // 更新系统版本
+                    const systemVersionElement = document.getElementById('systemVersion');
+                    if (data.system_version) {
+                        systemVersionElement.textContent = data.system_version;
+                        systemVersionElement.style.color = ''; // 重置颜色
+                    }
+
+                    // 更新系统运行时间
+                    const systemUptimeElement = document.getElementById('systemUptime');
+                    if (data.system_uptime) {
+                        systemUptimeElement.textContent = data.system_uptime;
+                        systemUptimeElement.style.color = ''; // 重置颜色
+                    }
+
+                    // 更新设备运行状态
+                    const deviceStatusElement = document.getElementById('deviceStatus');
+                    const statusIndicator = deviceStatusElement.querySelector('.status-indicator');
+
+                    if (data.device_status === '正常') {
+                        deviceStatusElement.innerHTML = '<span class="status-indicator status-online"></span>正常';
+                        statusIndicator.className = 'status-indicator status-online';
+                    } else {
+                        //alert("Err 11");
+                        deviceStatusElement.innerHTML = '<span class="status-indicator status-offline"></span>异常';
+                        statusIndicator.className = 'status-indicator status-offline';
+                        deviceStatusElement.style.color = 'red'; // 异常时报红
+                    }
+
+                    // 更新工作模式显示
+                    updateOperationMode(data.operation_mode);
+
+                    // 更新资源利用率
+                    updateResourceUsage(data);
+                }
+
+                function updateOperationMode(mode) {
+                    const operationModeElement = document.getElementById('operationMode');
+                    const singlePortDisplay = document.getElementById('singlePortDisplay');
+                    const dualPortDisplay = document.getElementById('dualPortDisplay');
+
+                    // 先隐藏所有模式显示
+                    // singlePortDisplay.style.display =  'none';
+                    // dualPortDisplay.style.display = 'none';
+
+                    // 清除加载文本
+                    operationModeElement.textContent = '';
+
+                    if (mode === 'single') {
+                        // alert( '123');
+
+                        singlePortDisplay.style.display = 'block';
+                        operationModeElement.appendChild(singlePortDisplay);
+                    } else if (mode === 'dual') {
+                        dualPortDisplay.style.display = 'block';
+                        operationModeElement.appendChild(dualPortDisplay);
+                    } else {
+                        // 未知模式或获取失败
+                        alert("Err 22");
+                        operationModeElement.textContent = mode || '未知模式';
+                        operationModeElement.style.color = 'orange';
+                    }
+                }
+
+
+                function updateResourceUsage(data) {
+                    // 更新CPU使用率
+                    updateUsageBar('cpuUsageBar', 'cpuUsageText', data.cpu_usage);
+
+                    // 更新内存使用率
+                    updateUsageBar('memoryUsageBar', 'memoryUsageText', data.memory_usage);
+
+                    // 更新SSD使用率
+                    updateUsageBar('ssdUsageBar', 'ssdUsageText', data.ssd_usage);
+
+                    // 更新SD卡使用率
+                    updateUsageBar('sdUsageBar', 'sdUsageText', data.sd_usage);
+
+                    // 添加告警检查
+                    checkAndSendAlert(data);
+                }
+                // 添加全局变量记录告警状态和时间
+                let sentAlerts = new Set();
+                let alertTimers = {}; // 记录各种告警的开始时间
+
+                function checkAndSendAlert(data) {
+                    const cpuUsage = parseInt(data.cpu_usage) || 0;
+                    const memoryUsage = parseInt(data.memory_usage) || 0;
+                    const ssdUsage = parseInt(data.ssd_usage) || 0;
+                    const sdUsage = parseInt(data.sd_usage) || 0;
+
+                    // 设置告警阈值
+                    const CPU_THRESHOLD = 90;    // CPU使用率超过90%告警
+                    const MEMORY_THRESHOLD = 85; // 内存使用率超过85%告警
+                    const DISK_THRESHOLD = 90;   // 磁盘使用率超过90%告警
+                    const ALERT_DURATION = 5 * 60 * 1000; // 1000  
+
+                    const now = Date.now();
+
+                    // 检查CPU使用率
+                    if (cpuUsage > CPU_THRESHOLD) {
+                        if (!alertTimers.cpu_high) {
+                            // 第一次超过阈值，记录开始时间
+                            alertTimers.cpu_high = now;
+                            console.log(`CPU使用率超过${CPU_THRESHOLD}%，开始计时...`);
+                        } else if (now - alertTimers.cpu_high >= ALERT_DURATION && !sentAlerts.has('cpu_high')) {
+                            // 持续5分钟且未发送过告警
+                            const duration = Math.floor((now - alertTimers.cpu_high) / 60000); // 转换为分钟
+                            sendAlert('CPU利用率告警', `CPU利用率高于${CPU_THRESHOLD}%，持续时间超过${duration}分钟`, 'critical', '阈值告警');
+                             console.log(`告警触发`);
+                            sentAlerts.add('cpu_high');
+                            // 30分钟后允许再次发送
+                            // setTimeout(() => {
+                            //     sentAlerts.delete('cpu_high');
+                            //     alertTimers.cpu_high = null;
+                            // }, 30 * 60 * 1000);
+                        }
+                    } else {
+                        // 使用率降下来了，重置计时器
+                        if (alertTimers.cpu_high) {
+                            console.log('CPU使用率已降下来，重置计时器');
+                            alertTimers.cpu_high = null;
+                        }
+                    }
+
+                    // 检查内存使用率
+                    if (memoryUsage > MEMORY_THRESHOLD) {
+                        if (!alertTimers.memory_high) {
+                            alertTimers.memory_high = now;
+                            console.log(`内存使用率超过${MEMORY_THRESHOLD}%，开始计时...`);
+                        } else if (now - alertTimers.memory_high >= ALERT_DURATION && !sentAlerts.has('memory_high')) {
+                            const duration = Math.floor((now - alertTimers.memory_high) / 60000);
+                            sendAlert('内存利用率告警', `内存利用率高于${MEMORY_THRESHOLD}%，持续时间超过${duration}分钟`, 'medium', '阈值告警');
+                            sentAlerts.add('memory_high');
+                            setTimeout(() => {
+                                sentAlerts.delete('memory_high');
+                                alertTimers.memory_high = null;
+                            }, 30 * 60 * 1000);
+                        }
+                    } else {
+                        if (alertTimers.memory_high) {
+                            console.log('内存使用率已降下来，重置计时器');
+                            alertTimers.memory_high = null;
+                        }
+                    }
+
+                    // 检查SSD使用率
+                    if (ssdUsage > DISK_THRESHOLD) {
+                        if (!alertTimers.ssd_high) {
+                            alertTimers.ssd_high = now;
+                            console.log(`SSD使用率超过${DISK_THRESHOLD}%，开始计时...`);
+                        } else if (now - alertTimers.ssd_high >= ALERT_DURATION && !sentAlerts.has('ssd_high')) {
+                            const duration = Math.floor((now - alertTimers.ssd_high) / 60000);
+                            sendAlert('磁盘使用容量告警', `SSD利用率高于${DISK_THRESHOLD}%，持续时间超过${duration}分钟`, 'medium', '阈值告警');
+                            sentAlerts.add('ssd_high');
+                            setTimeout(() => {
+                                sentAlerts.delete('ssd_high');
+                                alertTimers.ssd_high = null;
+                            }, 30 * 60 * 1000);
+                        }
+                    } else {
+                        if (alertTimers.ssd_high) {
+                            console.log('SSD使用率已降下来，重置计时器');
+                            alertTimers.ssd_high = null;
+                        }
+                    }
+
+                    // 检查SD卡使用率
+                    if (sdUsage > DISK_THRESHOLD) {
+                        if (!alertTimers.sd_high) {
+                            alertTimers.sd_high = now;
+                            console.log(`SD卡使用率超过${DISK_THRESHOLD}%，开始计时...`);
+                        } else if (now - alertTimers.sd_high >= ALERT_DURATION && !sentAlerts.has('sd_high')) {
+                            const duration = Math.floor((now - alertTimers.sd_high) / 60000);
+                            sendAlert('磁盘使用容量告警', `SD卡利用率高于${DISK_THRESHOLD}%，持续时间超过${duration}分钟`, 'medium', '阈值告警');
+                            sentAlerts.add('sd_high');
+                            setTimeout(() => {
+                                sentAlerts.delete('sd_high');
+                                alertTimers.sd_high = null;
+                            }, 30 * 60 * 1000);
+                        }
+                    } else {
+                        if (alertTimers.sd_high) {
+                            console.log('SD卡使用率已降下来，重置计时器');
+                            alertTimers.sd_high = null;
+                        }
+                    }
+                }
+
+                // 风险等级转换函数
+                function getRiskLevelText(riskLevel) {
+                    const riskLevelMap = {
+                        'critical': '严重告警',
+                        'medium': '中等警告',
+                        'low': '一般警告'
+                    };
+                    return riskLevelMap[riskLevel] || riskLevel;
+                }
+
+                // 日志记录函数（平台日志接口）
+                function logAttempt(module, username, success, message) {
+                    const logData = {
+                        command: 'write_log',
+                        username: username || localStorage.getItem('username') || 'system',
+                        device_type: 'ISM',
+                        module: module,
+                        log_type: 'OPERLOG(1)',
+                        content: message,
+                        result: success ? 'success' : 'failure',
+                        pri: 10
+                    };
+
+                    // 发送日志到平台日志接口
+                    fetch('/cgi-bin/F_writelog.cgi', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(logData)
+                    })
+                    .then(response => {
+                        if (response.ok) {
+                            console.log('平台日志写入成功');
+                        } else {
+                            console.warn('平台日志写入失败');
+                        }
+                    })
+                    .catch(error => {
+                        console.warn('平台日志写入异常:', error);
+                    });
+                }
+
+                function sendAlert(title, content, riskLevel, riskType) {
+                    const now = new Date();
+                    const occurTime = now.getFullYear() + '-' +
+                        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+                        String(now.getDate()).padStart(2, '0') + ' ' +
+                        String(now.getHours()).padStart(2, '0') + ':' +
+                        String(now.getMinutes()).padStart(2, '0') + ':' +
+                        String(now.getSeconds()).padStart(2, '0');
+
+                    const alertData = {
+                        command: "add_alert",
+                        content: content,
+                        riskLevel: riskLevel,
+                        riskType: riskType,
+                        occurTime: occurTime
+                    };
+
+                    console.log('发送告警数据:', alertData); // 调试信息
+
+                    fetch('/cgi-bin/alert.cgi', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(alertData)
+                    })
+                        .then(response => {
+                            console.log('响应状态:', response.status); // 调试信息
+                            if (!response.ok) {
+                                throw new Error(`HTTP error! status: ${response.status}`);
+                            }
+                            return response.text(); // 先获取文本，再解析JSON
+                        })
+                        .then(text => {
+                            console.log('响应文本:', text); // 调试信息
+                            try {
+                                const data = JSON.parse(text);
+                                if (data.success) {
+                                    console.log('告警发送成功:', title);
+                                    // 记录成功日志
+                                    logAttempt('system', 'system', true, 
+                                        `${content} (风险等级: ${getRiskLevelText(riskLevel)})`);
+                                } else {
+                                    console.error('告警发送失败:', data.message);
+                                    // 记录失败日志
+                                   
+                                }
+                            } catch (e) {
+                                console.error('JSON解析失败:', e, '响应内容:', text);
+                                // // 记录解析失败日志
+                            
+                            }
+                        })
+                        .catch(error => {
+                            console.error('发送告警时出错:', error);
+                            // // 记录网络错误日志
+                         
+                        });
+                }
+
+                function updateUsageBar(barId, textId, usage) {
+                    const usageValue = parseInt(usage) || 0;
+                    const barElement = document.getElementById(barId);
+                    const textElement = document.getElementById(textId);
+
+                    // 更新进度条
+                    barElement.style.width = `${usageValue}%`;
+
+                    // 根据使用率设置颜色
+                    if (usageValue > 90) {
+                        barElement.className = 'progress-fill danger';
+                    } else if (usageValue > 70) {
+                        barElement.className = 'progress-fill warning';
+                    } else {
+                        // 恢复原始类名（根据资源类型）
+                        if (barId.includes('cpu')) {
+                            barElement.className = 'progress-fill cpu-progress';
+                        } else if (barId.includes('memory')) {
+                            barElement.className = 'progress-fill memory-progress';
+                        } else if (barId.includes('ssd')) {
+                            barElement.className = 'progress-fill ssd-progress';
+                        } else if (barId.includes('sd')) {
+                            barElement.className = 'progress-fill sd-progress';
+                        }
+                    }
+
+                    // 更新文本
+                    textElement.textContent = `${usageValue}%`;
+                }
+
+
+
+                function showErrorState() {
+                    //alert("Err 33");
+                    // 系统版本显示异常
+                    const systemVersionElement = document.getElementById('systemVersion');
+                    systemVersionElement.textContent = '获取失败';
+                    systemVersionElement.style.color = 'red';
+
+                    // 系统运行时间显示异常
+                    const systemUptimeElement = document.getElementById('systemUptime');
+                    systemUptimeElement.textContent = '获取失败';
+                    systemUptimeElement.style.color = 'red';
+
+                    // 设备状态显示异常
+                    const deviceStatusElement = document.getElementById('deviceStatus');
+                    deviceStatusElement.innerHTML = '<span class="status-indicator status-offline"></span>异常';
+                    deviceStatusElement.style.color = 'red';
+
+                    // 工作模式显示异常
+                    const operationModeElement = document.getElementById('operationMode');
+                    operationModeElement.textContent = '获取失败';
+                    operationModeElement.style.color = 'red';
+
+                    // 隐藏模式显示div
+                    document.getElementById('singlePortDisplay').style.display = 'none';
+                    document.getElementById('dualPortDisplay').style.display = 'none';
+
+                    // 资源利用率显示为0
+                    updateUsageBar('cpuUsageBar', 'cpuUsageText', 0);
+                    updateUsageBar('memoryUsageBar', 'memoryUsageText', 0);
+                    updateUsageBar('ssdUsageBar', 'ssdUsageText', 0);
+                    updateUsageBar('sdUsageBar', 'sdUsageText', 0);
+
+                }
+
+                // 更新网卡状态监控面板
+                function updateNetworkInterfaces(data) {
+                    const interfaceContainer = document.getElementById('networkInterfaceContainer');
+                    if (!interfaceContainer || !data.network_interfaces) return;
+
+                    let html = '';
+
+                    //alert(data.operation_mode);
+
+                    if (data.operation_mode === 'single') {
+                        html = '<h3>单端口模式 - 网卡状态</h3><table class="interface-table"><tr><th>名称</th><th>设备</th><th>状态</th><th>输入流量</th><th>输出流量</th></tr>';
+                        // alert(data.operation_mode);
+                        data.network_interfaces.forEach(iface => {
+
+                            // const statusClass = iface.status === 'Link' ? 'status-link' : 'status-down';
+                            const icon = iface.status === 'Link'
+                                ? 'fas fa-link status-link'
+                                : 'fas fa-unlink status-down';
+
+                            html += ` <tr>
+                <td>${iface.name}</td>
+                <td>${iface.device}</td>
+                <td><span class="status-indicator ${icon} "></span>   ${iface.status}</td>
+                <td>${iface.inTraffic} KB/s</td>
+                <td>${iface.outTraffic} KB/s</td>
+            </tr>`;
+                        });
+
+                        html += '</table>';
+                    } else if (data.operation_mode === 'dual') {
+                        html = '<h3>双端口模式 - 网桥状态</h3><table class="interface-table"><tr><th>名称</th><th>设备</th><th>绑定网卡</th><th>状态</th><th>输入流量</th><th>输出流量</th></tr>';
+
+                        data.network_interfaces.forEach(iface => {
+                            // const statusClass = iface.status === 'Link' ? 'status-link' : 'status-down';
+                            const icon = iface.status === 'Link'
+                                ? 'fas fa-link status-link'
+                                : 'fas fa-unlink status-down';
+                            html += `<tr>
+                <td>${iface.name}</td>
+                <td>${iface.device}</td>
+                <td>${iface.brbind}</td>
+                <td><span class="status-indicator ${icon}">  </span> '  ' + ${iface.status}</td>
+                <td>${iface.inTraffic} KB/s</td>
+                <td>${iface.outTraffic} KB/s</td>
+            </tr>`;
+                        });
+
+                        html += '</table>';
+                    } else {
+                        html = '<p>未知工作模式，无法显示网卡状态</p>';
+                    }
+
+                    interfaceContainer.innerHTML = html;
+                }
+
+
+                // 页面加载完成后自动获取系统信息
+                document.addEventListener('DOMContentLoaded', function () {
+                    loadSystemInfo();
+
+                    // 设置定时刷新（每5秒刷新一次）
+                    setInterval(loadSystemInfo, 5000);
+                });
+
+            </script>
+
+
+            <script>
+                // 全局变量存储图表实例
+                let eventChartInstance = null;
+                let alertChartInstance = null;
+            </script>
+
+    
+            <script>
+
+                // 获取真实事件数据并创建图表
+                async function loadEventChart() {
+                    try {
+                        // 调用新的设备/平台日志读取CGI获取数据
+                        const response = await fetch('/cgi-bin/audit.cgi', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                command: 'query_logs',
+                                // 仅统计平台日志（ISM）；如果需要统计设备日志可改为 'IFW' 或移除该字段
+                               // deviceType: 'ISM',
+                                page: 1,
+                                pageSize: 10000 // 获取所有数据用于统计
+                            })
+                        });
+
+                        if (!response.ok) {
+                            throw new Error('获取事件数据失败');
+                        }
+
+                        const result = await response.json();
+
+                        // 统计不同类型的事件数量
+                        let loginCount = 0;        // 登录事件
+                        let logoutCount = 0;       // 登出事件
+                        let userMgmtCount = 0;     // 用户管理
+                        let configCount = 0;       // 配置变更
+                        let systemCount = 0;       // 系统事件
+                        let securityCount = 0;     // 安全事件
+                        let operationCount = 0;    // 操作事件
+
+                        if (result.success && result.data && result.data.logs) {
+                            result.data.logs.forEach(log => {
+                                // 使用正确的字段名 'type'，这是 CGI 返回的实际字段名
+                                const logType = (log.type || '').toLowerCase();
+                                const content = (log.content || '').toLowerCase();
+
+                                // 标准化：将可能被截断或别名的“系统配置更改”类型归入“配置变更”
+                                const isConfigType = (
+                                    logType === 'system_config' ||
+                                    logType === 'sys_config' ||
+                                    logType === 'config_change' ||
+                                    logType === 'configuration' ||
+                                    logType === 'config' ||
+                                    logType.startsWith('system_co') ||
+                                    logType.startsWith('system_conf') ||
+                                    logType.startsWith('sys_conf') ||
+                                    logType.startsWith('config_ch') ||
+                                    logType.includes('config') ||
+                                    content.includes('系统设置') ||
+                                    content.includes('配置') ||
+                                    content.includes('config')
+                                );
+
+                                // 根据日志类型和内容进行分类统计（优先判断配置变更）
+                                if (isConfigType) {
+                                    configCount++;
+                                } 
+                                else if (logType.includes('security') || logType.includes('安全') || content.includes('安全') || content.includes('security')) {
+                                    securityCount++;
+                                } else if (logType.includes('login') || logType.includes('登录') || content.includes('登录') || content.includes('login')) {
+                                    loginCount++;
+                                } else if (logType.includes('logout') || logType.includes('登出') || content.includes('登出') || content.includes('logout')) {
+                                    logoutCount++;
+                                }else if (logType.includes('operation') || logType.includes('操作') || content.includes('操作') || content.includes('operation')) {
+                                    operationCount++;
+                                }  
+                                else if (logType.includes('user') || logType.includes('用户管理') || content.includes('用户') || content.includes('user')) {
+                                    userMgmtCount++;
+                                } else if (logType.includes('system') || logType.includes('系统事件') || logType.includes('系统') || content.includes('system')) {
+                                    systemCount++;
+                                } 
+                            });
+                        }
+
+                        // 创建图表数据
+                        const data = {
+                            labels: ['登录事件', '登出事件', '用户管理', '配置变更', '系统事件', '安全事件', '操作事件'],
+                            datasets: [{
+                                label: '事件数量',
+                                data: [loginCount, logoutCount, userMgmtCount, configCount, systemCount, securityCount, operationCount],
+                                backgroundColor: [
+                                    'rgba(52, 152, 219, 0.8)',
+                                    'rgba(26, 188, 156, 0.8)',
+                                    'rgba(155, 89, 182, 0.8)',
+                                    'rgba(46, 204, 113, 0.8)',
+                                    'rgba(52, 73, 94, 0.8)',
+                                    'rgba(231, 76, 60, 0.8)',
+                                    'rgba(243, 156, 18, 0.8)'
+                                ],
+                                borderColor: [
+                                    'rgba(52, 152, 219, 1)',
+                                    'rgba(26, 188, 156, 1)',
+                                    'rgba(155, 89, 182, 1)',
+                                    'rgba(46, 204, 113, 1)',
+                                    'rgba(52, 73, 94, 1)',
+                                    'rgba(231, 76, 60, 1)',
+                                    'rgba(243, 156, 18, 1)'
+                                ],
+                                borderWidth: 1,
+                                barPercentage: 0.6,
+                                borderRadius: 5,
+                                categoryPercentage: 0.7
+                            }]
+                        };
+
+                        // 配置选项
+                        const options = {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                    labels: {
+                                        boxWidth: 15,
+                                        font: {
+                                            size: 11
+                                        }
+                                    }
+                                },
+                                title: {
+                                    display: false
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function (context) {
+                                            return `数量: ${context.raw}`;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: '事件数量',
+                                        font: {
+                                            size: 12
+                                        }
+                                    },
+                                    ticks: {
+                                        stepSize: Math.max(1, Math.ceil(Math.max(loginCount, logoutCount, userMgmtCount, configCount, systemCount, securityCount, operationCount) / 10)),
+                                        font: {
+                                            size: 10
+                                        }
+                                    },
+                                    grid: {
+                                        drawBorder: false
+                                    }
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: '事件类型',
+                                        font: {
+                                            size: 12
+                                        }
+                                    },
+                                    ticks: {
+                                        font: {
+                                            size: 11
+                                        }
+                                    },
+                                    grid: {
+                                        display: false
+                                    }
+                                }
+                            }
+                        };
+
+                        // 销毁已存在的图表实例
+                        if (eventChartInstance) {
+                            eventChartInstance.destroy();
+                        }
+
+                        // 创建柱状图
+                        const ctx = document.getElementById('eventChart').getContext('2d');
+                        eventChartInstance = new Chart(ctx, {
+                            type: 'bar',
+                            data: data,
+                            options: options
+                        });
+
+                        console.log(`事件统计 - 登录: ${loginCount}, 登出: ${logoutCount}, 用户管理: ${userMgmtCount}, 配置: ${configCount}, 系统: ${systemCount}, 安全: ${securityCount}, 操作: ${operationCount}`);
+
+                    } catch (error) {
+                        console.error('加载事件数据失败:', error);
+
+                        // 销毁已存在的图表实例
+                        if (eventChartInstance) {
+                            eventChartInstance.destroy();
+                        }
+
+                        // 如果获取数据失败，使用默认数据
+                        const ctx = document.getElementById('eventChart').getContext('2d');
+                        eventChartInstance = new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: ['登录事件', '登出事件', '用户管理', '配置变更', '系统事件', '安全事件', '操作事件'],
+                                datasets: [{
+                                    label: '事件数量',
+                                    data: [0, 0, 0, 0, 0, 0, 0], // 默认为0
+                                    backgroundColor: [
+                                        'rgba(52, 152, 219, 0.8)',
+                                        'rgba(26, 188, 156, 0.8)',
+                                        'rgba(155, 89, 182, 0.8)',
+                                        'rgba(46, 204, 113, 0.8)',
+                                        'rgba(52, 73, 94, 0.8)',
+                                        'rgba(231, 76, 60, 0.8)',
+                                        'rgba(243, 156, 18, 0.8)'
+                                    ],
+                                    borderColor: [
+                                        'rgba(52, 152, 219, 1)',
+                                        'rgba(26, 188, 156, 1)',
+                                        'rgba(155, 89, 182, 1)',
+                                        'rgba(46, 204, 113, 1)',
+                                        'rgba(52, 73, 94, 1)',
+                                        'rgba(231, 76, 60, 1)',
+                                        'rgba(243, 156, 18, 1)'
+                                    ],
+                                    borderWidth: 1,
+                                    barPercentage: 0.6,
+                                    borderRadius: 5,
+                                    categoryPercentage: 0.7
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        position: 'top',
+                                        labels: {
+                                            boxWidth: 15,
+                                            font: {
+                                                size: 11
+                                            }
+                                        }
+                                    },
+                                    title: {
+                                        display: false
+                                    },
+                                    tooltip: {
+                                        callbacks: {
+                                            label: function (context) {
+                                                return `数量: ${context.raw}`;
+                                            }
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        title: {
+                                            display: true,
+                                            text: '事件数量',
+                                            font: {
+                                                size: 12
+                                            }
+                                        },
+                                        ticks: {
+                                            stepSize: 25,
+                                            font: {
+                                                size: 10
+                                            }
+                                        },
+                                        grid: {
+                                            drawBorder: false
+                                        }
+                                    },
+                                    x: {
+                                        title: {
+                                            display: true,
+                                            text: '事件类型',
+                                            font: {
+                                                size: 12
+                                            }
+                                        },
+                                        ticks: {
+                                            font: {
+                                                size: 11
+                                            }
+                                        },
+                                        grid: {
+                                            display: false
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+
+                // 获取真实告警数据并创建图表
+                async function loadAlertChart() {
+                    try {
+                        // 调用告警CGI获取数据
+                        const response = await fetch('/cgi-bin/alert.cgi', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                command: 'query_alerts',
+                                page: 1,
+                                pageSize: 10000 // 获取所有数据用于统计
+                            })
+                        });
+
+                        if (!response.ok) {
+                            throw new Error('获取告警数据失败');
+                        }
+
+                        const result = await response.json();
+
+                        // 统计不同级别的告警数量
+                        let criticalCount = 0; // 严重告警
+                        let warningCount = 0;  // 中等警告
+                        let infoCount = 0;     // 一般警告
+
+                        if (result.success && result.data && result.data.alerts) {
+                            result.data.alerts.forEach(alert => {
+                                // 根据risk_level字段统计
+                                const riskLevel = alert.riskLevel || alert.risk_level || '';
+                                switch (riskLevel.toLowerCase()) {
+                                    case 'high':
+                                    case 'critical':
+                                    case '严重':
+                                        criticalCount++;
+                                        break;
+                                    case 'medium':
+                                    case 'warning':
+                                    case '中等':
+                                        warningCount++;
+                                        break;
+                                    case 'low':
+                                    case 'info':
+                                    case '一般':
+                                        infoCount++;
+                                        break;
+                                }
+                            });
+                        }
+
+                        // 创建图表数据
+                        const dataAlert = {
+                            labels: ['严重告警', '中等警告', '一般警告'],
+                            datasets: [{
+                                label: '告警数量',
+                                data: [criticalCount, warningCount, infoCount],
+                                backgroundColor: [
+                                    'rgba(231, 76, 60, 0.8)',
+                                    'rgba(243, 156, 18, 0.8)',
+                                    'rgba(241, 196, 15, 0.8)'
+                                ],
+                                borderColor: [
+                                    'rgba(231, 76, 60, 1)',
+                                    'rgba(243, 156, 18, 1)',
+                                    'rgba(241, 196, 15, 1)'
+                                ],
+                                borderWidth: 1,
+                                barPercentage: 0.5,
+                                borderRadius: 5,
+                                categoryPercentage: 0.6
+                            }]
+                        };
+
+                        // 销毁已存在的图表实例
+                        if (alertChartInstance) {
+                            alertChartInstance.destroy();
+                        }
+
+                        // 创建图表
+                        const ctxAlert = document.getElementById('alertChart').getContext('2d');
+                        alertChartInstance = new Chart(ctxAlert, {
+                            type: 'bar',
+                            data: dataAlert,
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        position: 'top',
+                                        labels: {
+                                            boxWidth: 15,
+                                            font: {
+                                                size: 11
+                                            }
+                                        }
+                                    },
+                                    title: {
+                                        display: false
+                                    },
+                                    tooltip: {
+                                        callbacks: {
+                                            label: function (context) {
+                                                return `数量: ${context.raw}`;
+                                            }
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        title: {
+                                           // display: true,
+                                            text: '告警数量',
+                                            font: {
+                                                size: 12
+                                            }
+                                        },
+                                        ticks: {
+                                            stepSize: Math.max(1, Math.ceil(Math.max(criticalCount, warningCount, infoCount) / 10)),
+                                            font: {
+                                                size: 10
+                                            }
+                                        },
+                                        grid: {
+                                            drawBorder: false
+                                        }
+                                    },
+                                    x: {
+                                        title: {
+                                            display: true,
+                                            text: '告警级别',
+                                            font: {
+                                                size: 12
+                                            }
+                                        },
+                                        ticks: {
+                                            font: {
+                                                size: 11
+                                            }
+                                        },
+                                        grid: {
+                                            display: false
+                                        }
+                                    }
+                                }
+                            }
+                        });
+
+                        console.log(`告警统计 - 严重: ${criticalCount}, 中等: ${warningCount}, 一般: ${infoCount}`);
+
+                    } catch (error) {
+                        console.error('加载告警数据失败:', error);
+
+                        // 销毁已存在的图表实例
+                        if (alertChartInstance) {
+                            alertChartInstance.destroy();
+                        }
+
+                        // 如果获取数据失败，使用默认数据
+                        const ctxAlert = document.getElementById('alertChart').getContext('2d');
+                        alertChartInstance = new Chart(ctxAlert, {
+                            type: 'bar',
+                            data: {
+                                labels: ['严重告警', '中等警告', '一般警告'],
+                                datasets: [{
+                                    label: '告警数量',
+                                    data: [0, 0, 0], // 默认为0
+                                    backgroundColor: [
+                                        'rgba(231, 76, 60, 0.8)',
+                                        'rgba(243, 156, 18, 0.8)',
+                                        'rgba(241, 196, 15, 0.8)'
+                                    ],
+                                    borderColor: [
+                                        'rgba(231, 76, 60, 1)',
+                                        'rgba(243, 156, 18, 1)',
+                                        'rgba(241, 196, 15, 1)'
+                                    ],
+                                    borderWidth: 1,
+                                    barPercentage: 0.5,
+                                    borderRadius: 5,
+                                    categoryPercentage: 0.6
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        position: 'top',
+                                        labels: {
+                                            boxWidth: 15,
+                                            font: {
+                                                size: 11
+                                            }
+                                        }
+                                    },
+                                    title: {
+                                        display: false
+                                    },
+                                    tooltip: {
+                                        callbacks: {
+                                            label: function (context) {
+                                                return `数量: ${context.raw}`;
+                                            }
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        title: {
+                                            display: true,
+                                            text: '告警数量',
+                                            font: {
+                                                size: 12
+                                            }
+                                        },
+                                        ticks: {
+                                            stepSize: 1,
+                                            font: {
+                                                size: 10
+                                            }
+                                        },
+                                        grid: {
+                                            drawBorder: false
+                                        }
+                                    },
+                                    x: {
+                                        title: {
+                                            display: true,
+                                            text: '告警级别',
+                                            font: {
+                                                size: 12
+                                            }
+                                        },
+                                        ticks: {
+                                            font: {
+                                                size: 11
+                                            }
+                                        },
+                                        grid: {
+                                            display: false
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+
+                // 页面加载完成后创建告警图表
+                loadAlertChart();
+            </script>
+            <script>
+
+                // 更新当前时间
+                function updateCurrentTime() {
+                    const now = new Date();
+                    const year = now.getFullYear();
+                    const month = String(now.getMonth() + 1).padStart(2, '0');
+                    const day = String(now.getDate()).padStart(2, '0');
+                    const hours = String(now.getHours()).padStart(2, '0');
+                    const minutes = String(now.getMinutes()).padStart(2, '0');
+                    const seconds = String(now.getSeconds()).padStart(2, '0');
+
+                    document.getElementById('current-time').textContent =
+                        `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+                }
+
+                // 更新系统运行时间
+                function updateSystemUptime() {
+                    const uptimeElement = document.getElementById('system-uptime');
+                    if (uptimeElement) {
+                        const parts = uptimeElement.textContent.split(' ');
+                        let days = parseInt(parts[0]);
+                        let [hours, minutes, seconds] = parts[2].split(':').map(Number);
+
+                        seconds++;
+                        if (seconds >= 60) {
+                            seconds = 0;
+                            minutes++;
+                        }
+                        if (minutes >= 60) {
+                            minutes = 0;
+                            hours++;
+                        }
+                        if (hours >= 24) {
+                            hours = 0;
+                            days++;
+                        }
+
+                        uptimeElement.textContent = `${days}天 ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                    }
+                }
+
+                // 初始更新时间
+                updateCurrentTime();
+
+                // 每秒更新一次时间
+                setInterval(updateCurrentTime, 1000);
+                setInterval(updateSystemUptime, 1000);
+
+            </script>
+            <script>
+                // 导航栏控制函数
+                function setupNavigation() {
+                    // 获取用户角色
+                    const userRole = localStorage.getItem('userRole') || 'user';
+                    console.log('获取到的角色:', userRole);
+                    console.log('角色类型:', typeof userRole);
+                    console.log('角色长度:', userRole.length);
+                    console.log('角色字符编码:', Array.from(userRole).map(c => c.charCodeAt(0)));
+
+                    // 根据角色控制导航栏显示
+                    const navItems = document.querySelectorAll('.top-nav .nav-item');
+
+                    // 设置不同角色可见的导航项
+                    if (userRole === 'admin') {
+                        // 管理员可以看到所有导航项
+                        console.log('管理员角色：显示所有导航项');
+                    } else if (userRole === 'operator') {
+                        // 操作员可以看到首页、配置管理和告警管理
+                        console.log('操作员角色：隐藏审计和管理导航项');
+                        const auditLink = document.querySelector('a[href="audit.html"]');
+                        const adminLink = document.querySelector('a[href="admin.html"]');
+                        if (auditLink) auditLink.style.display = 'none';
+                        if (adminLink) adminLink.style.display = 'none';
+                    }
+                    else if (userRole === 'auditor') {
+                        console.log('审计员角色：隐藏配置、告警和管理导航项');
+                        const configLink = document.querySelector('a[href="config.html"]');
+                        const alertLink = document.querySelector('a[href="alert.html"]');
+                        const adminLink = document.querySelector('a[href="admin.html"]');
+                        if (configLink) configLink.style.display = 'none';
+                        if (alertLink) alertLink.style.display = 'none';
+                        if (adminLink) adminLink.style.display = 'none';
+                    }
+                    else {
+                        // 普通用户只能看到首页和告警管理
+                        console.log('普通用户角色：隐藏配置、审计和管理导航项');
+                        const configLink = document.querySelector('a[href="config.html"]');
+                        const alertLink = document.querySelector('a[href="alert.html"]');
+                        const auditLink = document.querySelector('a[href="audit.html"]');
+                        const adminLink = document.querySelector('a[href="admin.html"]');
+                        if (configLink) configLink.style.display = 'none';
+                        if (alertLink) alertLink.style.display = 'none';
+                        if (auditLink) auditLink.style.display = 'none';
+                        if (adminLink) adminLink.style.display = 'none';
+                    }
+
+                    // 更新用户信息显示
+                    const userInfoSpan = document.querySelector('.user-info span');
+                    if (userInfoSpan) {
+                        const username = localStorage.getItem('username') || 'admin123';
+                        // 将英文角色名转换为中文
+                        let roleText = '';
+                        switch (userRole) {
+                            case 'admin': roleText = '系统管理员'; break;
+                            case 'operator': roleText = '安全操作员'; break;
+                            case 'auditor': roleText = '安全审计员'; break;
+                            default: roleText = '普通用户';
+                        }
+                        userInfoSpan.innerHTML = `${roleText} (${username})`;
+                        console.log('更新用户信息:', roleText, username); // 添加调试输出
+                    }
+                }
+
+                // 隐藏普通用户的所有内容
+                function hideAllContentForNormalUser() {
+                    const userRole = localStorage.getItem('userRole') || 'user';
+                    if (userRole === 'user') {
+                        // 隐藏整个页面内容，只保留必要的元素
+                        const mainContent = document.querySelector('.main-content');
+                        const header = document.querySelector('.header');
+                        const footer = document.querySelector('.footer');
+                        
+                        if (mainContent) mainContent.style.display = 'none';
+                        if (header) header.style.display = 'none';
+                        if (footer) footer.style.display = 'none';
+                        
+                        // 显示权限提示信息
+                        const body = document.body;
+                        body.innerHTML = `
+                <div style="display: flex; justify-content: center; align-items: center; height: 100vh; background: #f5f5f5;">
+                    <div style="text-align: center; padding: 40px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                        <h2 style="color: #666; margin-bottom: 20px;">提示</h2>
+                        <p style="color: #999; margin-bottom: 30px;">请登录账号</p>
+                        <button onclick="location.href='index.html'" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                            返回登录页面
+                        </button>
+                    </div>
+                </div>
+            `;
+                    }
+                }
+
+                // 页面加载完成后设置导航
+                document.addEventListener('DOMContentLoaded', function() {
+                    setupNavigation();
+                    hideAllContentForNormalUser();
+                });
+
+                // 确保导航设置在页面可见时也会执行
+                window.addEventListener('load', function() {
+                    setupNavigation();
+                    hideAllContentForNormalUser();
+                });
+
+
+
+            </script>
+
+
+</body>
+
+</html>

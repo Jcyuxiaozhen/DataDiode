@@ -1,0 +1,379 @@
+[2025-12-09 16:46:02] 开始处理系统信息请求
+[2025-12-09 16:46:02] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 15, "outTraffic": 39}]
+[2025-12-09 16:46:02] 返回数据: CPU=0%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:46:02] 更新后的三个数字：
+[2025-12-09 16:46:02] 0  0 7  min = 0 
+
+[2025-12-09 16:46:02] 系统信息请求处理完成
+[2025-12-09 16:46:03] 开始处理系统信息请求
+[2025-12-09 16:46:03] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 15, "outTraffic": 41}]
+[2025-12-09 16:46:03] 返回数据: CPU=0%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:46:03] 更新后的三个数字：
+[2025-12-09 16:46:03] 0  7 1  min = 0 
+
+[2025-12-09 16:46:03] 系统信息请求处理完成
+[2025-12-09 16:46:08] 开始处理系统信息请求
+[2025-12-09 16:46:08] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 17, "outTraffic": 48}]
+[2025-12-09 16:46:08] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:46:08] 更新后的三个数字：
+[2025-12-09 16:46:08] 7  1 1  min = 1 
+
+[2025-12-09 16:46:08] 系统信息请求处理完成
+[2025-12-09 16:46:13] 开始处理系统信息请求
+[2025-12-09 16:46:13] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 19, "outTraffic": 55}]
+[2025-12-09 16:46:13] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:46:13] 更新后的三个数字：
+[2025-12-09 16:46:13] 1  1 1  min = 1 
+
+[2025-12-09 16:46:13] 系统信息请求处理完成
+[2025-12-09 16:46:18] 开始处理系统信息请求
+[2025-12-09 16:46:18] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 21, "outTraffic": 61}]
+[2025-12-09 16:46:18] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:46:18] 更新后的三个数字：
+[2025-12-09 16:46:18] 1  1 1  min = 1 
+
+[2025-12-09 16:46:18] 系统信息请求处理完成
+[2025-12-09 16:46:23] 开始处理系统信息请求
+[2025-12-09 16:46:23] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 22, "outTraffic": 68}]
+[2025-12-09 16:46:23] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:46:23] 更新后的三个数字：
+[2025-12-09 16:46:23] 1  1 2  min = 1 
+
+[2025-12-09 16:46:23] 系统信息请求处理完成
+[2025-12-09 16:46:28] 开始处理系统信息请求
+[2025-12-09 16:46:28] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 24, "outTraffic": 75}]
+[2025-12-09 16:46:28] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:46:28] 更新后的三个数字：
+[2025-12-09 16:46:28] 1  2 1  min = 1 
+
+[2025-12-09 16:46:28] 系统信息请求处理完成
+[2025-12-09 16:46:33] 开始处理系统信息请求
+[2025-12-09 16:46:33] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 34, "outTraffic": 91}]
+[2025-12-09 16:46:33] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:46:33] 更新后的三个数字：
+[2025-12-09 16:46:33] 2  1 4  min = 1 
+
+[2025-12-09 16:46:33] 系统信息请求处理完成
+[2025-12-09 16:46:38] 开始处理系统信息请求
+[2025-12-09 16:46:38] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 37, "outTraffic": 99}]
+[2025-12-09 16:46:38] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:46:38] 更新后的三个数字：
+[2025-12-09 16:46:38] 1  4 1  min = 1 
+
+[2025-12-09 16:46:38] 系统信息请求处理完成
+[2025-12-09 16:46:43] 开始处理系统信息请求
+[2025-12-09 16:46:43] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 42, "outTraffic": 109}]
+[2025-12-09 16:46:43] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:46:43] 更新后的三个数字：
+[2025-12-09 16:46:43] 4  1 2  min = 1 
+
+[2025-12-09 16:46:43] 系统信息请求处理完成
+[2025-12-09 16:46:48] 开始处理系统信息请求
+[2025-12-09 16:46:48] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 46, "outTraffic": 120}]
+[2025-12-09 16:46:48] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:46:48] 更新后的三个数字：
+[2025-12-09 16:46:48] 1  2 4  min = 1 
+
+[2025-12-09 16:46:48] 系统信息请求处理完成
+[2025-12-09 16:48:40] 开始处理系统信息请求
+[2025-12-09 16:48:40] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 0, "outTraffic": 0}]
+[2025-12-09 16:48:40] 返回数据: CPU=0%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:48:40] 更新后的三个数字：
+[2025-12-09 16:48:40] 2  4 0  min = 0 
+
+[2025-12-09 16:48:40] 系统信息请求处理完成
+[2025-12-09 16:48:40] 开始处理系统信息请求
+[2025-12-09 16:48:40] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 1, "outTraffic": 2}]
+[2025-12-09 16:48:40] 返回数据: CPU=0%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:48:40] 更新后的三个数字：
+[2025-12-09 16:48:40] 4  0 25  min = 0 
+
+[2025-12-09 16:48:40] 系统信息请求处理完成
+[2025-12-09 16:48:40] 开始处理系统信息请求
+[2025-12-09 16:48:40] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 1, "outTraffic": 3}]
+[2025-12-09 16:48:40] 返回数据: CPU=0%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:48:40] 更新后的三个数字：
+[2025-12-09 16:48:40] 0  25 0  min = 0 
+
+[2025-12-09 16:48:40] 系统信息请求处理完成
+[2025-12-09 16:48:40] 开始处理系统信息请求
+[2025-12-09 16:48:40] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 1, "outTraffic": 4}]
+[2025-12-09 16:48:40] 返回数据: CPU=0%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:48:40] 更新后的三个数字：
+[2025-12-09 16:48:40] 25  0 20  min = 0 
+
+[2025-12-09 16:48:40] 系统信息请求处理完成
+[2025-12-09 16:48:40] 开始处理系统信息请求
+[2025-12-09 16:48:40] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 2, "outTraffic": 6}]
+[2025-12-09 16:48:40] 返回数据: CPU=0%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:48:40] 更新后的三个数字：
+[2025-12-09 16:48:40] 0  20 20  min = 0 
+
+[2025-12-09 16:48:40] 系统信息请求处理完成
+[2025-12-09 16:48:43] 开始处理系统信息请求
+[2025-12-09 16:48:43] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 3, "outTraffic": 7}]
+[2025-12-09 16:48:43] 返回数据: CPU=1%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:48:43] 更新后的三个数字：
+[2025-12-09 16:48:43] 20  20 1  min = 1 
+
+[2025-12-09 16:48:43] 系统信息请求处理完成
+[2025-12-09 16:48:48] 开始处理系统信息请求
+[2025-12-09 16:48:48] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 3, "outTraffic": 8}]
+[2025-12-09 16:48:48] 返回数据: CPU=1%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:48:48] 更新后的三个数字：
+[2025-12-09 16:48:48] 20  1 1  min = 1 
+
+[2025-12-09 16:48:48] 系统信息请求处理完成
+[2025-12-09 16:48:53] 开始处理系统信息请求
+[2025-12-09 16:48:53] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 3, "outTraffic": 10}]
+[2025-12-09 16:48:53] 返回数据: CPU=1%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:48:53] 更新后的三个数字：
+[2025-12-09 16:48:53] 1  1 1  min = 1 
+
+[2025-12-09 16:48:53] 系统信息请求处理完成
+[2025-12-09 16:48:58] 开始处理系统信息请求
+[2025-12-09 16:48:58] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 4, "outTraffic": 11}]
+[2025-12-09 16:48:58] 返回数据: CPU=1%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:48:58] 更新后的三个数字：
+[2025-12-09 16:48:58] 1  1 1  min = 1 
+
+[2025-12-09 16:48:58] 系统信息请求处理完成
+[2025-12-09 16:49:03] 开始处理系统信息请求
+[2025-12-09 16:49:03] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 5, "outTraffic": 12}]
+[2025-12-09 16:49:03] 返回数据: CPU=1%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:49:03] 更新后的三个数字：
+[2025-12-09 16:49:03] 1  1 1  min = 1 
+
+[2025-12-09 16:49:03] 系统信息请求处理完成
+[2025-12-09 16:49:08] 开始处理系统信息请求
+[2025-12-09 16:49:08] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 5, "outTraffic": 14}]
+[2025-12-09 16:49:08] 返回数据: CPU=1%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:49:08] 更新后的三个数字：
+[2025-12-09 16:49:08] 1  1 1  min = 1 
+
+[2025-12-09 16:49:08] 系统信息请求处理完成
+[2025-12-09 16:49:13] 开始处理系统信息请求
+[2025-12-09 16:49:13] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 6, "outTraffic": 15}]
+[2025-12-09 16:49:13] 返回数据: CPU=1%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:49:13] 更新后的三个数字：
+[2025-12-09 16:49:13] 1  1 1  min = 1 
+
+[2025-12-09 16:49:13] 系统信息请求处理完成
+[2025-12-09 16:49:18] 开始处理系统信息请求
+[2025-12-09 16:49:18] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 6, "outTraffic": 17}]
+[2025-12-09 16:49:18] 返回数据: CPU=1%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:49:18] 更新后的三个数字：
+[2025-12-09 16:49:18] 1  1 1  min = 1 
+
+[2025-12-09 16:49:18] 系统信息请求处理完成
+[2025-12-09 16:49:23] 开始处理系统信息请求
+[2025-12-09 16:49:23] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 7, "outTraffic": 18}]
+[2025-12-09 16:49:23] 返回数据: CPU=1%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:49:23] 更新后的三个数字：
+[2025-12-09 16:49:23] 1  1 1  min = 1 
+
+[2025-12-09 16:49:23] 系统信息请求处理完成
+[2025-12-09 16:49:28] 开始处理系统信息请求
+[2025-12-09 16:49:28] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 7, "outTraffic": 19}]
+[2025-12-09 16:49:28] 返回数据: CPU=1%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:49:28] 更新后的三个数字：
+[2025-12-09 16:49:28] 1  1 1  min = 1 
+
+[2025-12-09 16:49:28] 系统信息请求处理完成
+[2025-12-09 16:49:33] 开始处理系统信息请求
+[2025-12-09 16:49:33] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 8, "outTraffic": 21}]
+[2025-12-09 16:49:33] 返回数据: CPU=1%, 内存=6%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:49:33] 更新后的三个数字：
+[2025-12-09 16:49:33] 1  1 1  min = 1 
+
+[2025-12-09 16:49:33] 系统信息请求处理完成
+[2025-12-09 16:53:48] 开始处理系统信息请求
+[2025-12-09 16:53:48] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 3, "outTraffic": 1}]
+[2025-12-09 16:53:48] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:53:48] 更新后的三个数字：
+[2025-12-09 16:53:48] 1  1 8  min = 1 
+
+[2025-12-09 16:53:48] 系统信息请求处理完成
+[2025-12-09 16:53:48] 开始处理系统信息请求
+[2025-12-09 16:53:48] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 3, "outTraffic": 2}]
+[2025-12-09 16:53:48] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:53:48] 更新后的三个数字：
+[2025-12-09 16:53:48] 1  8 11  min = 1 
+
+[2025-12-09 16:53:48] 系统信息请求处理完成
+[2025-12-09 16:53:48] 开始处理系统信息请求
+[2025-12-09 16:53:48] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 3, "outTraffic": 4}]
+[2025-12-09 16:53:48] 返回数据: CPU=8%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:53:48] 更新后的三个数字：
+[2025-12-09 16:53:48] 8  11 16  min = 8 
+
+[2025-12-09 16:53:48] 系统信息请求处理完成
+[2025-12-09 16:53:53] 开始处理系统信息请求
+[2025-12-09 16:53:53] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 7, "outTraffic": 6}]
+[2025-12-09 16:53:53] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:53:53] 更新后的三个数字：
+[2025-12-09 16:53:53] 11  16 1  min = 1 
+
+[2025-12-09 16:53:53] 系统信息请求处理完成
+[2025-12-09 16:53:58] 开始处理系统信息请求
+[2025-12-09 16:53:58] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 14, "outTraffic": 14}]
+[2025-12-09 16:53:58] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:53:58] 更新后的三个数字：
+[2025-12-09 16:53:58] 16  1 7  min = 1 
+
+[2025-12-09 16:53:58] 系统信息请求处理完成
+[2025-12-09 16:54:03] 开始处理系统信息请求
+[2025-12-09 16:54:03] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 16, "outTraffic": 19}]
+[2025-12-09 16:54:03] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:03] 更新后的三个数字：
+[2025-12-09 16:54:03] 1  7 1  min = 1 
+
+[2025-12-09 16:54:03] 系统信息请求处理完成
+[2025-12-09 16:54:05] 开始处理系统信息请求
+[2025-12-09 16:54:05] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 20, "outTraffic": 25}]
+[2025-12-09 16:54:05] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:05] 更新后的三个数字：
+[2025-12-09 16:54:05] 7  1 2  min = 1 
+
+[2025-12-09 16:54:05] 系统信息请求处理完成
+[2025-12-09 16:54:05] 开始处理系统信息请求
+[2025-12-09 16:54:05] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 20, "outTraffic": 29}]
+[2025-12-09 16:54:05] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:05] 更新后的三个数字：
+[2025-12-09 16:54:05] 1  2 25  min = 1 
+
+[2025-12-09 16:54:05] 系统信息请求处理完成
+[2025-12-09 16:54:06] 开始处理系统信息请求
+[2025-12-09 16:54:06] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 24, "outTraffic": 34}]
+[2025-12-09 16:54:06] 返回数据: CPU=2%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:06] 更新后的三个数字：
+[2025-12-09 16:54:06] 2  25 3  min = 2 
+
+[2025-12-09 16:54:06] 系统信息请求处理完成
+[2025-12-09 16:54:06] 开始处理系统信息请求
+[2025-12-09 16:54:06] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 26, "outTraffic": 40}]
+[2025-12-09 16:54:06] 返回数据: CPU=2%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:06] 更新后的三个数字：
+[2025-12-09 16:54:06] 25  3 2  min = 2 
+
+[2025-12-09 16:54:06] 系统信息请求处理完成
+[2025-12-09 16:54:06] 开始处理系统信息请求
+[2025-12-09 16:54:06] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 27, "outTraffic": 45}]
+[2025-12-09 16:54:06] 返回数据: CPU=2%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:06] 更新后的三个数字：
+[2025-12-09 16:54:06] 3  2 16  min = 2 
+
+[2025-12-09 16:54:06] 系统信息请求处理完成
+[2025-12-09 16:54:07] 开始处理系统信息请求
+[2025-12-09 16:54:07] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 30, "outTraffic": 52}]
+[2025-12-09 16:54:07] 返回数据: CPU=2%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:07] 更新后的三个数字：
+[2025-12-09 16:54:07] 2  16 2  min = 2 
+
+[2025-12-09 16:54:07] 系统信息请求处理完成
+[2025-12-09 16:54:08] 开始处理系统信息请求
+[2025-12-09 16:54:08] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 32, "outTraffic": 57}]
+[2025-12-09 16:54:08] 返回数据: CPU=2%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:08] 更新后的三个数字：
+[2025-12-09 16:54:08] 16  2 2  min = 2 
+
+[2025-12-09 16:54:08] 系统信息请求处理完成
+[2025-12-09 16:54:08] 开始处理系统信息请求
+[2025-12-09 16:54:08] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 33, "outTraffic": 63}]
+[2025-12-09 16:54:08] 返回数据: CPU=2%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:08] 更新后的三个数字：
+[2025-12-09 16:54:08] 2  2 25  min = 2 
+
+[2025-12-09 16:54:08] 系统信息请求处理完成
+[2025-12-09 16:54:13] 开始处理系统信息请求
+[2025-12-09 16:54:13] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 35, "outTraffic": 70}]
+[2025-12-09 16:54:13] 返回数据: CPU=2%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:13] 更新后的三个数字：
+[2025-12-09 16:54:13] 2  25 2  min = 2 
+
+[2025-12-09 16:54:13] 系统信息请求处理完成
+[2025-12-09 16:54:18] 开始处理系统信息请求
+[2025-12-09 16:54:18] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 37, "outTraffic": 77}]
+[2025-12-09 16:54:18] 返回数据: CPU=2%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:18] 更新后的三个数字：
+[2025-12-09 16:54:18] 25  2 2  min = 2 
+
+[2025-12-09 16:54:18] 系统信息请求处理完成
+[2025-12-09 16:54:23] 开始处理系统信息请求
+[2025-12-09 16:54:23] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 41, "outTraffic": 86}]
+[2025-12-09 16:54:23] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:23] 更新后的三个数字：
+[2025-12-09 16:54:23] 2  2 1  min = 1 
+
+[2025-12-09 16:54:23] 系统信息请求处理完成
+[2025-12-09 16:54:28] 开始处理系统信息请求
+[2025-12-09 16:54:28] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 45, "outTraffic": 94}]
+[2025-12-09 16:54:28] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:28] 更新后的三个数字：
+[2025-12-09 16:54:28] 2  1 1  min = 1 
+
+[2025-12-09 16:54:28] 系统信息请求处理完成
+[2025-12-09 16:54:33] 开始处理系统信息请求
+[2025-12-09 16:54:33] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 51, "outTraffic": 113}]
+[2025-12-09 16:54:33] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:33] 更新后的三个数字：
+[2025-12-09 16:54:33] 1  1 2  min = 1 
+
+[2025-12-09 16:54:33] 系统信息请求处理完成
+[2025-12-09 16:54:38] 开始处理系统信息请求
+[2025-12-09 16:54:38] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 55, "outTraffic": 121}]
+[2025-12-09 16:54:38] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:38] 更新后的三个数字：
+[2025-12-09 16:54:38] 1  2 2  min = 1 
+
+[2025-12-09 16:54:38] 系统信息请求处理完成
+[2025-12-09 16:54:43] 开始处理系统信息请求
+[2025-12-09 16:54:43] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 58, "outTraffic": 129}]
+[2025-12-09 16:54:43] 返回数据: CPU=2%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:43] 更新后的三个数字：
+[2025-12-09 16:54:43] 2  2 2  min = 2 
+
+[2025-12-09 16:54:43] 系统信息请求处理完成
+[2025-12-09 16:54:48] 开始处理系统信息请求
+[2025-12-09 16:54:48] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 61, "outTraffic": 137}]
+[2025-12-09 16:54:48] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:48] 更新后的三个数字：
+[2025-12-09 16:54:48] 2  2 1  min = 1 
+
+[2025-12-09 16:54:48] 系统信息请求处理完成
+[2025-12-09 16:54:53] 开始处理系统信息请求
+[2025-12-09 16:54:53] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 63, "outTraffic": 145}]
+[2025-12-09 16:54:53] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:53] 更新后的三个数字：
+[2025-12-09 16:54:53] 2  1 1  min = 1 
+
+[2025-12-09 16:54:53] 系统信息请求处理完成
+[2025-12-09 16:54:58] 开始处理系统信息请求
+[2025-12-09 16:54:58] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 68, "outTraffic": 152}]
+[2025-12-09 16:54:58] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:54:58] 更新后的三个数字：
+[2025-12-09 16:54:58] 1  1 1  min = 1 
+
+[2025-12-09 16:54:58] 系统信息请求处理完成
+[2025-12-09 16:55:03] 开始处理系统信息请求
+[2025-12-09 16:55:03] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 70, "outTraffic": 160}]
+[2025-12-09 16:55:03] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:55:03] 更新后的三个数字：
+[2025-12-09 16:55:03] 1  1 2  min = 1 
+
+[2025-12-09 16:55:03] 系统信息请求处理完成
+[2025-12-09 16:55:08] 开始处理系统信息请求
+[2025-12-09 16:55:08] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 74, "outTraffic": 170}]
+[2025-12-09 16:55:08] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:55:08] 更新后的三个数字：
+[2025-12-09 16:55:08] 1  2 2  min = 1 
+
+[2025-12-09 16:55:08] 系统信息请求处理完成
+[2025-12-09 16:55:13] 开始处理系统信息请求
+[2025-12-09 16:55:13] [{"name": "ETH0", "device": "enp1s0f2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH1", "device": "enp1s0f0", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH2", "device": "fm1-mac5", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH3", "device": "fm1-mac1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH4", "device": "enp1s0f3", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH5", "device": "enp1s0f1", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH6", "device": "fm1-mac6", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH7", "device": "fm1-mac2", "status": "Down", "inTraffic": 0, "outTraffic": 0}, {"name": "ETH8", "device": "fm1-mac4", "status": "Link", "inTraffic": 79, "outTraffic": 179}]
+[2025-12-09 16:55:13] 返回数据: CPU=1%, 内存=7%, SSD=58%, SD卡=0%, 模式=single
+[2025-12-09 16:55:13] 更新后的三个数字：
+[2025-12-09 16:55:13] 2  2 1  min = 1 
+
+[2025-12-09 16:55:13] 系统信息请求处理完成
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            

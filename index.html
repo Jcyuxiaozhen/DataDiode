@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据二极管系统 - 登录</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+                display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: url('pic/login.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 20px;
+        
+        .login-container {
+           width: 100%;
+        max-width: 420px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        }
+        
+        .login-header {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+        }
+        
+        .login-header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .login-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .login-form {
+            padding: 25px 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+        
+        .input-with-icon input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .input-with-icon input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+            outline: none;
+        }
+        
+        .optional-section {
+            margin-top: 25px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .optional-toggle {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 15px;
+            color: #3498db;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .optional-toggle i {
+            margin-right: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .optional-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .optional-content.visible {
+            display: block;
+        }
+        
+        .rotated {
+            transform: rotate(90deg);
+        }
+        
+        .alert {
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .alert-warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+        
+        .alert.visible {
+            display: flex;
+            align-items: center;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .alert i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            background: #2980b9;
+        }
+        
+        .login-btn:disabled {
+            background: #cccccc !important;
+            color: #666666 !important;
+            cursor: not-allowed !important;
+            opacity: 0.6 !important;
+            pointer-events: none !important;
+        }
+        
+        .login-btn:disabled:hover {
+            background: #cccccc !important;
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+        
+        .login-footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .default-credentials {
+            background-color: #e8f4fc;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #2c3e50;
+            border-left: 4px solid #3498db;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                max-width: 100%;
+            }
+            
+            .login-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>数据二极管</h1>
+   
+        </div>
+        
+        <div class="login-form">
+            <!-- 密码过期提示 -->
+            <!-- <div class="alert alert-warning" id="password-expiry-alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>您的密码将在7天后过期，请及时更改密码。</div>
+            </div> -->
+            
+            <!-- 登录失败提示 -->
+            <div class="alert alert-danger" id="login-fail-alert">
+                <i class="fas fa-exclamation-circle"></i>
+                <div>登录失败次数：<span id="fail-count">0</span>次，剩余<span id="attempts-left">5</span>次尝试机会。</div>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="请输入用户名" value="admin" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="请输入密码"  required>
+                    </div>
+                </div>
+                
+       
+                <button type="submit" class="login-btn">登录系统</button>
+            </form>
+            
+            <!--div class="default-credentials">
+                <p><strong>默认凭据：</strong></p>
+                <p>用户名: admin123</p>
+                <p>密码: admin123</p>
+                <p>双因子认证码: admin123 (可选)</p>
+            </div-->
+            
+            <div class="login-footer">
+                <p>© 北京全路通信信号研究设计院集团有限公司 | <a href="#">版权所有</a> </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const toggle2FA = document.getElementById('toggle-2fa');
+
+            const passwordExpiryAlert = document.getElementById('password-expiry-alert');
+            const loginFailAlert = document.getElementById('login-fail-alert');
+            const loginForm = document.getElementById('loginForm');
+            
+            // 初始化失败次数计数器
+            let failureCount = parseInt(localStorage.getItem('loginFailureCount') || '0');
+            
+            // 更新显示的失败次数
+            function updateFailureDisplay() {
+                const failCount = document.getElementById('fail-count');
+                const attemptsLeft = document.getElementById('attempts-left');
+                
+                failCount.textContent = failureCount;
+                attemptsLeft.textContent = Math.max(0, 5 - failureCount);
+            }
+            
+            // 初始化显示
+            updateFailureDisplay();
+            
+            // 检查是否需要禁用登录按钮
+            if (failureCount >= 5) {
+                const loginButton = document.querySelector('.login-btn');
+                if (loginButton) {
+                    loginButton.disabled = true;
+                    loginButton.innerHTML = '登录已禁用';
+                }
+            }
+            
+            // 为用户名输入框添加事件监听器
+            const usernameInput = document.getElementById('username');
+            if (usernameInput) {
+                usernameInput.addEventListener('input', function() {
+                    // 当用户重新输入用户名时，检查登录按钮是否被禁用
+                    const loginButton = document.querySelector('.login-btn');
+                    if (loginButton && loginButton.disabled && this.value.trim() !== '') {
+                        // 重新启用登录按钮
+                        loginButton.disabled = false;
+                        loginButton.innerHTML = '登录系统';
+                        
+                        // 重置失败计数器
+                        failureCount = 0;
+                        localStorage.setItem('loginFailureCount', '0');
+                        
+                        // 更新显示
+                        updateFailureDisplay();
+                        
+                        // 隐藏失败提示
+                        loginFailAlert.classList.remove('visible');
+                    }
+                });
+            }
+         
+            // 模拟密码过期提示
+            // setTimeout(function() {
+            //     passwordExpiryAlert.classList.add('visible');
+            // }, 1000);
+          
+            // 表单提交事件
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 检查登录按钮是否被禁用
+                const loginButton = document.querySelector('.login-btn');
+                if (loginButton && loginButton.disabled) {
+                    return; // 如果按钮被禁用，直接返回，不执行登录
+                }
+               
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // 禁用登录按钮并显示加载状态
+                const loginBtn = document.querySelector('.login-btn');
+                loginBtn.disabled = true;
+                loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 登录中...';
+                
+                // 与后端CGI程序交互
+                fetch('/cgi-bin/login.cgi', {  
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        command: 'login',
+                        data: {
+                            username: username,
+                            password: password
+                        }
+                        
+                    })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('网络响应异常');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+
+                    logLoginAttempt(username, data.success, data.success ? '用户登录成功' : (data.message || '用户登录失败'));
+                    // 如果有调试信息，显示它
+                    if (data.debug_info && Array.isArray(data.debug_info) && data.debug_info.length > 0) {
+                        //showDebugInfo(data.debug_info);
+                    }
+                    
+                    if (data.success) {
+                        // 登录成功，重置失败计数器
+                        failureCount = 0;
+                        localStorage.setItem('loginFailureCount', '0');
+                        
+                        // 重新启用登录按钮（如果之前被禁用）
+                        const loginButton = document.querySelector('.login-btn');
+                        if (loginButton) {
+                            loginButton.disabled = false;
+                            loginButton.innerHTML = '登录系统';
+                        }
+                        
+                        // 保存用户角色到localStorage
+                        if (data.role) {
+                            localStorage.setItem('userRole', data.role);
+                            console.log('已保存角色:', data.role); // 添加调试输出
+                        }
+                        // 保存用户名到localStorage
+                        localStorage.setItem('username', username);
+                        console.log('已保存用户名:', username); // 添加调试输出
+                        // 登录成功，跳转到index.html
+                         window.location.href = 'home.html';
+                    } else {
+                        // 登录失败，增加失败计数
+                        failureCount++;
+                        localStorage.setItem('loginFailureCount', failureCount.toString());
+                        
+                        // 检查是否达到5次失败
+                        if (failureCount >= 5) {
+                            // 调用F_writelog.cgi记录安全日志
+                            logSecurityAlert(username, failureCount);
+                        }
+                        
+                        // 登录失败，显示错误信息
+                        showLoginError(data.message || '用户名或密码错误');
+                        
+                        // 只有在失败次数未达到5次时才恢复登录按钮状态
+                        if (failureCount < 5) {
+                            loginBtn.disabled = false;
+                            loginBtn.innerHTML = '登录系统';
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('登录请求失败:', error);
+                    // 当后端CGI程序不可用时，使用本地模拟验证（仅用于开发/测试）
+                    // console.warn('后端连接失败，使用本地模拟验证（仅用于开发/测试环境）');
+                    // if (username === 'admin123' && password === 'admin123') {
+                    //     // 保存用户角色和用户名到localStorage
+                    //     localStorage.setItem('userRole', 'admin');
+                    //     localStorage.setItem('username', username);
+                    //     // 本地验证成功，跳转到index.html
+                    //     window.location.href = 'index.html';
+                    // } else {
+                    //     showLoginError('服务器连接失败，使用本地验证：用户名或密码错误');
+                    //     // 恢复登录按钮状态
+                    //     loginBtn.disabled = false;
+                    //     loginBtn.innerHTML = '登录系统';
+                    // }
+                    
+                    // 网络错误也算作登录失败
+                    failureCount++;
+                    localStorage.setItem('loginFailureCount', failureCount.toString());
+                    
+                    // 检查是否达到5次失败
+                    if (failureCount >= 5) {
+                        // 调用F_writelog.cgi记录安全日志
+                        logSecurityAlert(document.getElementById('username').value, failureCount);
+                    }
+                    
+                    // 显示错误信息
+                    showLoginError('服务器连接失败，请稍后再试');
+                    
+                    // 只有在失败次数未达到5次时才恢复登录按钮状态
+                    if (failureCount < 5) {
+                        loginBtn.disabled = false;
+                        loginBtn.innerHTML = '登录系统';
+                    }
+                });
+            });
+            
+            // 记录安全告警日志（连续登录失败）
+            function logSecurityAlert(username, failCount) {
+                const alertData = {
+                    command: 'write_log',
+                    username: username || 'unknown',
+                    module: 'security',
+                    device_type: 'ISM',
+                    log_type: 'SECLOG(2)',  // 安全日志类型
+                    result: 'failure',
+                    content: `连续登录失败${failCount}次，可能存在暴力破解风险`,
+                    pri: 41 // 安
+                };
+
+                fetch('/cgi-bin/F_writelog.cgi', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(alertData)
+                })
+                .then(response => {
+                    if (response.ok) {
+                        console.log('安全告警日志记录成功');
+                    } else {
+                        console.warn('安全告警日志记录失败');
+                    }
+                })
+                .catch(error => {
+                    console.warn('安全告警日志记录异常:', error);
+                });
+            }
+
+ // 记录登录尝试日志
+        function logLoginAttempt(username, success, message) {
+            // 使用统一的 CRSC 后端日志接口写入平台操作日志
+            const logData = {
+                command: 'write_log',
+                username: username,
+                module: 'login',          // 模块标识
+                device_type: 'ISM',       // 设备类型（平台规范）
+                log_type: 'OPERLOG(1)',   // 操作日志类型（平台规范）
+                result: success ? 'success' : 'failure',
+                content:   'client-type(84):web;user-name(85):' + username + ';error-code(87):' + (success ? '0' : '1') + ';用户登录:' + (success ? '登录成功' : '登录失败') + '。result:' + (success ? '成功' : '失败'),
+                pri: 51                   // 登录信息默认PRI
+                
+            };
+
+            // 发送日志到后端（由后端计算时间与IP）
+            fetch('/cgi-bin/F_writelog.cgi', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(logData)
+            })
+            .then(response => {
+                if (response.ok) {
+                    console.log('登录日志记录成功');
+                } else {
+                    console.warn('登录日志记录失败');
+                }
+            })
+            .catch(error => {
+                console.warn('登录日志记录异常:', error);
+            });
+        }
+    
+
+    
+
+            // 显示登录错误
+            function showLoginError(message) {
+                // 更新失败次数显示
+                updateFailureDisplay();
+                
+                // 更新错误消息
+                loginFailAlert.querySelector('div').innerHTML = 
+                    `登录失败: ${message} <br>登录失败次数：<span id="fail-count">${failureCount}</span>次，剩余<span id="attempts-left">${Math.max(0, 5 - failureCount)}</span>次尝试机会。`;
+                
+                if (!loginFailAlert.classList.contains('visible')) {
+                    loginFailAlert.classList.add('visible');
+                }
+                
+                // 如果失败次数达到5次，禁用登录按钮
+                if (failureCount >= 5) {
+                    const loginButton = document.querySelector('.login-btn');
+                    if (loginButton) {
+                        loginButton.disabled = true;
+                        loginButton.innerHTML = '登录已禁用';
+                    }
+                }
+ 
+            }
+        });
+
+
+
+
+        function showDebugInfo(debugMessages) {
+    // 创建调试信息弹窗
+    const debugModal = document.createElement('div');
+    debugModal.style.position = 'fixed';
+    debugModal.style.top = '50%';
+    debugModal.style.left = '50%';
+    debugModal.style.transform = 'translate(-50%, -50%)';
+    debugModal.style.backgroundColor = 'white';
+    debugModal.style.padding = '20px';
+    debugModal.style.borderRadius = '10px';
+    debugModal.style.boxShadow = '0 0 20px rgba(0, 0, 0, 0.3)';
+    debugModal.style.zIndex = '1000';
+    debugModal.style.maxWidth = '80%';
+    debugModal.style.maxHeight = '80%';
+    debugModal.style.overflow = 'auto';
+    
+    // 创建标题
+    const title = document.createElement('h3');
+    title.textContent = '调试信息';
+    title.style.marginTop = '0';
+    title.style.color = '#2c3e50';
+    debugModal.appendChild(title);
+    
+    // 创建调试信息列表
+    const list = document.createElement('ul');
+    list.style.paddingLeft = '20px';
+    
+    debugMessages.forEach(message => {
+        const item = document.createElement('li');
+        item.textContent = message;
+        item.style.marginBottom = '8px';
+        item.style.fontFamily = 'monospace';
+        item.style.fontSize = '14px';
+        list.appendChild(item);
+    });
+    
+    debugModal.appendChild(list);
+    
+    // 创建关闭按钮
+    const closeButton = document.createElement('button');
+    closeButton.textContent = '关闭';
+    closeButton.style.marginTop = '15px';
+    closeButton.style.padding = '8px 16px';
+    closeButton.style.backgroundColor = '#3498db';
+    closeButton.style.color = 'white';
+    closeButton.style.border = 'none';
+    closeButton.style.borderRadius = '4px';
+    closeButton.style.cursor = 'pointer';
+    
+    closeButton.onclick = function() {
+        document.body.removeChild(debugModal);
+        document.body.removeChild(overlay);
+    };
+    
+    debugModal.appendChild(closeButton);
+    
+    // 创建遮罩层
+    const overlay = document.createElement('div');
+    overlay.style.position = 'fixed';
+    overlay.style.top = '0';
+    overlay.style.left = '0';
+    overlay.style.width = '100%';
+    overlay.style.height = '100%';
+    overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+    overlay.style.zIndex = '999';
+    
+    // 添加到文档
+    document.body.appendChild(overlay);
+    document.body.appendChild(debugModal);
+}       
+    </script>
+</body>
+</html>

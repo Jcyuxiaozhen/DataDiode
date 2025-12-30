@@ -1,0 +1,45 @@
+{
+	"rules":	[{
+			"id":	1,
+			"content":	"ip dst 192.168.1.100"
+		}, {
+			"id":	2,
+			"content":	"tcp dst port 8080"
+		}, {
+			"id":	4,
+			"content":	"icmp"
+		}],
+	"bindings":	[{
+			"index":	1,
+			"interface":	"ETH0",
+			"rule":	"null"
+		}, {
+			"index":	2,
+			"interface":	"ETH1",
+			"rule":	"null"
+		}, {
+			"index":	3,
+			"interface":	"ETH2",
+			"rule":	"null"
+		}, {
+			"index":	4,
+			"interface":	"ETH3",
+			"rule":	"null"
+		}, {
+			"index":	5,
+			"interface":	"ETH4",
+			"rule":	"null"
+		}, {
+			"index":	6,
+			"interface":	"ETH5",
+			"rule":	"null"
+		}, {
+			"index":	7,
+			"interface":	"ETH6",
+			"rule":	"null"
+		}, {
+			"index":	8,
+			"interface":	"ETH7",
+			"rule":	"null"
+		}]
+}

@@ -1,0 +1,7 @@
+{
+	"enabled":	false,
+	"server":	"192.168.9.100",
+	"port":	514,
+	"protocol":	"UDP",
+	"mac":	""
+}

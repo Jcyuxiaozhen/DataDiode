@@ -1,0 +1,7 @@
+{
+	"operation_mode":	"single",
+	"output_direction":	"dual",
+	"target_ip":	"",
+	"target_mac":	"",
+	"traffic_ports":	["enp1s0f2", "enp1s0f0", "fm1-mac5", "fm1-mac1", "enp1s0f3", "enp1s0f1", "fm1-mac6", "fm1-mac2"]
+}

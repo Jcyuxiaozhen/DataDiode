@@ -1,0 +1,138 @@
+[16:54:06] config_replay_status start  
+
+[16:54:06] {
+	"interface_config":	{
+		"operation_mode":	"single",
+		"output_direction":	"dual",
+		"target_ip":	"",
+		"target_mac":	"",
+		"traffic_ports":	["enp1s0f2", "enp1s0f0", "fm1-mac5", "fm1-mac1", "enp1s0f3", "enp1s0f1", "fm1-mac6", "fm1-mac2"]
+	},
+	"network_config":	{
+		"ETH0":	{
+			"ip":	"192.168.7.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.7.254"
+		},
+		"ETH1":	{
+			"ip":	"192.168.5.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.5.254"
+		},
+		"ETH2":	{
+			"ip":	"192.168.3.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.3.254"
+		},
+		"ETH3":	{
+			"ip":	"192.168.1.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.1.254"
+		},
+		"ETH4":	{
+			"ip":	"192.168.8.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.254"
+		},
+		"ETH5":	{
+			"ip":	"192.168.6.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.6.254"
+		},
+		"ETH6":	{
+			"ip":	"192.168.4.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.4.254"
+		},
+		"ETH7":	{
+			"ip":	"192.168.2.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.253"
+		},
+		"ETH8":	{
+			"mgmt":	{
+				"ip":	"192.168.10.10",
+				"netmask":	"255.255.255.0",
+				"gateway":	"192.168.9.0"
+			},
+			"data":	{
+				"ip":	"192.168.9.11",
+				"netmask":	"255.255.0.0",
+				"gateway":	"192.168.9.0"
+			}
+		}
+	},
+	"storage_config":	{
+		"storage_period":	7,
+		"last_export_time":	"2018-01-28 17:30:37"
+	}
+}
+[16:54:07] config_replay_status start  
+
+[16:54:07] {
+	"interface_config":	{
+		"operation_mode":	"single",
+		"output_direction":	"dual",
+		"target_ip":	"",
+		"target_mac":	"",
+		"traffic_ports":	["enp1s0f2", "enp1s0f0", "fm1-mac5", "fm1-mac1", "enp1s0f3", "enp1s0f1", "fm1-mac6", "fm1-mac2"]
+	},
+	"network_config":	{
+		"ETH0":	{
+			"ip":	"192.168.7.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.7.254"
+		},
+		"ETH1":	{
+			"ip":	"192.168.5.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.5.254"
+		},
+		"ETH2":	{
+			"ip":	"192.168.3.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.3.254"
+		},
+		"ETH3":	{
+			"ip":	"192.168.1.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.1.254"
+		},
+		"ETH4":	{
+			"ip":	"192.168.8.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.254"
+		},
+		"ETH5":	{
+			"ip":	"192.168.6.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.6.254"
+		},
+		"ETH6":	{
+			"ip":	"192.168.4.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.4.254"
+		},
+		"ETH7":	{
+			"ip":	"192.168.2.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.253"
+		},
+		"ETH8":	{
+			"mgmt":	{
+				"ip":	"192.168.10.10",
+				"netmask":	"255.255.255.0",
+				"gateway":	"192.168.9.0"
+			},
+			"data":	{
+				"ip":	"192.168.9.11",
+				"netmask":	"255.255.0.0",
+				"gateway":	"192.168.9.0"
+			}
+		}
+	},
+	"storage_config":	{
+		"storage_period":	7,
+		"last_export_time":	"2018-01-28 17:30:37"
+	}
+}
