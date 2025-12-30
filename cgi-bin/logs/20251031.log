@@ -1,0 +1,967 @@
+[03:44:36] config_replay_status start  
+
+[03:44:36] {
+	"interface_config":	{
+		"operation_mode":	"dual",
+		"output_direction":	"single",
+		"target_ip":	"",
+		"target_mac":	"",
+		"traffic_bridges":	["br2"]
+	},
+	"network_config":	{
+		"ETH0":	{
+			"ip":	"192.168.7.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.7.255"
+		},
+		"ETH1":	{
+			"ip":	"192.168.5.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.5.0"
+		},
+		"ETH2":	{
+			"ip":	"192.168.3.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.3.0"
+		},
+		"ETH3":	{
+			"ip":	"192.168.1.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.1.0"
+		},
+		"ETH4":	{
+			"ip":	"192.168.8.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH5":	{
+			"ip":	"192.168.6.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.6.255"
+		},
+		"ETH6":	{
+			"ip":	"192.168.4.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.4.255"
+		},
+		"ETH7":	{
+			"ip":	"192.168.2.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH8":	{
+			"mgmt":	{
+				"ip":	"192.168.10.222",
+				"netmask":	"255.255.255.0",
+				"gateway":	"192.168.10.13"
+			},
+			"data":	{
+				"ip":	"192.168.9.10",
+				"netmask":	"255.255.0.0",
+				"gateway":	"192.168.9.10"
+			}
+		}
+	},
+	"storage_config":	{
+		"storage_period":	5,
+		"last_export_time":	"2018-01-28 17:30:37"
+	}
+}
+[03:56:36] config_replay_status start  
+
+[03:56:36] {
+	"interface_config":	{
+		"operation_mode":	"dual",
+		"output_direction":	"single",
+		"target_ip":	"",
+		"target_mac":	"",
+		"traffic_bridges":	["br2"]
+	},
+	"network_config":	{
+		"ETH0":	{
+			"ip":	"192.168.7.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.7.255"
+		},
+		"ETH1":	{
+			"ip":	"192.168.5.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.5.0"
+		},
+		"ETH2":	{
+			"ip":	"192.168.3.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.3.0"
+		},
+		"ETH3":	{
+			"ip":	"192.168.1.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.1.0"
+		},
+		"ETH4":	{
+			"ip":	"192.168.8.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH5":	{
+			"ip":	"192.168.6.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.6.255"
+		},
+		"ETH6":	{
+			"ip":	"192.168.4.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.4.255"
+		},
+		"ETH7":	{
+			"ip":	"192.168.2.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH8":	{
+			"mgmt":	{
+				"ip":	"192.168.10.222",
+				"netmask":	"255.255.255.0",
+				"gateway":	"192.168.10.13"
+			},
+			"data":	{
+				"ip":	"192.168.9.10",
+				"netmask":	"255.255.0.0",
+				"gateway":	"192.168.9.10"
+			}
+		}
+	},
+	"storage_config":	{
+		"storage_period":	5,
+		"last_export_time":	"2018-01-28 17:30:37"
+	}
+}
+[03:56:39] config_file start  
+
+[03:56:39] Received configuration:
+
+[03:56:39] Operation Mode: single
+
+[03:56:39] Output Direction: single
+
+[03:56:39] Target IP: 
+
+[03:56:39] Target MAC: 
+
+[03:56:39] Traffic Ports: 
+[03:56:39] enp1s0f0
+[03:56:39] enp1s0f1
+[03:56:39]  
+
+[03:56:39] config_file save ok 
+
+[03:56:39] {
+	"success":	true,
+	"message":	"Configuration saved successfully"
+}
+[03:56:39] clear ok
+
+[03:56:39] 33
+
+[03:56:39] 44
+
+[03:56:39] Successfully changed to directory /var/www/goahead/cgi-bin 
+
+[03:56:39] port_forward is running
+
+[03:56:40] config_file start  
+
+[03:56:40] Received configuration:
+
+[03:56:40] Operation Mode: single
+
+[03:56:40] Output Direction: single
+
+[03:56:40] Target IP: 
+
+[03:56:40] Target MAC: 
+
+[03:56:40] Traffic Ports: 
+[03:56:40] enp1s0f0
+[03:56:40] enp1s0f1
+[03:56:40]  
+
+[03:56:40] config_file save ok 
+
+[03:56:40] {
+	"success":	true,
+	"message":	"Configuration saved successfully"
+}
+[03:56:40] clear ok
+
+[03:56:40] 33
+
+[03:56:40] 44
+
+[03:56:40] Successfully changed to directory /var/www/goahead/cgi-bin 
+
+[03:56:40] port_forward is running
+
+[03:56:40] Application started successfully
+
+[03:56:41] Application started successfully
+
+[05:22:21] config_replay_status start  
+
+[05:22:21] {
+	"interface_config":	{
+		"operation_mode":	"single",
+		"output_direction":	"single",
+		"target_ip":	"",
+		"target_mac":	"",
+		"traffic_ports":	["enp1s0f0", "enp1s0f1"]
+	},
+	"network_config":	{
+		"ETH0":	{
+			"ip":	"192.168.7.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.7.255"
+		},
+		"ETH1":	{
+			"ip":	"192.168.5.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.5.0"
+		},
+		"ETH2":	{
+			"ip":	"192.168.3.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.3.0"
+		},
+		"ETH3":	{
+			"ip":	"192.168.1.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.1.0"
+		},
+		"ETH4":	{
+			"ip":	"192.168.8.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH5":	{
+			"ip":	"192.168.6.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.6.255"
+		},
+		"ETH6":	{
+			"ip":	"192.168.4.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.4.255"
+		},
+		"ETH7":	{
+			"ip":	"192.168.2.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH8":	{
+			"mgmt":	{
+				"ip":	"192.168.10.222",
+				"netmask":	"255.255.255.0",
+				"gateway":	"192.168.10.13"
+			},
+			"data":	{
+				"ip":	"192.168.9.10",
+				"netmask":	"255.255.0.0",
+				"gateway":	"192.168.9.10"
+			}
+		}
+	},
+	"storage_config":	{
+		"storage_period":	5,
+		"last_export_time":	"2018-01-28 17:30:37"
+	}
+}
+[05:25:12] config_replay_status start  
+
+[05:25:12] {
+	"interface_config":	{
+		"operation_mode":	"single",
+		"output_direction":	"single",
+		"target_ip":	"",
+		"target_mac":	"",
+		"traffic_ports":	["enp1s0f0", "enp1s0f1"]
+	},
+	"network_config":	{
+		"ETH0":	{
+			"ip":	"192.168.7.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.7.255"
+		},
+		"ETH1":	{
+			"ip":	"192.168.5.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.5.0"
+		},
+		"ETH2":	{
+			"ip":	"192.168.3.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.3.0"
+		},
+		"ETH3":	{
+			"ip":	"192.168.1.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.1.0"
+		},
+		"ETH4":	{
+			"ip":	"192.168.8.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH5":	{
+			"ip":	"192.168.6.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.6.255"
+		},
+		"ETH6":	{
+			"ip":	"192.168.4.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.4.255"
+		},
+		"ETH7":	{
+			"ip":	"192.168.2.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH8":	{
+			"mgmt":	{
+				"ip":	"192.168.10.222",
+				"netmask":	"255.255.255.0",
+				"gateway":	"192.168.10.13"
+			},
+			"data":	{
+				"ip":	"192.168.9.10",
+				"netmask":	"255.255.0.0",
+				"gateway":	"192.168.9.10"
+			}
+		}
+	},
+	"storage_config":	{
+		"storage_period":	5,
+		"last_export_time":	"2018-01-28 17:30:37"
+	}
+}
+[06:33:49] config_replay_status start  
+
+[06:33:49] {
+	"interface_config":	{
+		"operation_mode":	"single",
+		"output_direction":	"single",
+		"target_ip":	"",
+		"target_mac":	"",
+		"traffic_ports":	["enp1s0f0", "enp1s0f1"]
+	},
+	"network_config":	{
+		"ETH0":	{
+			"ip":	"192.168.7.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.7.255"
+		},
+		"ETH1":	{
+			"ip":	"192.168.5.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.5.0"
+		},
+		"ETH2":	{
+			"ip":	"192.168.3.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.3.0"
+		},
+		"ETH3":	{
+			"ip":	"192.168.1.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.1.0"
+		},
+		"ETH4":	{
+			"ip":	"192.168.8.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH5":	{
+			"ip":	"192.168.6.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.6.255"
+		},
+		"ETH6":	{
+			"ip":	"192.168.4.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.4.255"
+		},
+		"ETH7":	{
+			"ip":	"192.168.2.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH8":	{
+			"mgmt":	{
+				"ip":	"192.168.10.222",
+				"netmask":	"255.255.255.0",
+				"gateway":	"192.168.10.13"
+			},
+			"data":	{
+				"ip":	"192.168.9.10",
+				"netmask":	"255.255.0.0",
+				"gateway":	"192.168.9.10"
+			}
+		}
+	},
+	"storage_config":	{
+		"storage_period":	5,
+		"last_export_time":	"2018-01-28 17:30:37"
+	}
+}
+[07:14:48] config_replay_status start  
+
+[07:14:48] {
+	"interface_config":	{
+		"operation_mode":	"single",
+		"output_direction":	"single",
+		"target_ip":	"",
+		"target_mac":	"",
+		"traffic_ports":	["enp1s0f0", "enp1s0f1"]
+	},
+	"network_config":	{
+		"ETH0":	{
+			"ip":	"192.168.7.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.7.255"
+		},
+		"ETH1":	{
+			"ip":	"192.168.5.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.5.0"
+		},
+		"ETH2":	{
+			"ip":	"192.168.3.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.3.0"
+		},
+		"ETH3":	{
+			"ip":	"192.168.1.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.1.0"
+		},
+		"ETH4":	{
+			"ip":	"192.168.8.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH5":	{
+			"ip":	"192.168.6.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.6.255"
+		},
+		"ETH6":	{
+			"ip":	"192.168.4.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.4.255"
+		},
+		"ETH7":	{
+			"ip":	"192.168.2.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH8":	{
+			"mgmt":	{
+				"ip":	"192.168.10.222",
+				"netmask":	"255.255.255.0",
+				"gateway":	"192.168.10.13"
+			},
+			"data":	{
+				"ip":	"192.168.9.10",
+				"netmask":	"255.255.0.0",
+				"gateway":	"192.168.9.10"
+			}
+		}
+	},
+	"storage_config":	{
+		"storage_period":	5,
+		"last_export_time":	"2018-01-28 17:30:37"
+	}
+}
+[09:05:33] config_replay_status start  
+
+[09:05:33] {
+	"interface_config":	{
+		"operation_mode":	"single",
+		"output_direction":	"single",
+		"target_ip":	"",
+		"target_mac":	"",
+		"traffic_ports":	["enp1s0f0", "enp1s0f1"]
+	},
+	"network_config":	{
+		"ETH0":	{
+			"ip":	"192.168.7.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.7.255"
+		},
+		"ETH1":	{
+			"ip":	"192.168.5.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.5.0"
+		},
+		"ETH2":	{
+			"ip":	"192.168.3.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.3.0"
+		},
+		"ETH3":	{
+			"ip":	"192.168.1.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.1.0"
+		},
+		"ETH4":	{
+			"ip":	"192.168.8.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH5":	{
+			"ip":	"192.168.6.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.6.255"
+		},
+		"ETH6":	{
+			"ip":	"192.168.4.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.4.255"
+		},
+		"ETH7":	{
+			"ip":	"192.168.2.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH8":	{
+			"mgmt":	{
+				"ip":	"192.168.10.222",
+				"netmask":	"255.255.255.0",
+				"gateway":	"192.168.10.13"
+			},
+			"data":	{
+				"ip":	"192.168.9.10",
+				"netmask":	"255.255.0.0",
+				"gateway":	"192.168.9.10"
+			}
+		}
+	},
+	"storage_config":	{
+		"storage_period":	5,
+		"last_export_time":	"2018-01-28 17:30:37"
+	}
+}
+[09:05:37] config_file start  
+
+[09:05:37] Received configuration:
+
+[09:05:37] Operation Mode: dual
+
+[09:05:37] Output Direction: single
+
+[09:05:37] Target IP: 
+
+[09:05:37] Target MAC: 
+
+[09:05:37] Traffic Bridges: 
+[09:05:37] br2
+[09:05:37]  
+
+[09:05:37] config_file save ok 
+
+[09:05:37] {
+	"success":	true,
+	"message":	"Configuration saved successfully"
+}
+[09:05:37] clear ok
+
+[09:05:37] 33
+
+[09:05:37] 44
+
+[09:05:37] Successfully changed to directory /var/www/goahead/cgi-bin 
+
+[09:05:37] port_forward is running
+
+[09:05:38] Application started successfully
+
+[09:05:42] config_file start  
+
+[09:05:42] Received configuration:
+
+[09:05:42] Operation Mode: single
+
+[09:05:42] Output Direction: single
+
+[09:05:42] Target IP: 
+
+[09:05:42] Target MAC: 
+
+[09:05:42] Traffic Ports: 
+[09:05:42] enp1s0f0
+[09:05:42] enp1s0f1
+[09:05:42]  
+
+[09:05:42] config_file save ok 
+
+[09:05:42] {
+	"success":	true,
+	"message":	"Configuration saved successfully"
+}
+[09:05:42] clear ok
+
+[09:05:42] 33
+
+[09:05:42] 44
+
+[09:05:42] Successfully changed to directory /var/www/goahead/cgi-bin 
+
+[09:05:42] port_forward is running
+
+[09:05:43] Application started successfully
+
+[09:07:18] config_replay_status start  
+
+[09:07:18] {
+	"interface_config":	{
+		"operation_mode":	"single",
+		"output_direction":	"single",
+		"target_ip":	"",
+		"target_mac":	"",
+		"traffic_ports":	["enp1s0f0", "enp1s0f1"]
+	},
+	"network_config":	{
+		"ETH0":	{
+			"ip":	"192.168.7.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.7.255"
+		},
+		"ETH1":	{
+			"ip":	"192.168.5.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.5.0"
+		},
+		"ETH2":	{
+			"ip":	"192.168.3.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.3.0"
+		},
+		"ETH3":	{
+			"ip":	"192.168.1.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.1.0"
+		},
+		"ETH4":	{
+			"ip":	"192.168.8.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH5":	{
+			"ip":	"192.168.6.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.6.255"
+		},
+		"ETH6":	{
+			"ip":	"192.168.4.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.4.255"
+		},
+		"ETH7":	{
+			"ip":	"192.168.2.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH8":	{
+			"mgmt":	{
+				"ip":	"192.168.10.222",
+				"netmask":	"255.255.255.0",
+				"gateway":	"192.168.10.13"
+			},
+			"data":	{
+				"ip":	"192.168.9.10",
+				"netmask":	"255.255.0.0",
+				"gateway":	"192.168.9.10"
+			}
+		}
+	},
+	"storage_config":	{
+		"storage_period":	5,
+		"last_export_time":	"2018-01-28 17:30:37"
+	}
+}
+[09:07:22] config_file start  
+
+[09:07:22] Received configuration:
+
+[09:07:22] Operation Mode: dual
+
+[09:07:22] Output Direction: single
+
+[09:07:22] Target IP: 
+
+[09:07:22] Target MAC: 
+
+[09:07:22] Traffic Bridges: 
+[09:07:22] br2
+[09:07:22]  
+
+[09:07:22] config_file save ok 
+
+[09:07:22] {
+	"success":	true,
+	"message":	"Configuration saved successfully"
+}
+[09:07:22] clear ok
+
+[09:07:22] 33
+
+[09:07:22] 44
+
+[09:07:22] Successfully changed to directory /var/www/goahead/cgi-bin 
+
+[09:07:22] port_forward is running
+
+[09:07:23] Application started successfully
+
+[09:07:28] config_replay_status start  
+
+[09:07:28] {
+	"interface_config":	{
+		"operation_mode":	"dual",
+		"output_direction":	"single",
+		"target_ip":	"",
+		"target_mac":	"",
+		"traffic_bridges":	["br2"]
+	},
+	"network_config":	{
+		"ETH0":	{
+			"ip":	"192.168.7.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.7.255"
+		},
+		"ETH1":	{
+			"ip":	"192.168.5.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.5.0"
+		},
+		"ETH2":	{
+			"ip":	"192.168.3.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.3.0"
+		},
+		"ETH3":	{
+			"ip":	"192.168.1.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.1.0"
+		},
+		"ETH4":	{
+			"ip":	"192.168.8.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH5":	{
+			"ip":	"192.168.6.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.6.255"
+		},
+		"ETH6":	{
+			"ip":	"192.168.4.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.4.255"
+		},
+		"ETH7":	{
+			"ip":	"192.168.2.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH8":	{
+			"mgmt":	{
+				"ip":	"192.168.10.222",
+				"netmask":	"255.255.255.0",
+				"gateway":	"192.168.10.13"
+			},
+			"data":	{
+				"ip":	"192.168.9.10",
+				"netmask":	"255.255.0.0",
+				"gateway":	"192.168.9.10"
+			}
+		}
+	},
+	"storage_config":	{
+		"storage_period":	5,
+		"last_export_time":	"2018-01-28 17:30:37"
+	}
+}
+[09:18:30] config_replay_status start  
+
+[09:18:30] {
+	"interface_config":	{
+		"operation_mode":	"dual",
+		"output_direction":	"single",
+		"target_ip":	"",
+		"target_mac":	"",
+		"traffic_bridges":	["br2"]
+	},
+	"network_config":	{
+		"ETH0":	{
+			"ip":	"192.168.7.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.7.255"
+		},
+		"ETH1":	{
+			"ip":	"192.168.5.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.5.0"
+		},
+		"ETH2":	{
+			"ip":	"192.168.3.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.3.0"
+		},
+		"ETH3":	{
+			"ip":	"192.168.1.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.1.0"
+		},
+		"ETH4":	{
+			"ip":	"192.168.8.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH5":	{
+			"ip":	"192.168.6.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.6.255"
+		},
+		"ETH6":	{
+			"ip":	"192.168.4.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.4.255"
+		},
+		"ETH7":	{
+			"ip":	"192.168.2.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH8":	{
+			"mgmt":	{
+				"ip":	"192.168.10.222",
+				"netmask":	"255.255.255.0",
+				"gateway":	"192.168.10.13"
+			},
+			"data":	{
+				"ip":	"192.168.9.10",
+				"netmask":	"255.255.0.0",
+				"gateway":	"192.168.9.10"
+			}
+		}
+	},
+	"storage_config":	{
+		"storage_period":	5,
+		"last_export_time":	"2018-01-28 17:30:37"
+	}
+}
+[09:18:34] config_file start  
+
+[09:18:34] Received configuration:
+
+[09:18:34] Operation Mode: single
+
+[09:18:34] Output Direction: single
+
+[09:18:34] Target IP: 
+
+[09:18:34] Target MAC: 
+
+[09:18:34] Traffic Ports: 
+[09:18:34] enp1s0f0
+[09:18:34] enp1s0f1
+[09:18:34]  
+
+[09:18:34] config_file save ok 
+
+[09:18:34] {
+	"success":	true,
+	"message":	"Configuration saved successfully"
+}
+[09:18:34] clear ok
+
+[09:18:34] 33
+
+[09:18:34] 44
+
+[09:18:34] Successfully changed to directory /var/www/goahead/cgi-bin 
+
+[09:18:34] port_forward is running
+
+[09:18:35] Application started successfully
+
+[14:01:12] config_replay_status start  
+
+[14:01:12] {
+	"interface_config":	{
+		"operation_mode":	"single",
+		"output_direction":	"single",
+		"target_ip":	"",
+		"target_mac":	"",
+		"traffic_ports":	["enp1s0f0", "enp1s0f1"]
+	},
+	"network_config":	{
+		"ETH0":	{
+			"ip":	"192.168.7.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.7.255"
+		},
+		"ETH1":	{
+			"ip":	"192.168.5.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.5.0"
+		},
+		"ETH2":	{
+			"ip":	"192.168.3.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.3.0"
+		},
+		"ETH3":	{
+			"ip":	"192.168.1.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.1.0"
+		},
+		"ETH4":	{
+			"ip":	"192.168.8.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH5":	{
+			"ip":	"192.168.6.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.6.255"
+		},
+		"ETH6":	{
+			"ip":	"192.168.4.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.4.255"
+		},
+		"ETH7":	{
+			"ip":	"192.168.2.10",
+			"netmask":	"255.255.255.0",
+			"gateway":	"192.168.8.255"
+		},
+		"ETH8":	{
+			"mgmt":	{
+				"ip":	"192.168.10.222",
+				"netmask":	"255.255.255.0",
+				"gateway":	"192.168.10.13"
+			},
+			"data":	{
+				"ip":	"192.168.9.10",
+				"netmask":	"255.255.0.0",
+				"gateway":	"192.168.9.10"
+			}
+		}
+	},
+	"storage_config":	{
+		"storage_period":	5,
+		"last_export_time":	"2018-01-28 17:30:37"
+	}
+}

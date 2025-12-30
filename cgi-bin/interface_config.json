@@ -1,0 +1,7 @@
+{
+	"operation_mode":	"single",
+	"output_direction":	"single",
+	"target_ip":	"",
+	"target_mac":	"",
+	"traffic_ports":	["enp1s0f0", "enp1s0f1"]
+}

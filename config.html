@@ -1,0 +1,3030 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据二极管系统 - 系统配置</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/config_base.css">
+    <link rel="stylesheet" href="css/config_components.css">
+    <link rel="stylesheet" href="css/config_utilities.css">
+    <script src="JS/logout.js"></script>
+    <style>
+      <style>
+        /* 网口配置网格布局样式 */
+        .interface-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 单列布局 */
+            gap: 15px; /* 网格间距 */
+            margin-top: 20px;
+        }
+
+        /* 网口表头样式 */
+        .interface-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 0.5fr; /* 5列布局：名称、IP、掩码、网关、操作 */
+            background-color: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: left; /* 修改为左对齐 */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 网口卡片样式 */
+        .interface-card {
+            background-color: white;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease; /* 平滑过渡效果 */
+        }
+
+        /* 网口卡片悬停效果 */
+        .interface-card:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 悬停时增强阴影效果 */
+        }
+
+        /* 网口内容布局样式 */
+        .interface-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 0.5fr; /* 与表头相同的5列布局 */
+            padding: 15px;
+            align-items: center;
+            text-align: left; /* 修改为左对齐 */
+        }
+
+        /* 网口名称容器样式 */
+        .interface-name {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px; /* 图标与文本间距 */
+        }
+
+        /* 网口图标样式 */
+        .interface-icon {
+            font-size: 1.2rem;
+            color: #2196F3; /* 蓝色图标 */
+        }
+
+        /* IP信息样式 - 使用等宽字体便于阅读 */
+        .ip-info {
+            font-family: monospace; /* 等宽字体 */
+            font-size: 0.95rem;
+        }
+
+        /* 操作按钮基础样式 */
+        .action-btn {
+            background-color: #2196F3; /* 蓝色背景 */
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s; /* 颜色过渡效果 */
+        }
+
+        /* 操作按钮悬停效果 */
+        .action-btn:hover {
+            background-color: #0d8bf2; /* 深蓝色 */
+        }
+        
+        /* 切换按钮样式 */
+        .switch-btn {
+            background-color: #007bff; /* 蓝色背景 */
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            width: auto;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 轻微阴影效果 */
+            transition: all 0.3s ease; /* 平滑过渡效果 */
+        }
+        
+        /* 切换按钮悬停效果 */
+        .switch-btn:hover {
+            background-color: #0069d9; /* 深蓝色 */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* 增强阴影效果 */
+        }
+        
+        /* 表单输入框样式 */
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: all 0.3s ease; /* 过渡效果 */
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); /* 内阴影效果 */
+        }
+        
+        /* 表单输入框聚焦效果 */
+        .form-input:focus {
+            border-color: #007bff; /* 蓝色边框 */
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); /* 蓝色光晕效果 */
+            outline: none; /* 移除默认聚焦轮廓 */
+        }
+        
+        /* 表单组样式 */
+        .form-group {
+            margin-bottom: 20px; /* 表单组间距 */
+        }
+        
+        /* 样式化表单容器 */
+        .styled-form {
+            padding: 20px;
+            background-color: #f9f9f9; /* 浅灰色背景 */
+            border-radius: 8px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05); /* 内阴影效果 */
+        }
+        
+        /* 表单标签样式 */
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500; /* 中等粗细 */
+            color: #333;
+            transform: translateY(-1px); /* 微调位置 */
+        }
+
+        /* 模态框基础样式 */
+        .modal {
+            display: none; /* 默认隐藏 */
+            position: fixed; /* 固定定位 */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* 半透明黑色背景 */
+            z-index: 1000; /* 确保在其他元素之上 */
+        }
+
+        /* 模态框内容容器 */
+        .modal-content {
+            position: relative;
+            background-color: white;
+            margin: 10% auto; /* 垂直居中 */
+            padding: 20px;
+            border-radius: 8px;
+            width: 500px;
+            max-width: 90%; /* 响应式宽度 */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); /* 阴影效果 */
+        }
+
+        /* 关闭按钮样式 */
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #aaa; /* 浅灰色 */
+            cursor: pointer;
+        }
+
+        /* 关闭按钮悬停效果 */
+        .close-btn:hover {
+            color: #333; /* 深灰色 */
+        }
+
+        /* 表单操作按钮容器 */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end; /* 右对齐 */
+            gap: 10px; /* 按钮间距 */
+            margin-top: 20px;
+        }
+
+        /* 取消按钮样式 */
+        .cancel-btn {
+            background-color: #f1f1f1; /* 浅灰色背景 */
+            color: #333;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease; /* 过渡效果 */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* 轻微阴影 */
+        }
+        
+        /* 取消按钮悬停效果 */
+        .cancel-btn:hover {
+            background-color: #e0e0e0; /* 深灰色 */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 增强阴影 */
+            transform: translateY(-1px); /* 微上移效果 */
+        }
+
+        /* 保存按钮样式 */
+        .save-btn {
+            background-color: #4CAF50; /* 绿色背景 */
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease; /* 过渡效果 */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 轻微阴影 */
+        }
+        
+        /* 保存按钮悬停效果 */
+        .save-btn:hover {
+            background-color: #3d9140; /* 深绿色 */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* 增强阴影 */
+            transform: translateY(-1px); /* 微上移效果 */
+        }
+
+        /* 状态消息样式 */
+        .status.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <div class="top-header">
+        <div class="header-left">
+            <div class="logo"><img src="./pic/log.png" alt="CRSC"></div>
+            <div class="system-name">数据二极管</div>
+        </div>
+        <div class="header-right">
+            <div class="current-time" id="current-time">2025-09-05 17:00:29</div>
+            <div class="user-info">
+                <i class="fas fa-user"></i>
+                <span id="user-info-span"></span>
+            </div>
+            <button class="logout-btn" onclick="location.href='index.html'" style="width: 78px; height: 31px; font-size: 14px;">
+                <i class="fas fa-sign-out-alt"></i> 退出
+            </button>
+        </div>
+    </div>
+
+    <!-- 顶部导航菜单 -->
+    <div class="top-nav">
+        <a href="home.html" class="nav-item">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>首页</span>
+        </a>
+        <a href="config.html" class="nav-item">
+            <i class="fas fa-cog"></i>
+            <span>配置管理</span>
+        </a>
+        <a href="alert.html" class="nav-item">
+            <i class="fas fa-bell"></i>
+            <span>告警管理</span>
+        </a>
+        <a href="audit.html" class="nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            <span>日志审计</span>
+        </a>
+        <a href="admin.html" class="nav-item">
+            <i class="fas fa-user-shield"></i>
+            <span>系统管理</span>
+        </a>
+    </div>
+
+    <div class="main-container">
+        <div class="content-area">
+            <h1 class="module-title" style="font-size :28px;">系统配置</h1>
+
+            <!-- 接口配置区 -->
+            <div class="config-section">
+                <h2 class="section-title">接口配置</h2>
+
+                <div class="form-group">
+                    <label>工作模式</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="mode-single" name="operation-mode" value="single" checked>
+                            <label for="mode-single">单端模式</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="mode-dual" name="operation-mode" value="dual">
+                            <label for="mode-dual">双端模式</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 单端模式配置 -->
+                <div id="single-mode-config" class="mode-config active">
+                    <div class="form-group">
+                        <label>流量采集端口选择 (单端模式)</label>
+                         <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="port1" name="ports" value="enp1s0f2" checked>
+                                <label for="port1">ETH0</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="port2" name="ports" value="enp1s0f0" checked>
+                                <label for="port2">ETH1</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="port3" name="ports" value="fm1-mac5" checked>
+                                <label for="port3">ETH2</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="port4" name="ports" value="fm1-mac1" checked>
+                                <label for="port4">ETH3</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="port5" name="ports" value="enp1s0f3">
+                                <label for="port5">ETH4</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="port6" name="ports" value="enp1s0f1">
+                                <label for="port6">ETH5</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="port7" name="ports" value="fm1-mac6">
+                                <label for="port7">ETH6</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="port8" name="ports" value="fm1-mac2">
+                                <label for="port8">ETH7</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 双端模式配置 -->
+                <div id="dual-mode-config" class="mode-config">
+                    <div class="form-group">
+                        <label>流量采集端口对选择(双端模式)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bridge0" name="br" value="br0">
+                                <label for="bridge0">br0</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bridge1" name="br" value="br1">
+                                <label for="bridge1">br1</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bridge2" name="br" value="br2">
+                                <label for="bridge2">br2</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bridge3" name="br" value="br3">
+                                <label for="bridge3">br3</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>输出端口配置 (fm1-mac4)</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="direction-single" name="output-direction" value="single" checked>
+                            <label for="direction-single">单向</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="direction-dual" name="output-direction" value="dual">
+                            <label for="direction-dual">双向</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="form-group">
+                    <label for="target-ip">目标IP地址</label>
+                    <input type="text" id="target-ip" class="form-control" placeholder="例如: 192.168.1.100">
+                </div>
+
+                <div class="form-group">
+                    <label for="target-mac">目标MAC地址</label>
+                    <input type="text" id="target-mac" class="form-control" placeholder="例如: 00:1A:2B:3C:4D:5E">
+                </div> -->
+
+                <button class="btn btn-primary" id="save-all-btn">保存接口配置</button>
+            </div>
+
+        <div class="card" style="margin-bottom: 20px; border: 0px solid #ccc; ">
+            <header class="header-net">
+                <!-- <i class="bi bi-gear" style="margin-right: 10px;font-size: 26px;" class="text-align:left"></i> -->
+                <span style="font-size: 28px;">管理网口配置</span>
+            </header>
+
+            <div class="interface-grid">
+                <!-- 表头 -->
+                <div class="interface-header">
+                    <div>网口</div>
+                    <div>IP地址</div>
+                    <div>子网掩码</div>
+                    <div>网关</div>
+                    <div>操作</div>
+                </div>
+                <!-- 数据网口 1 -->
+                <div class="interface-card data" id="data-interface-1">
+                    <div class="interface-content">
+                        <div class="interface-name">
+                            <i class="fas fa-network-wired interface-icon"></i>
+                            <h3 style="font-size: 18px;">ETH0</h3>
+                        </div>
+                        <div class="ip-info"></div>
+                        <div class="ip-info"></div>
+                        <div class="ip-info"></div>
+                        <div>
+                            <button class="action-btn" onclick="openEditModal('data-interface-1', 'ETH0')">
+                                <i class="fas fa-edit"></i> 修改
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 数据网口 2 -->
+                <div class="interface-card data" id="data-interface-2">
+                    <div class="interface-content">
+                        <div class="interface-name">
+                            <i class="fas fa-network-wired interface-icon"></i>
+                            <h3 style="font-size: 18px;">ETH1</h3>
+                        </div>
+                        <div class="ip-info"></div>
+                        <div class="ip-info"></div>
+                        <div class="ip-info"></div>
+                        <div>
+                            <button class="action-btn" onclick="openEditModal('data-interface-2', 'ETH1')">
+                                <i class="fas fa-edit"></i> 修改
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 数据网口 3 -->
+                <div class="interface-card data" id="data-interface-3">
+                    <div class="interface-content">
+                        <div class="interface-name">
+                            <i class="fas fa-network-wired interface-icon"></i>
+                            <h3 style="font-size: 18px;">ETH2</h3>
+                        </div>
+                        <div class="ip-info"> </div>
+                        <div class="ip-info"> </div>
+                        <div class="ip-info"> </div>
+                        <div>
+                            <button class="action-btn" onclick="openEditModal('data-interface-3', 'ETH2')">
+                                <i class="fas fa-edit"></i> 修改
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 数据网口 4 -->
+                <div class="interface-card data" id="data-interface-4">
+                    <div class="interface-content">
+                        <div class="interface-name">
+                            <i class="fas fa-network-wired interface-icon"></i>
+                            <h3 style="font-size: 18px;">ETH3</h3>
+                        </div>
+                        <div class="ip-info"> </div>
+                        <div class="ip-info"> </div>
+                        <div class="ip-info"> </div>
+                        <div>
+                            <button class="action-btn" onclick="openEditModal('data-interface-4', 'ETH3')">
+                                <i class="fas fa-edit"></i> 修改
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 数据网口 5 -->
+                <div class="interface-card data" id="data-interface-5">
+                    <div class="interface-content">
+                        <div class="interface-name">
+                            <i class="fas fa-network-wired interface-icon"></i>
+                            <h3 style="font-size: 18px;">ETH4</h3>
+                        </div>
+                        <div class="ip-info"> </div>
+                        <div class="ip-info"> </div>
+                        <div class="ip-info"></div>
+                        <div>
+                            <button class="action-btn" onclick="openEditModal('data-interface-5', 'ETH4')">
+                                <i class="fas fa-edit"></i> 修改
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 数据网口 6 -->
+                <div class="interface-card data" id="data-interface-6">
+                    <div class="interface-content">
+                        <div class="interface-name">
+                            <i class="fas fa-network-wired interface-icon"></i>
+                            <h3 style="font-size: 18px;">ETH5</h3>
+                        </div>
+                        <div class="ip-info"> </div>
+                        <div class="ip-info"> </div>
+                        <div class="ip-info"> </div>
+                        <div>
+                            <button class="action-btn" onclick="openEditModal('data-interface-6', 'ETH5')">
+                                <i class="fas fa-edit"></i> 修改
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 数据网口 7 -->
+                <div class="interface-card data" id="data-interface-7">
+                    <div class="interface-content">
+                        <div class="interface-name">
+                            <i class="fas fa-network-wired interface-icon"></i>
+                            <h3 style="font-size: 18px;">ETH6</h3>
+                        </div>
+                        <div class="ip-info"> </div>
+                        <div class="ip-info"> </div>
+                        <div class="ip-info"> </div>
+                        <div>
+                            <button class="action-btn" onclick="openEditModal('data-interface-7', 'ETH6')">
+                                <i class="fas fa-edit"></i> 修改
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 数据网口 8 -->
+                <div class="interface-card data" id="data-interface-8">
+                    <div class="interface-content">
+                        <div class="interface-name">
+                            <i class="fas fa-network-wired interface-icon"></i>
+                            <h3 style="font-size: 18px;">ETH7</h3>
+                        </div>
+                        <div class="ip-info"> </div>
+                        <div class="ip-info"> </div>
+                        <div class="ip-info"> </div>
+                        <div>
+                            <button class="action-btn" onclick="openEditModal('data-interface-8', 'ETH7')">
+                                <i class="fas fa-edit"></i> 修改
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 合并的管理网口和数据外发网口 -->
+                <div class="interface-card mgmt" id="combined-interface">
+                    <div class="interface-content">
+                        <div class="interface-name">
+                            <i class="fas fa-network-wired interface-icon"></i>
+                            <h3 style="font-size: 18px;">ETH8</h3>
+                        </div>
+                        <div style="display: flex; flex-direction: column;">
+                            <div style="margin-bottom: 5px;">
+                                <span id="mgmt-ip" class="ip-info"> </span>
+                            </div>
+                            <div>
+                                <span id="data-ip" class="ip-info"> </span>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column;">
+                            <div style="margin-bottom: 5px;">
+                                <span id="mgmt-mask" class="ip-info"> </span>
+                            </div>
+                            <div>
+                                <span id="data-mask" class="ip-info"> </span>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column;">
+                            <div style="margin-bottom: 5px;">
+                                <span id="mgmt-gateway" class="ip-info"> </span>
+                            </div>
+                            <div>
+                                <span id="data-gateway" class="ip-info"> </span>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="action-btn" onclick="openCombinedEditModal()">
+                                <i class="fas fa-edit"></i> 修改
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generic Edit Modal -->
+        <div id="edit-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="edit-modal-title"></h2>
+                    <span class="close-btn" onclick="closeModal('edit-modal')">&times;</span>
+                </div>
+                <form id="edit-form" class="styled-form">
+                    <input type="hidden" id="edit-interface-id">
+                    <div class="form-group" style="text-align: center; margin-bottom: 25px;">
+                        <button type="button" id="switch-type-btn" class="switch-btn" onclick="switchInterfaceType()">
+                            <i class="fas fa-exchange-alt" style="margin-right: 5px;"></i>切换到业务网口
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-ip">IP 地址</label>
+                        <input type="text" id="edit-ip" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-mask">子网掩码</label>
+                        <input type="text" id="edit-mask" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-gateway">网关</label>
+                        <input type="text" id="edit-gateway" class="form-input">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" onclick="closeModal('edit-modal')">取消</button>
+                        <button type="button" class="save-btn" onclick="saveSettings()">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+<script>
+// 存储所有网口的数据
+const networkInterfaces = {
+    'ETH0': { ip: '192.168.1.10', mask: '255.255.255.0', gateway: '192.168.1.0' },
+    'ETH1': { ip: '192.168.2.10', mask: '255.255.255.0', gateway: '192.168.2.0' },
+    'ETH2': { ip: '192.168.3.10', mask: '255.255.255.0', gateway: '192.168.3.0' },
+    'ETH3': { ip: '192.168.4.10', mask: '255.255.255.0', gateway: '192.168.4.0' },
+    'ETH4': { ip: '192.168.5.10', mask: '255.255.255.0', gateway: '192.168.5.0' },
+    'ETH5': { ip: '192.168.6.10', mask: '255.255.255.0', gateway: '192.168.6.0' },
+    'ETH6': { ip: '192.168.7.10', mask: '255.255.255.0', gateway: '192.168.7.0' },
+    'ETH7': { ip: '192.168.8.10', mask: '255.255.255.0', gateway: '192.168.8.0' },
+    'ETH8': { 
+        mgmt: { ip: '192.168.9.10', mask: '255.255.255.0', gateway: '192.168.9.0' },
+        data: { ip: '192.168.9.11', mask: '255.255.0.0', gateway: '192.168.9.0' }
+    }
+};
+
+// 当前编辑的网口和类型
+let currentEditingInterface = null;
+let currentInterfaceType = null; // 对于ETH8，可以是'mgmt'或'data'
+
+// 打开编辑模态框
+function openEditModal(interfaceId, interfaceName) {
+    currentEditingInterface = interfaceName;
+    currentInterfaceType = null; // 重置类型
+    
+    const interfaceCard = document.getElementById(interfaceId);
+    const ipInfo = interfaceCard.querySelectorAll('.ip-info');
+
+    document.getElementById('edit-modal-title').textContent = `修改 ${interfaceName} 设置`;
+    document.getElementById('edit-interface-id').value = interfaceId;
+    document.getElementById('edit-ip').value = ipInfo[0].textContent;
+    document.getElementById('edit-mask').value = ipInfo[1].textContent;
+    document.getElementById('edit-gateway').value = ipInfo[2].textContent;
+    
+    // 隐藏切换按钮，因为普通网口不需要切换功能
+    document.getElementById('switch-type-btn').parentElement.style.display = 'none';
+
+    document.getElementById('edit-modal').style.display = 'block';
+}
+
+// 打开ETH8的编辑模态框
+function openCombinedEditModal() {
+    currentEditingInterface = 'ETH8';
+    currentInterfaceType = 'mgmt'; // 默认选择管理网口
+    
+    const data = networkInterfaces.ETH8.mgmt;
+    
+    document.getElementById('edit-modal-title').textContent = `修改 ETH8 管理网口设置`;
+    document.getElementById('edit-interface-id').value = 'ETH8-mgmt';
+    document.getElementById('edit-ip').value = data.ip;
+    document.getElementById('edit-mask').value = data.mask;
+    document.getElementById('edit-gateway').value = data.gateway;
+    
+    // 显示切换按钮并更新文本
+    document.getElementById('switch-type-btn').parentElement.style.display = 'block';
+    document.getElementById('switch-type-btn').innerHTML = '<i class="fas fa-exchange-alt" style="margin-right: 5px;"></i>切换到业务网口';
+
+    document.getElementById('edit-modal').style.display = 'block';
+}
+
+// 切换ETH8的网口类型
+function switchInterfaceType() {
+    if (currentEditingInterface !== 'ETH8') return;
+    
+    currentInterfaceType = currentInterfaceType === 'mgmt' ? 'data' : 'mgmt';
+    const data = networkInterfaces.ETH8[currentInterfaceType];
+    const typeName = currentInterfaceType === 'mgmt' ? '管理' : '业务';
+    
+    document.getElementById('edit-modal-title').textContent = `修改 ETH8 ${typeName}网口设置`;
+    document.getElementById('edit-interface-id').value = `ETH8-${currentInterfaceType}`;
+    document.getElementById('edit-ip').value = data.ip;
+    document.getElementById('edit-mask').value = data.mask;
+    document.getElementById('edit-gateway').value = data.gateway;
+    
+    // 更新切换按钮文本
+    document.getElementById('switch-type-btn').innerHTML = 
+        `<i class="fas fa-exchange-alt" style="margin-right: 5px;"></i>切换到${currentInterfaceType === 'mgmt' ? '业务' : '管理'}网口`;
+}
+
+// 保存设置并发送到服务器
+function saveSettings() {
+    const interfaceId = document.getElementById('edit-interface-id').value;
+    const ip = document.getElementById('edit-ip').value;
+    const mask = document.getElementById('edit-mask').value;
+    const gateway = document.getElementById('edit-gateway').value;
+
+    // 验证IP地址格式
+    if (!isValidIP(ip) || !isValidIP(mask) || !isValidIP(gateway)) {
+        alert('请输入有效的IP地址格式！');
+        return;
+    }
+
+    // 准备发送到服务器的数据
+    let configData = {};
+    
+    if (interfaceId.includes('ETH8')) {
+        // ETH8特殊处理
+        const parts = interfaceId.split('-');
+        const eth8Type = parts[1]; // mgmt 或 data
+        
+        configData = {
+            interface: 'ETH8',
+            type: eth8Type,
+            ip: ip,
+            netmask: mask,
+            gateway: gateway
+        };
+        
+        // 更新本地存储
+        networkInterfaces.ETH8[eth8Type] = { ip, mask, gateway };
+        
+        // 更新UI显示
+        document.getElementById(`${eth8Type}-ip`).textContent = ip;
+        document.getElementById(`${eth8Type}-mask`).textContent = mask;
+        document.getElementById(`${eth8Type}-gateway`).textContent = gateway;
+    } else {
+        // 普通网口
+        const interfaceName = currentEditingInterface;
+        
+        configData = {
+            interface: interfaceName,
+            ip: ip,
+            netmask: mask,
+            gateway: gateway
+        };
+        
+        // 更新本地存储
+        networkInterfaces[interfaceName] = { ip, mask, gateway };
+        
+        // 更新UI显示
+        const interfaceCard = document.getElementById(interfaceId);
+        const ipInfo = interfaceCard.querySelectorAll('.ip-info');
+        
+        ipInfo[0].textContent = ip;
+        ipInfo[1].textContent = mask;
+        ipInfo[2].textContent = gateway;
+    }
+
+    // 发送配置到服务器
+    sendNetworkConfig(configData);
+    
+    // 关闭模态框
+    closeModal('edit-modal');
+}
+
+// 验证IP地址格式
+function isValidIP(ip) {
+    const ipRegex = /^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
+    return ipRegex.test(ip);
+}
+
+// 添加日志记录函数
+function logAttempt(logType, username, success, message) {
+    const logData = {
+        command: 'write_log',
+        username: username || localStorage.getItem('username') || 'unknown',
+        device_type: 'ISM',
+        module: 'system_config',
+        log_type: 'OPERLOG(1)',
+        content: message,
+        result: success ? 'success' : 'failure',
+        pri: 10
+    };
+
+    // 发送日志到平台日志接口
+    fetch('/cgi-bin/F_writelog.cgi', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(logData)
+    })
+    .then(response => {
+        if (response.ok) {
+            console.log('系统配置日志写入成功');
+        } else {
+            console.warn('系统配置日志写入失败');
+        }
+    })
+    .catch(error => {
+        console.warn('配置操作日志记录异常:', error);
+    });
+}
+
+// 发送网络配置到服务器
+function sendNetworkConfig(configData) {
+    console.log('准备发送网络配置:', configData);
+    
+    fetch('/cgi-bin/networks_config.cgi', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(configData)
+    })
+    .then(response => {
+        console.log('响应状态:', response.status, response.statusText);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('服务器响应:', data);
+        if (data.success) {
+            // 记录成功日志
+            logAttempt('config_change', null, true, `网络配置保存成功: ${configData.interface || 'ETH8'}`);
+            alert('网络配置保存成功！');
+        } else {
+            // 记录失败日志
+            logAttempt('config_change', null, false, `网络配置保存失败: ${data.message}`);
+            alert('保存失败: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('详细错误信息:', error);
+        // 记录错误日志
+        logAttempt('config_change', null, false, `网络配置保存异常: ${error.message}`);
+        alert('保存过程中发生错误: ' + error.message);
+    });
+}
+
+// 关闭模态框
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = 'none';
+}
+
+// 点击模态框外部关闭
+window.onclick = function(event) {
+    if (event.target.className === 'modal') {
+        event.target.style.display = 'none';
+    }
+};
+</script>		
+		 
+<div class="main-container">
+                <h1 class="module-title" style="font-size :28px;">规则管理</h1>
+                <!-- 顶部操作栏 -->
+                <div class="header">
+                    <div class="select-all">
+                        <input type="checkbox" id="select-all">
+                        <label for="select-all">全选</label>
+                    </div>
+                    <div class="btn-group" style="margin-top: 10px;">
+                        <button class="btn-add" id="add-rule">添加</button>
+                        <button class="btn-delete" id="delete-rule">删除</button>
+                        <button class="btn-apply" id="apply-rule">应用</button>
+                    </div>
+                </div>
+
+                <!-- 规则列表 -->
+                <table class="rules-list">
+                    <thead>
+                        <tr>
+                            <th width="5%"></th>
+                            <th width="10%">序号</th>
+                            <th width="75%">规则</th>
+                            <th width="10%">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rules-body">
+                        
+                    </tbody>
+                </table>
+
+                <!-- 绑定列表 -->
+                <div class="bindings-container" id="bindings-container">
+                    <div class="bindings-header">
+                        <div class="select-all">
+                            <input type="checkbox" id="select-all-bindings">
+                            <label for="select-all-bindings">全选</label>
+                        </div>
+                        <div class="btn-group" style="margin-right: 73px;">
+                        <button class="btn-delete" id="delete-selected-bindings">删除规则</button>
+						<button class="btn-delete" id="save-selected-bindings">保存规则</button>
+                        </div>
+                    </div>
+
+                    <table class="bindings-list">
+                        <thead>
+                            <tr>
+                                <th width="5%"></th>
+                                <th width="10%">序号</th>
+                                <th width="15%">网口</th>
+                                <th width="60%">规则内容</th>
+                                <th width="10%">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bindings-body">
+                            <!-- 绑定内容将通过JavaScript动态添加 -->
+                        </tbody>    
+
+                    </table>
+                </div>
+            </div>
+            <!-- 编辑绑定模态框 -->
+            <div class="modal" id="binding-edit-modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>编辑绑定</h2>
+                        <span class="close" onclick="closeModal('binding-edit-modal')">&times;</span>
+                    </div>
+                    <input type="hidden" id="binding-id"> <!-- 添加这一行 -->
+                    <div class="form-group">
+                        <label>接口名称</label>
+                        <input type="text" id="interface-name" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>规则内容</label>
+                        <input type="text" id="binding-rule-content" class="form-control">
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-cancel" onclick="closeModal('binding-edit-modal')">取消</button>
+                        <button class="btn-confirm" onclick="saveBinding()">保存</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 添加/编辑规则模态窗口 -->
+            <div class="modal" id="rule-modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="modal-title">添加规则</h2>
+                        <span class="close" onclick="closeModal('rule-modal')">&times;</span>
+                    </div>
+                    <label for="rule-content">规则内容</label>
+                    <div class=" rule-example">
+                        <strong>规则示例:</strong> ip src 192.168.1.5, tcp dst port 80, icmp, udp port 53
+                    </div>
+
+                    <div class="bigform-group">
+
+                        <textarea id="rule-content" placeholder="请输入BPF规则.." style="width: 100%; 
+               height: 120px; 
+               padding: 10px; 
+               text-align: left; 
+               vertical-align: top; 
+               resize: vertical; /* 允许垂直拉伸调整大小 */
+               border: 1px solid #ddd; 
+               border-radius: 4px; 
+               font-family: inherit; /* 继承父元素字体 */
+               font-size: 16px;"></textarea>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn-cancel" onclick="closeModal('rule-modal')">取消</button>
+                        <button class="btn-confirm" id="confirm-rule">添加规则</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 配置绑定模态窗口 -->
+            <div class="modal" id="binding-modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>配置绑定</h2>
+                        <span class="close" onclick="closeModal('binding-modal')">&times;</span>
+                    </div>
+                    <!--div class="mode-selection">
+                        <label>当前模式:</label>
+                        <div>
+                            <input type="radio" id="single-mode" name="mode" value="single" checked
+                                onchange="toggleInterfaceOptions()">
+                            <label for="single-mode">单端模式</label>
+                            <input type="radio" id="dual-mode" name="mode" value="dual"
+                                onchange="toggleInterfaceOptions()">
+                            <label for="dual-mode">双端模式</label>
+                        </div>
+                    </div-->
+
+
+                    <div class="interface-group" id="single-interface-group">
+                        <label>接口选择:</label>
+                        <div class="interface-options">
+                            <label><input type="checkbox" name="single-interface" value="ETH0"> ETH0</label>
+                            <label><input type="checkbox" name="single-interface" value="ETH1"> ETH1</label>
+                            <label><input type="checkbox" name="single-interface" value="ETH2"> ETH2</label>
+                            <label><input type="checkbox" name="single-interface" value="ETH3"> ETH3</label>
+                            <label><input type="checkbox" name="single-interface" value="ETH4"> ETH4</label>
+                            <label><input type="checkbox" name="single-interface" value="ETH5"> ETH5</label>
+                            <label><input type="checkbox" name="single-interface" value="ETH6"> ETH6</label>
+                            <label><input type="checkbox" name="single-interface" value="ETH7"> ETH7</label>
+                        </div>
+                    </div>
+
+                    <div class="interface-group" id="dual-interface-group">
+                        <label>端口组选择:</label>
+                        <div class="interface-options">
+                            <label><input type="checkbox" name="dual-interface" value="br0"> br0</label>
+                            <label><input type="checkbox" name="dual-interface" value="br1"> br1</label>
+                            <label><input type="checkbox" name="dual-interface" value="br2"> br2</label>
+                            <label><input type="checkbox" name="dual-interface" value="br3"> br3</label>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn-cancel" onclick="closeModal('binding-modal')">取消</button>
+                        <button class="btn-confirm" id="confirm-binding">应用绑定</button>
+                    </div>
+                </div>
+            </div>
+
+
+		<!-- 数据存储配置区 -->
+		<div class="main-container">
+                <h1 class="module-title" style="font-size :28px;">数据存储配置</h1>
+
+                <div class="form-group">
+                    <label for="storage-period">存储周期 (天)</label>
+                    <input type="number" id="storage-period" class="form-control" min="1" max="365" value="30">
+                </div>
+
+                <div class="form-group" style="display: flex; flex-direction: column; gap: 5px;">
+                    <!-- <label>数据包导出</label> -->
+                    <!-- <div style="display: flex; gap: 50px; justify-content: flex-start;">
+                        <button class="btn btn-success" id="import-btn">从SSD导出到SD卡</button> -->
+						  <!-- <button class="btn btn-primary" id="start-storage-btn" style="margin-left: auto;">开始存储</button>
+						  <button class="btn btn-primary" id="stop-storage-btn" style="margin-left: auto;">停止存储</button> -->
+                        <!-- <button class="btn btn-primary" id="save-storage-btn" style="margin-left: auto;">保存存储配置</button> -->
+                         <button class="btn btn-primary" id="save-storage-btn" style="margin-left: auto;">保存存储配置</button>
+                    <!-- </div> -->
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+	
+	
+
+
+    <div class="main-container">
+        <div class="content-area">
+            <h1 class="module-title"><i class="fas fa-server"></i> Syslog日志外发配置</h1>
+            <div class="content">
+                <div class="toggle-section">
+                    <div class="toggle-text" style="font-size :28px;">启用Syslog外发功能</div>
+                    <label class="switch">
+                        <input type="checkbox" id="syslog-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <table class="config-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 40%; vertical-align: top;">服务器地址</th>
+                            <th style="width: 20%; vertical-align: top;">MAC地址</th>
+                            <th style="width: 20%; vertical-align: top;">端口</th>
+                            <th style="width: 20%; vertical-align: top;">协议类型</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="vertical-align: top;">
+                                <input type="text" id="server-address" value="syslog.example.com"
+                                    placeholder="请输入服务器地址" style="width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; transition: all 0.3s ease; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); height: 40px;">
+                                <p class="info-text">例如：syslog.example.com 或 192.168.1.100</p>
+                            </td>
+                            <td style="vertical-align: top;">
+                                <input type="text" id="mac-address" value="" placeholder="例如: 00:1A:2B:3C:4D:5E"
+                                    style="width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; transition: all 0.3s ease; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); height: 40px;">
+                            </td>
+                            <td style="vertical-align: top;">
+                                <input type="number" id="server-port" value="514" min="1" max="65535" placeholder="端口号" style="width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; transition: all 0.3s ease; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); height: 40px;">
+                                <p class="info-text">范围：1 - 65535</p>
+                            </td>
+                            <td style="vertical-align: top;">
+                                <select id="protocol-type" style="width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; transition: all 0.3s ease; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); height: 40px; margin-top: 0;">
+                                    <option value="UDP" selected>UDP</option>
+                                    <option value="TCP">TCP</option>
+                                </select>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div id="status-message" class="status"></div>
+
+                <div class="actions">
+                    <!-- <button class="btn btn-secondary" id="btn-cancel">取消</button> -->
+                    <button class="btn btn-primary" id="btn-save">保存配置</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="footer">
+        <p>© 北京全路通信信号研究设计院集团有限公司 | <a href="#">版权所有</a> </p>
+    </div>
+
+
+</body>
+ 
+<script>
+   const importBtn = document.querySelector('.btn-success'); // 修改为实际按钮类
+   const saveBtn = document.getElementById('save-storage-btn'); // 修改为实际按钮类
+   const startBtn = document.getElementById('start-storage-btn'); 
+   const stopBtn  = document.getElementById('stop-storage-btn'); 
+   
+	// 数据存储配置功能
+	document.addEventListener('DOMContentLoaded', function() {
+		// 从SSD导出到SD卡按钮
+		document.getElementById('import-btn').addEventListener('click', function() {
+			//exportSSDToSD();
+			exportSSDToSD("export");
+		});
+		
+		// 保存存储配置按钮
+		document.getElementById('save-storage-btn').addEventListener('click', function() {
+			saveStorageConfig();
+		});
+		
+		//开始存储按钮 
+		document.getElementById('start-storage-btn').addEventListener('click', function() {
+			exportSSDToSD("start");
+			//startStorageConfig();
+		});		
+		//结束存储按钮 
+		document.getElementById('stop-storage-btn').addEventListener('click', function() {
+			exportSSDToSD("stop");
+			//stopStorageConfig();
+		});		
+	});
+
+    // 降级修复：直接绑定存储相关按钮，避免迟注册导致无响应
+    (function ensureStorageBindings() {
+        var importButton = document.getElementById('import-btn');
+        if (importButton) {
+            importButton.addEventListener('click', function() { exportSSDToSD('export'); });
+        }
+        var saveStorageButton = document.getElementById('save-storage-btn');
+        if (saveStorageButton) {
+            saveStorageButton.addEventListener('click', function() { saveStorageConfig(); });
+        }
+        var startBtnLocal = document.getElementById('start-storage-btn');
+        if (startBtnLocal) {
+            startBtnLocal.addEventListener('click', function() { exportSSDToSD('start'); });
+        }
+        var stopBtnLocal = document.getElementById('stop-storage-btn');
+        if (stopBtnLocal) {
+            stopBtnLocal.addEventListener('click', function() { exportSSDToSD('stop'); });
+        }
+    })();
+
+ 
+	
+// 导出SSD到SD卡功能
+function exportSSDToSD( type) {
+    const requestData = {
+      //  action: "export"
+	  action: type
+    };
+	//alert(requestData.action);
+	//if(type ==="export")  requestData.action = "export";
+    
+    console.log('准备发送导出命令:', requestData);
+    
+    fetch('/cgi-bin/store_config.cgi', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData)
+    })
+    .then(response => {
+        console.log('响应状态:', response.status, response.statusText);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('服务器响应:', data);
+        if (data.success) {
+            alert('命令发送成功！');
+        } else {
+            alert('失败: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('详细错误信息:', error);
+        alert('导出过程中发生错误: ' + error.message);
+    });
+}
+
+// 保存存储配置功能
+function saveStorageConfig() {
+    const storagePeriod = document.getElementById('storage-period').value;
+    
+    const requestData = {
+        action: "save",
+        storage_period: parseInt(storagePeriod)
+    };
+    
+    console.log('准备发送存储配置:', requestData);
+    
+    fetch('/cgi-bin/store_config.cgi', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData)
+    })
+    .then(response => {
+        console.log('响应状态:', response.status, response.statusText);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('服务器响应:', data);
+        if (data.success) {
+            // 记录成功日志
+            logAttempt('config_change', null, true, `存储配置保存成功: 存储周期${storagePeriod}天`);
+            alert('存储配置保存成功！');
+        } else {
+            // 记录失败日志
+            logAttempt('config_change', null, false, `存储配置保存失败: ${data.message}`);
+            alert('保存失败: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('详细错误信息:', error);
+        // 记录错误日志
+        logAttempt('config_change', null, false, `存储配置保存异常: ${error.message}`);
+        alert('保存过程中发生错误: ' + error.message);
+    });
+}
+    // 天数增减功能
+    if (decreaseBtn) {
+        decreaseBtn.addEventListener('click', () => {
+            let days = parseInt(storageDays.value);
+            if (days > 1) {
+                storageDays.value = days - 1;
+                updateDaysDisplay();
+            }
+        });
+    }
+
+    if (increaseBtn) {
+        increaseBtn.addEventListener('click', () => {
+            let days = parseInt(storageDays.value);
+            if (days < 365) {
+                storageDays.value = days + 1;
+                updateDaysDisplay();
+            }
+        });
+    }
+
+    if (storageDays) {
+        storageDays.addEventListener('change', () => {
+            let days = parseInt(storageDays.value);
+            if (isNaN(days) || days < 1) storageDays.value = 1;
+            if (days > 365) storageDays.value = 365;
+            updateDaysDisplay();
+        });
+    }
+
+    function updateDaysDisplay() {
+        if (daysDisplay) {
+            daysDisplay.textContent = `当前: ${storageDays.value}天`;
+        }
+    }
+
+    // 按钮功能
+    if (importBtn) {
+        importBtn.addEventListener('click', () => {
+            alert('正在从SSD卡导入数据到SD卡...');
+            // 这里可以添加实际的导入逻辑
+        });
+    }
+
+    if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+            alert(`存储配置已保存！存储周期: ${storageDays.value}天`);
+            // 这里可以添加实际的保存逻辑
+        });
+    } 
+  
+</script>
+
+
+<script>
+
+	// 保存接口配置 修改为实际按钮类
+	document.getElementById('save-all-btn').addEventListener('click', function() {
+    // 收集表单数据（安全初始化，避免空元素）
+    const opModeEl = document.querySelector('input[name="operation-mode"]:checked');
+    const outDirEl = document.querySelector('input[name="output-direction"]:checked');
+    const ipEl = document.getElementById('target-ip');
+    const macEl = document.getElementById('target-mac');
+
+    const formData = {
+        operation_mode: opModeEl ? opModeEl.value : (typeof currentOperationMode !== 'undefined' ? currentOperationMode : 'single'),
+        output_direction: outDirEl ? outDirEl.value : 'single',
+        target_ip: ipEl ? ipEl.value : '',
+        target_mac: macEl ? macEl.value : ''
+    };
+
+    // 根据工作模式收集不同的端口信息
+    if (formData.operation_mode === 'single') {
+        formData.traffic_ports = Array.from(document.querySelectorAll('input[name="ports"]:checked'))
+            .map(input => input.value);
+        console.log('单端模式，选中端口:', formData.traffic_ports);
+    } else {
+        formData.traffic_bridges = Array.from(document.querySelectorAll('input[name="br"]:checked'))
+            .map(input => input.value);
+        console.log('双端模式，选中网桥:', formData.traffic_bridges);
+    }
+
+    console.log('准备发送的数据:', formData);
+
+    // 发送数据到服务器
+    fetch('/cgi-bin/interface_config.cgi', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(response => {
+        console.log('响应状态:', response.status, response.statusText);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('服务器响应:', data);
+        if (data.success) {
+
+            const getOperationModeText = (mode) => {
+                switch(mode) {
+                    case 'single': return '单端';
+                    case 'dual': return '双端';
+                    default: return mode;
+                }
+            };
+
+            // 更新全局模式变量
+            currentOperationMode = formData.operation_mode;
+            
+            // 更新主界面模式显示
+            const mainModeDisplay = document.getElementById('main-mode-display');
+            if (mainModeDisplay) {
+                mainModeDisplay.textContent = currentOperationMode === 'single' ? '单端模式' : '双端模式';
+            }
+            
+            // 更新绑定模态框中的模式显示
+            const currentModeDisplay = document.getElementById('current-mode-display');
+            if (currentModeDisplay) {
+                currentModeDisplay.textContent = currentOperationMode === 'single' ? '单端模式' : '双端模式';
+            }
+            
+            // 调用接口选项切换函数，确保界面显示正确
+            toggleInterfaceOptions(currentOperationMode);
+
+            // 同步绑定模态框接口选项为最新系统配置
+            try {
+                // 更新全局接口配置缓存，确保后续“应用规则”使用最新配置
+                window.currentInterfaceConfig = formData;
+                populateBindingInterfaceOptions(formData);
+            } catch (e) {
+                console.error('保存后同步绑定模态框接口选项失败:', e);
+            }
+
+            // 重新加载绑定规则，确保规则列表与最新配置同步
+            loadBindingsFromServer();
+
+            // 记录成功日志
+            logAttempt('config_change', null, true, `接口配置保存成功: ${getOperationModeText(formData.operation_mode)}模式`);
+            alert('配置保存成功！');
+        } else {
+            // 记录失败日志
+            logAttempt('config_change', null, false, `接口配置保存失败: ${data.message}`);
+            alert('保存失败: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('详细错误信息:', error);
+        console.error('错误堆栈:', error.stack);
+        // 记录错误日志
+        logAttempt('config_change', null, false, `接口配置保存异常: ${error.message}`);
+        alert('保存过程中发生错误: ' + error.message);
+    });
+});
+ 
+</script>
+
+<script>
+/* 绑定模态样式优化：更宽松的布局与提示样式 */
+const bindingModalStyles = `
+#binding-modal .binding-hint { margin: 8px 0 12px; color: #555; font-size: 14px; }
+#binding-modal .modal-content { max-width: 760px; }
+#binding-modal .interface-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px 16px; align-items: start; }
+#binding-modal .interface-options label { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid #e6e6e6; border-radius: 6px; background: #fafafa; }
+/* 已应用徽标与禁用态样式 */
+#binding-modal .status-badge { margin-left: 6px; padding: 2px 6px; border-radius: 10px; font-size: 12px; background: #eee; color: #666; line-height: 1; }
+#binding-modal .status-badge.applied { background: #e9f2ff; color: #2b6cb0; border: 1px solid #c6dbff; }
+#binding-modal .interface-options label.option-disabled { opacity: 0.7; cursor: not-allowed; }
+`;
+
+try {
+  const styleTag = document.createElement('style');
+  styleTag.textContent = bindingModalStyles;
+  document.head.appendChild(styleTag);
+} catch (e) {
+  console.warn('绑定模态样式注入失败:', e);
+}
+// Syslog配置相关功能
+let syslogConfig = {
+    enabled: false,
+    server: '',
+    port: 514,
+    protocol: 'UDP',
+    mac: ''
+};
+
+// 加载syslog配置
+function loadSyslogConfig() {
+    console.log('开始加载syslog配置...');
+    fetch('/cgi-bin/syslog_config.cgi', {
+        method: 'GET'
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('加载syslog配置响应:', data);
+        if (data.success && data.config) {
+            syslogConfig = data.config;
+            console.log('成功加载配置:', syslogConfig);
+        } else {
+            console.log('使用默认配置');
+            // 使用默认配置
+            syslogConfig = {
+                enabled: false,
+                server: '',
+                port: 514,
+                protocol: 'UDP',
+                mac: ''
+            };
+        }
+        updateSyslogUI();
+    })
+    .catch(error => {
+        console.error('加载syslog配置失败:', error);
+        // 使用默认配置
+        syslogConfig = {
+            enabled: false,
+            server: '',
+            port: 514,
+            protocol: 'UDP',
+            mac: ''
+        };
+        console.log('使用默认配置:', syslogConfig);
+        updateSyslogUI();
+    });
+}
+
+// 更新syslog UI
+function updateSyslogUI() {
+    console.log('更新syslog UI，当前配置:', syslogConfig);
+    
+    const toggle = document.getElementById('syslog-toggle');
+    const serverInput = document.getElementById('server-address');
+    const portInput = document.getElementById('server-port');
+    const protocolSelect = document.getElementById('protocol-type');
+    const macInput = document.getElementById('mac-address');
+    
+    if (toggle) {
+        toggle.checked = syslogConfig.enabled || false;
+        console.log('设置toggle状态:', toggle.checked);
+        toggleSyslogFields(toggle.checked);
+    } else {
+        console.error('未找到syslog-toggle元素');
+    }
+    
+    if (serverInput) {
+        serverInput.value = syslogConfig.server || '';
+        console.log('设置服务器地址:', serverInput.value);
+    } else {
+        console.error('未找到server-address元素');
+    }
+    
+    if (portInput) {
+        portInput.value = syslogConfig.port || 514;
+        console.log('设置端口:', portInput.value);
+    } else {
+        console.error('未找到server-port元素');
+    }
+    
+    if (protocolSelect) {
+        protocolSelect.value = syslogConfig.protocol || 'UDP';
+        console.log('设置协议:', protocolSelect.value);
+    } else {
+        console.error('未找到protocol-type元素');
+    }
+
+    if (macInput) {
+        macInput.value = syslogConfig.mac || '';
+        console.log('设置MAC地址:', macInput.value);
+    } else {
+        console.error('未找到mac-address元素');
+    }
+}
+
+// 切换syslog字段启用状态
+function toggleSyslogFields(enabled) {
+    const serverInput = document.getElementById('server-address');
+    const portInput = document.getElementById('server-port');
+    const protocolSelect = document.getElementById('protocol-type');
+    const macInput = document.getElementById('mac-address');
+    // const testBtn = document.getElementById('test-connection-btn'); // 已注释掉
+    
+    if (serverInput) serverInput.disabled = !enabled;
+    if (portInput) portInput.disabled = !enabled;
+    if (protocolSelect) protocolSelect.disabled = !enabled;
+    if (macInput) macInput.disabled = !enabled;
+    // if (testBtn) testBtn.disabled = !enabled; // 已注释掉
+}
+
+// 保存syslog配置
+function saveSyslogConfig() {
+    const toggle = document.getElementById('syslog-toggle');
+    const serverInput = document.getElementById('server-address');
+    const portInput = document.getElementById('server-port');
+    const protocolSelect = document.getElementById('protocol-type');
+    const macInput = document.getElementById('mac-address');
+    
+    if (!serverInput || !portInput || !protocolSelect || !macInput) {
+        alert('无法获取配置表单元素');
+        return;
+    }
+    
+    const config = {
+        command: 'save_config',
+        enabled: toggle ? toggle.checked : false,
+        server: serverInput.value.trim(),
+        port: parseInt(portInput.value) || 514,
+        protocol: protocolSelect.value || 'UDP',
+        mac: macInput.value.trim()
+    };
+    
+    // 验证输入
+    if (config.enabled) {
+        if (!config.server) {
+            alert('请输入服务器地址');
+            return;
+        }
+        
+        if (config.port < 1 || config.port > 65535) {
+            alert('端口号必须在1-65535范围内');
+            return;
+        }
+    }
+    
+    console.log('保存syslog配置:', config);
+    
+    fetch('/cgi-bin/syslog_config.cgi', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(config)
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('保存syslog配置响应:', data);
+        if (data.success) {
+            syslogConfig = {
+                enabled: config.enabled,
+                server: config.server,
+                port: config.port,
+                protocol: config.protocol,
+                mac: config.mac
+            };
+            
+            // 记录成功日志
+            const successMessage = config.enabled ? 
+                `Syslog配置已启用-服务器:${config.server},端口:${config.port},协议:${config.protocol},MAC:${config.mac || '未设置'}` :
+                `Syslog配置已禁用-服务器:${config.server},端口:${config.port},协议:${config.protocol},MAC:${config.mac || '未设置'}`;
+            logAttempt('config_change', null, true, successMessage);
+            alert('Syslog配置保存成功！');
+        } else {
+            // 记录失败日志
+            const failureMessage = `Syslog配置保存失败 - 服务器: ${config.server}, 端口: ${config.port}, 协议: ${config.protocol}, MAC: ${config.mac || '未设置'}, 错误: ${data.message}`;
+            logAttempt('config_change', null, false, failureMessage);
+            alert('保存失败: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('保存syslog配置失败:', error);
+        // 记录错误日志
+        const errorMessage = `Syslog配置保存异常 - 服务器: ${config.server}, 端口: ${config.port}, 协议: ${config.protocol}, MAC: ${config.mac || '未设置'}, 异常: ${error.message}`;
+        logAttempt('config_change', null, false, errorMessage);
+        alert('保存过程中发生错误: ' + error.message);
+    });
+}
+
+// 测试syslog连接 - 已注释掉
+/*
+function testSyslogConnection() {
+    const serverInput = document.getElementById('server-address');
+    const portInput = document.getElementById('server-port');
+    const protocolSelect = document.getElementById('protocol-type');
+    
+    if (!serverInput || !portInput || !protocolSelect) {
+        alert('无法获取配置表单元素');
+        return;
+    }
+    
+    const config = {
+        command: 'test_connection',
+        server: serverInput.value.trim(),
+        port: parseInt(portInput.value) || 514,
+        protocol: protocolSelect.value || 'UDP'
+    };
+    
+    if (!config.server) {
+        alert('请输入服务器地址');
+        return;
+    }
+    
+    if (config.port < 1 || config.port > 65535) {
+        alert('端口号必须在1-65535范围内');
+        return;
+    }
+    
+    console.log('测试syslog连接:', config);
+    
+    // 显示测试中状态
+    const statusMessage = document.getElementById('status-message');
+    if (statusMessage) {
+        statusMessage.textContent = '正在测试连接...';
+        statusMessage.className = 'status info';
+        statusMessage.style.display = 'block';
+    }
+    
+    fetch('/cgi-bin/syslog_config.cgi', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(config)
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('测试syslog连接响应:', data);
+        const statusMessage = document.getElementById('status-message');
+        if (statusMessage) {
+            if (data.success) {
+                statusMessage.textContent = '连接测试成功！';
+                statusMessage.className = 'status success';
+            } else {
+                statusMessage.textContent = '连接测试失败: ' + (data.message || '未知错误');
+                statusMessage.className = 'status error';
+            }
+            
+            // 3秒后隐藏状态消息
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 3000);
+        }
+    })
+    .catch(error => {
+        console.error('测试syslog连接失败:', error);
+        const statusMessage = document.getElementById('status-message');
+        if (statusMessage) {
+            statusMessage.textContent = '测试过程中发生错误: ' + error.message;
+            statusMessage.className = 'status error';
+            
+            // 3秒后隐藏状态消息
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 3000);
+        }
+    });
+}
+*/
+
+// 页面加载时初始化syslog配置
+document.addEventListener('DOMContentLoaded', function() {
+    // 加载syslog配置
+    loadSyslogConfig();
+    
+    // 绑定syslog开关事件
+    const syslogToggle = document.getElementById('syslog-toggle');
+    if (syslogToggle) {
+        syslogToggle.addEventListener('change', function() {
+            toggleSyslogFields(this.checked);
+            
+            // 如果启用syslog，则自动测试连接 - 已注释掉
+            /*
+            if (this.checked) {
+                // 延迟一下，确保UI更新完成
+                setTimeout(() => {
+                    testSyslogConnection();
+                }, 100);
+            }
+            */
+        });
+    }
+    
+    // 绑定保存按钮事件（避免与其他脚本中的 saveBtn 重复声明）
+    const syslogSaveBtn = document.getElementById('btn-save');
+    if (syslogSaveBtn) {
+        syslogSaveBtn.addEventListener('click', saveSyslogConfig);
+    }
+    
+    // 绑定取消按钮事件
+    const cancelBtn = document.getElementById('btn-cancel');
+    if (cancelBtn) {
+        cancelBtn.addEventListener('click', function() {
+            loadSyslogConfig(); // 重新加载配置，恢复原始状态
+        });
+    }
+});
+</script>
+
+<script>
+// 全局变量存储当前运行模式
+var currentOperationMode = 'single';
+
+// 获取当前运行模式
+function fetchCurrentOperationMode() {
+    fetch('/cgi-bin/system_info.cgi')
+        .then(response => response.json())
+        .then(data => {
+            if (data && data.operation_mode) {
+                currentOperationMode = data.operation_mode;
+                // 更新主界面模式显示
+                const mainModeDisplay = document.getElementById('main-mode-display');
+                if (mainModeDisplay) {
+                    mainModeDisplay.textContent = currentOperationMode === 'single' ? '单端模式' : '双端模式';
+                }
+                // 更新绑定模态框中的模式显示
+                const currentModeDisplay = document.getElementById('current-mode-display');
+                if (currentModeDisplay) {
+                    currentModeDisplay.textContent = currentOperationMode === 'single' ? '单端模式' : '双端模式';
+                }
+                // 调用接口选项切换函数
+                toggleInterfaceOptions(currentOperationMode);
+            }
+        })
+        .catch(error => {
+            console.error('获取运行模式失败:', error);
+            // 默认使用单端模式
+            currentOperationMode = 'single';
+            toggleInterfaceOptions(currentOperationMode);
+        });
+}
+
+// 页面加载完成后执行
+document.addEventListener('DOMContentLoaded', function() {
+    // 获取当前配置信息
+    fetchCurrentConfig();
+    // 获取当前运行模式
+    fetchCurrentOperationMode();
+});
+
+// 从服务器获取当前配置信息
+function fetchCurrentConfig() {
+    fetch('/cgi-bin/config_replay_status.cgi')
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(configData => {
+        console.log('获取到的配置信息:', configData);
+   
+        // 填充接口配置
+        populateInterfaceConfig(configData.interface_config);
+            
+	//填充数据存储配天数配置
+	 populateStorageConfig(configData.storage_config);
+
+  	       // 填充网络配置
+        populateNetworkConfig(configData.network_config);
+
+ 
+	
+    })
+    .catch(error => {
+        console.error('获取配置信息失败:', error);
+        // 可以显示一个提示，但不阻止页面正常显示
+        console.log('使用默认配置显示页面');
+    });
+}
+function populateStorageConfig(storageConfig) {
+ 
+
+    if (!storageConfig) return;
+ 	
+	// alert(storageConfig.storage_period);
+	 //设置工作天数
+	if (storageConfig.storage_period) { 
+	 document.getElementById('storage-period').value  = storageConfig.storage_period;
+		
+	}
+	
+	
+}
+
+
+// 填充接口配置信息
+function populateInterfaceConfig(interfaceConfig) {
+    if (!interfaceConfig) return;
+    // 缓存最新接口配置，便于绑定模态框随时重渲染选项
+    window.currentInterfaceConfig = interfaceConfig;
+    
+	 
+
+    // 设置工作模式
+    if (interfaceConfig.operation_mode) {
+        // 更新全局变量
+        currentOperationMode = interfaceConfig.operation_mode;
+        
+        // 尝试设置主界面的模式单选按钮（如果存在）
+        const modeRadio = document.querySelector(`input[name="operation-mode"][value="${interfaceConfig.operation_mode}"]`);
+        if (modeRadio) {
+            modeRadio.checked = true;
+            // 触发模式切换，显示对应的配置区域
+            modeRadio.dispatchEvent(new Event('change'));
+        }
+        
+        // 调用接口选项切换函数
+        toggleInterfaceOptions(currentOperationMode);
+    }
+    
+	//先清楚之前所有选中的单端口 
+	const formtraffic_ports = Array.from(document.querySelectorAll('input[name="ports"]:checked'))
+            .map(input => input.value);
+		// alert(formtraffic_ports);	
+	formtraffic_ports.forEach(port => {
+		const portCheckbox = document.querySelector('input[name="ports"]:checked');
+		
+		if (portCheckbox) {
+			portCheckbox.checked = false;
+		}
+	});
+
+	//先清楚之前所有选中的单端口 
+	const formtraffic_bridges = Array.from(document.querySelectorAll('input[name="br"]:checked'))
+            .map(input => input.value);
+		// alert(formtraffic_bridges);	
+	formtraffic_bridges.forEach(port => {
+		const portCheckbox = document.querySelector('input[name="br"]:checked');
+		
+		if (portCheckbox) {
+			portCheckbox.checked = false;
+		}
+	});
+	
+    // 设置流量采集端口
+    if (interfaceConfig.traffic_ports && Array.isArray(interfaceConfig.traffic_ports)) {
+        // 单端模式：设置端口复选框
+        interfaceConfig.traffic_ports.forEach(port => {
+			
+            const portCheckbox = document.querySelector(`input[name="ports"][value="${port}"]`);
+			
+            if (portCheckbox) {
+                portCheckbox.checked = true;
+            }
+        });
+    } else if (interfaceConfig.traffic_bridges && Array.isArray(interfaceConfig.traffic_bridges)) {
+        // 双端模式：设置网桥复选框
+        interfaceConfig.traffic_bridges.forEach(bridge => {
+            const bridgeCheckbox = document.querySelector(`input[name="br"][value="${bridge}"]`);
+            if (bridgeCheckbox) {
+                bridgeCheckbox.checked = true;
+            }
+        });
+    }
+    
+    // 设置输出端口配置
+    if (interfaceConfig.output_direction) {
+        const directionRadio = document.querySelector(`input[name="output-direction"][value="${interfaceConfig.output_direction}"]`);
+        if (directionRadio) {
+            directionRadio.checked = true;
+        }
+    }
+    
+    // 设置目标IP和MAC
+    if (interfaceConfig.target_ip) {
+        document.getElementById('target-ip').value = interfaceConfig.target_ip;
+    }
+    
+    if (interfaceConfig.target_mac) {
+        document.getElementById('target-mac').value = interfaceConfig.target_mac;
+    }
+
+    // 同步绑定模态框中的接口选项（仅显示系统已选）
+    try {
+        populateBindingInterfaceOptions(interfaceConfig);
+    } catch (e) {
+        console.error('同步绑定模态框接口选项失败:', e);
+    }
+}
+
+// 填充网络配置信息
+function populateNetworkConfig(networkConfig) {
+    if (!networkConfig) return;
+    
+    // 更新ETH0-ETH7的配置
+    for (let i = 0; i <= 7; i++) {
+        const ethName = `ETH${i}`;
+        if (networkConfig[ethName]) {
+	
+            updateInterfaceDisplay(ethName, networkConfig[ethName]);
+        }
+    }
+    
+    // 更新ETH8的配置
+    if (networkConfig.ETH8) {
+        if (networkConfig.ETH8.mgmt) {
+            document.getElementById('mgmt-ip').textContent = networkConfig.ETH8.mgmt.ip;
+            document.getElementById('mgmt-mask').textContent = networkConfig.ETH8.mgmt.netmask;
+            document.getElementById('mgmt-gateway').textContent = networkConfig.ETH8.mgmt.gateway;
+        }
+        
+        if (networkConfig.ETH8.data) {
+            document.getElementById('data-ip').textContent = networkConfig.ETH8.data.ip;
+            document.getElementById('data-mask').textContent = networkConfig.ETH8.data.netmask;
+            document.getElementById('data-gateway').textContent = networkConfig.ETH8.data.gateway;
+        }
+    }
+}
+
+// 更新单个网口的显示
+function updateInterfaceDisplay(interfaceName, config) {
+   // const interfaceId = `data-interface-${interfaceName.slice(3)}`; // ETH0 -> data-interface-1
+ 	 //  interfaceId= interfaceId + 1 ;
+	const num = parseInt(interfaceName.slice(3)) + 1;
+	const interfaceId = `data-interface-${num}`;
+    const interfaceCard = document.getElementById(interfaceId);
+   
+    if (interfaceCard) {
+        const ipInfo = interfaceCard.querySelectorAll('.ip-info');
+        ipInfo[0].textContent = config.ip;
+        ipInfo[1].textContent = config.netmask;
+        ipInfo[2].textContent = config.gateway;
+    }
+}
+
+// 原有的工作模式切换事件监听器需要修改，确保在设置模式后正确显示对应的配置区域
+document.querySelectorAll('input[name="operation-mode"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        if (this.value === 'single') {
+            document.getElementById('single-mode-config').classList.add('active');
+            document.getElementById('dual-mode-config').classList.remove('active');
+        } else {
+            document.getElementById('single-mode-config').classList.remove('active');
+            document.getElementById('dual-mode-config').classList.add('active');
+        }
+    });
+});
+</script>
+
+ 
+<script>
+    // 全局变量
+    let rules = [];
+    let bindings = [];
+    let currentRuleId = null;
+    let isEditing = false;
+
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', function () {
+        // 初始化全选功能
+        document.getElementById('select-all').addEventListener('change', function () {
+            const checkboxes = document.querySelectorAll('.rule-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+
+        // 绑定列表全选功能
+        document.getElementById('select-all-bindings').addEventListener('change', function () {
+            const checkboxes = document.querySelectorAll('.binding-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+
+        // 添加规则按钮点击事件
+        document.getElementById('add-rule').addEventListener('click', function () {
+            isEditing = false;
+            document.getElementById('modal-title').textContent = '添加规则';
+            document.getElementById('rule-content').value = '';
+            document.getElementById('confirm-rule').textContent = '添加规则';
+            openModal('rule-modal');
+        });
+
+        // 确认添加/编辑规则
+        document.getElementById('confirm-rule').addEventListener('click', function () {
+            const ruleContent = document.getElementById('rule-content').value.trim();
+            if (ruleContent) {
+                if (isEditing) {
+                    // 更新现有规则
+                    const ruleIndex = rules.findIndex(rule => rule.id === currentRuleId);
+                    if (ruleIndex !== -1) {
+                        rules[ruleIndex].content = ruleContent;
+                    }
+                } else {
+                    // 检查是否存在重复规则
+                    const isDuplicate = rules.some(rule => rule.content.toLowerCase() === ruleContent.toLowerCase());
+                    if (isDuplicate) {
+                        alert('规则已存在，请勿重复添加！');
+                        return; // 阻止添加
+                    }
+                    // 添加新规则
+                    const newId = rules.length > 0 ? Math.max(...rules.map(rule => rule.id)) + 1 : 1;
+                    rules.push({ id: newId, content: ruleContent });
+                }
+                renderRules();
+                // 持久化保存规则到服务器
+                try {
+                    saveRulesToServer(rules);
+                } catch (e) {
+                    console.error('保存规则失败:', e);
+                }
+                closeModal('rule-modal');
+            } else {
+                alert('规则内容不能为空！');
+            }
+        });
+
+        // 删除规则按钮点击事件
+        document.getElementById('delete-rule').addEventListener('click', function () {
+            const selectedRules = getSelectedRuleIds();
+            if (selectedRules.length === 0) {
+                alert('请选择要删除的规则！');
+                return;
+            }
+
+            if (confirm(`确定要删除选中的 ${selectedRules.length} 条规则吗？`)) {
+                // 过滤掉选中的规则
+                rules = rules.filter(rule => !selectedRules.includes(rule.id));
+                renderRules();
+                // 持久化保存删除后的规则列表
+                try {
+                    saveRulesToServer(rules);
+                } catch (e) {
+                    console.error('保存规则失败:', e);
+                }
+            }
+        });
+
+        // 应用规则按钮点击事件
+        document.getElementById('apply-rule').addEventListener('click', function () {
+            const selectedRules = getSelectedRuleIds();
+            if (selectedRules.length === 0) {
+                alert('请选择要应用的规则！');
+                return;
+            }
+
+            // 存储当前选中的规则ID，用于绑定
+            currentRuleId = selectedRules;
+            // 打开前刷新模式与选项（禁用已绑定的接口/网桥）
+            try {
+                toggleInterfaceOptions(typeof currentOperationMode !== 'undefined' ? currentOperationMode : 'single');
+                if (window.currentInterfaceConfig) {
+                    populateBindingInterfaceOptions(window.currentInterfaceConfig);
+                }
+            } catch (e) {
+                console.error('刷新绑定选项失败:', e);
+            }
+            openModal('binding-modal');
+        });
+
+        // 确认绑定（每个网口仅一条规则内容；多选规则默认用 and 合并）
+        document.getElementById('confirm-binding').addEventListener('click', function () {
+            const mode = document.querySelector(`input[name="operation-mode"]:checked`).value;
+
+            // 收集选中的规则ID并转为内容
+            const selectedRuleIds = Array.isArray(currentRuleId) ? currentRuleId : [currentRuleId];
+            const selectedRuleContents = selectedRuleIds
+                .map(id => {
+                    const r = rules.find(rr => rr.id === id);
+                    return r ? r.content.trim() : null;
+                })
+                .filter(Boolean);
+
+            if (selectedRuleContents.length === 0) {
+                alert('请选择至少一条规则！');
+                return;
+            }
+
+            // 默认用 and 合并为一条表达式
+            const compositeRule = selectedRuleContents.map(c => `(${c})`).join(' and ');
+
+            if (mode === 'single') {
+                const selectedInterfaces = Array.from(document.querySelectorAll('input[name="single-interface"]:checked'))
+                    .map(input => input.value);
+
+                if (selectedInterfaces.length === 0) {
+                    alert('请至少选择一个接口！');
+                    return;
+                }
+
+                // 每个接口仅保留一条绑定：若存在则直接修改内容并去重
+                selectedInterfaces.forEach(interfaceName => {
+                    const existingIndex = bindings.findIndex(b => b.interfaceName === interfaceName);
+                    if (existingIndex !== -1) {
+                        // 就地更新已有绑定内容，保留可能存在的serverIndex等属性
+                        bindings[existingIndex].ruleContent = compositeRule;
+                        bindings[existingIndex].interfaceType = '单端口';
+                        // 移除其他重复项，仅保留一个该接口的绑定
+                        bindings = bindings.filter((b, idx) => !(b.interfaceName === interfaceName && idx !== existingIndex));
+                    } else {
+                        // 不存在则新增
+                        bindings.push({
+                            ruleContent: compositeRule,
+                            interfaceType: '单端口',
+                            interfaceName: interfaceName
+                        });
+                    }
+                });
+            } else {
+                const selectedBridges = Array.from(document.querySelectorAll('input[name="dual-interface"]:checked'))
+                    .map(input => input.value);
+
+                if (selectedBridges.length === 0) {
+                    alert('请至少选择一个端口组！');
+                    return;
+                }
+
+                // 每个端口组仅保留一条绑定：若存在则直接修改内容并去重
+                selectedBridges.forEach(bridgeName => {
+                    const existingIndex = bindings.findIndex(b => b.interfaceName === bridgeName);
+                    if (existingIndex !== -1) {
+                        bindings[existingIndex].ruleContent = compositeRule;
+                        bindings[existingIndex].interfaceType = '双端口';
+                        bindings = bindings.filter((b, idx) => !(b.interfaceName === bridgeName && idx !== existingIndex));
+                    } else {
+                        bindings.push({
+                            ruleContent: compositeRule,
+                            interfaceType: '双端口',
+                            interfaceName: bridgeName
+                        });
+                    }
+                });
+            }
+
+            renderBindings();
+            closeModal('binding-modal');
+            document.getElementById('bindings-container').style.display = 'block';
+        });
+
+ 
+  // 删除选中的绑定规则
+document.getElementById('delete-selected-bindings').addEventListener('click', function() {
+    const selectedCheckboxes = document.querySelectorAll('.binding-checkbox:checked');
+    
+    if (selectedCheckboxes.length === 0) {
+        alert('请选择要删除的绑定规则！');
+        return;
+    }
+
+    // 分別收集服務端索引與本地未保存索引
+    const serverIndexesToDelete = [];
+    const localIndexesToDelete = [];
+
+    selectedCheckboxes.forEach(checkbox => {
+        const dataIndexValue = checkbox.getAttribute('data-index');
+        const serverIndex = dataIndexValue ? parseInt(dataIndexValue) : NaN;
+        const localIndexAttr = checkbox.getAttribute('data-local-index');
+        const localIndex = localIndexAttr ? parseInt(localIndexAttr) : NaN;
+
+        if (!isNaN(serverIndex)) {
+            serverIndexesToDelete.push(serverIndex);
+        } else if (!isNaN(localIndex)) {
+            localIndexesToDelete.push(localIndex);
+        }
+    });
+
+    if (serverIndexesToDelete.length === 0 && localIndexesToDelete.length === 0) {
+        alert('未找到有效的绑定规则！');
+        return;
+    }
+
+    const totalCount = serverIndexesToDelete.length + localIndexesToDelete.length;
+    if (confirm(`确定要删除选中的 ${totalCount} 条绑定规则吗？`)) {
+        // 先刪除本地未保存的綁定
+        if (localIndexesToDelete.length > 0) {
+            // 防止索引位移，先按降序刪除
+            localIndexesToDelete.sort((a,b) => b - a).forEach(idx => {
+                if (idx >= 0 && idx < bindings.length) {
+                    bindings.splice(idx, 1);
+                }
+            });
+        }
+
+        // 再請求服務端刪除已保存的綁定
+        if (serverIndexesToDelete.length > 0) {
+            deleteBindingsFromServer(serverIndexesToDelete);
+        } else {
+            // 只刪除了本地綁定時，重新渲染
+            renderBindings();
+        }
+    }
+});
+ 
+// 保存选中的绑定规则到服务器
+document.getElementById('save-selected-bindings').addEventListener('click', function() {
+    const selectedCheckboxes = document.querySelectorAll('.binding-checkbox:checked');
+    
+    if (selectedCheckboxes.length === 0) {
+        alert('请选择要保存的绑定规则！');
+        return;
+    }
+
+    const selectedBindings = [];
+
+    selectedCheckboxes.forEach(checkbox => {
+        const dataIndexValue = checkbox.getAttribute('data-index');
+        const serverIndex = dataIndexValue ? parseInt(dataIndexValue) : NaN;
+        const localIndexAttr = checkbox.getAttribute('data-local-index');
+        const localIndex = localIndexAttr ? parseInt(localIndexAttr) : NaN;
+
+        // 已保存：直接附帶 index；未保存：用本地索引構造無 index 的項目
+        if (!isNaN(serverIndex)) {
+            const binding = bindings.find(b => b.serverIndex === serverIndex);
+            if (binding) {
+                selectedBindings.push({
+                    index: serverIndex,
+                    interface: binding.interfaceName,
+                    rule: binding.ruleContent
+                });
+            }
+        } else if (!isNaN(localIndex)) {
+            const binding = bindings[localIndex];
+            if (binding) {
+                selectedBindings.push({
+                    interface: binding.interfaceName,
+                    rule: binding.ruleContent
+                });
+            }
+        }
+    });
+
+    if (selectedBindings.length === 0) {
+        alert('未找到有效的绑定规则！');
+        return;
+    }
+
+    // 将要保存的接口集合与新规则映射
+    const selectedInterfacesSet = new Set(selectedBindings.map(sb => sb.interface));
+    const newRuleByInterface = {};
+    selectedBindings.forEach(sb => {
+        if (sb && sb.interface) {
+            newRuleByInterface[sb.interface] = sb.rule;
+        }
+    });
+
+    // 找出需要删除的旧绑定：同接口的其他规则以及所有为"null"的规则
+    const indexesToDelete = [];
+    bindings.forEach(b => {
+        if (b && b.serverIndex != null && selectedInterfacesSet.has(b.interfaceName)) {
+            const rc = (b.ruleContent || '').trim();
+            const newRule = newRuleByInterface[b.interfaceName];
+            if (rc.toLowerCase() === 'null' || rc !== newRule) {
+                indexesToDelete.push(b.serverIndex);
+            }
+        }
+    });
+
+    // 先清理旧绑定，再保存新绑定，确保每个接口仅保留一条规则
+    deleteBindingsFromServerAsync(indexesToDelete)
+        .then(() => {
+            saveBindingsToServer(selectedBindings);
+        })
+        .catch(err => {
+            console.error('替换旧绑定失败:', err);
+            alert('替换旧绑定失败: ' + err.message);
+        });
+});
+
+        // 从服务器加载规则与绑定
+        loadRulesFromServer();
+        loadBindingsFromServer();
+    });
+
+	
+	
+    // 获取选中的规则ID
+    function getSelectedRuleIds() {
+        const checkboxes = document.querySelectorAll('.rule-checkbox:checked');
+        // 使用data-id作为稳定的规则ID来源，避免受显示序号影响
+        return Array.from(checkboxes)
+            .map(cb => parseInt(cb.getAttribute('data-id')))
+            .filter(id => !isNaN(id));
+    }
+
+    // 渲染规则列表
+    function renderRules() {
+        const tbody = document.getElementById('rules-body');
+        tbody.innerHTML = '';
+
+        // 使用连续序号展示（index+1），选择与编辑使用稳定的rule.id
+        rules.forEach((rule, index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                    <td><input type="checkbox" class="rule-checkbox" data-id="${rule.id}"></td>
+                    <td>${index + 1}</td>
+                    <td class="rule-content">${rule.content}</td>
+                    <td><button class="btn-edit" onclick="editRule(${rule.id})">编辑</button></td>
+                `;
+            tbody.appendChild(row);
+        });
+    }
+
+    // 从服务器加载规则列表
+    function loadRulesFromServer() {
+        fetch('/cgi-bin/filter_rule.cgi?action=get')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success && Array.isArray(data.rules)) {
+                    rules = data.rules.map(r => ({ id: r.id, content: r.content }));
+                    // 确保按id升序显示，避免顺序混乱
+                    rules.sort((a, b) => a.id - b.id);
+                } else {
+                    rules = [];
+                }
+                renderRules();
+            })
+            .catch(err => {
+                console.error('获取规则列表失败:', err);
+            });
+    }
+
+    // 保存规则列表到服务器
+    function saveRulesToServer(rulesData) {
+        const requestData = {
+            action: 'save_rules',
+            rules: rulesData
+        };
+
+        fetch('/cgi-bin/filter_rule.cgi', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(requestData)
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                logAttempt('config_change', null, true, `规则列表保存成功: ${rulesData.length}条`);
+                loadRulesFromServer();
+            } else {
+                logAttempt('config_change', null, false, `规则列表保存失败: ${data.message}`);
+                alert('保存失败: ' + (data.message || '未知错误'));
+            }
+        })
+        .catch(error => {
+            console.error('保存规则列表异常:', error);
+            logAttempt('config_change', null, false, `规则列表保存异常: ${error.message}`);
+            alert('保存过程中发生错误: ' + error.message);
+        });
+    }
+
+    // 渲染绑定列表
+    function renderBindings() {
+        const tbody = document.getElementById('bindings-body');
+        tbody.innerHTML = '';
+
+        // 过滤掉空字符串和内容为"null"的绑定（隐藏已置空规则）
+        const validBindings = bindings.filter(binding => {
+            const rc = (binding.ruleContent || '').trim();
+            return rc !== '' && rc.toLowerCase() !== 'null';
+        });
+
+        // 按网口名称分组绑定（仅使用有效绑定）
+        const bindingsByInterface = {};
+
+        validBindings.forEach((binding, index) => {
+            if (!bindingsByInterface[binding.interfaceName]) {
+                bindingsByInterface[binding.interfaceName] = [];
+            }
+            bindingsByInterface[binding.interfaceName].push({
+                ...binding,
+                index,
+                serverIndex: binding.serverIndex
+            });
+        });
+        
+        // 为每个网口创建一行
+        let rowNumber = 1;
+        Object.keys(bindingsByInterface).forEach(interfaceName => {
+            const interfaceBindings = bindingsByInterface[interfaceName];
+            // 连接有效的规则内容（已排除"null"与空字符串）
+            const ruleContents = interfaceBindings
+                .map(binding => (binding.ruleContent || '').trim())
+                .filter(rc => rc !== '' && rc.toLowerCase() !== 'null')
+                .join('; ');
+            if (!ruleContents) {
+                return; // 跳过没有有效规则内容的接口行
+            }
+            const firstBinding = interfaceBindings[0];
+            
+            const row = document.createElement('tr');
+            const serverIndexAttr = (firstBinding.serverIndex !== undefined && firstBinding.serverIndex !== null) ? String(firstBinding.serverIndex) : '';
+            row.innerHTML = `
+  <td><input type="checkbox" class="binding-checkbox" data-index="${serverIndexAttr}" data-local-index="${firstBinding.index}"></td>
+  <td>${rowNumber}</td>
+  <td class="binding-interface">${interfaceName}</td>
+  <td>${ruleContents}</td>
+  <td>
+    <button class="btn-edit" onclick="editBinding(${firstBinding.index})">编辑</button>
+  </td>
+`;
+            tbody.appendChild(row);
+            rowNumber++;
+        });
+
+
+        // 显示或隐藏绑定容器
+        document.getElementById('bindings-container').style.display =
+            validBindings.length > 0 ? 'block' : 'none';
+    }
+
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.style.display = 'flex';
+        }
+    }
+
+    // 关闭模态框
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.style.display = 'none';
+        }
+    }
+
+    // 保存绑定函数
+    function saveBinding() {
+        const index = document.getElementById('binding-id').value;
+        const updatedInterfaceName = document.getElementById('interface-name').value;
+        const updatedRuleContent = document.getElementById('binding-rule-content').value;
+
+        if (index !== null && updatedInterfaceName) {
+            bindings[index] = {
+                ...bindings[index],
+                interfaceName: updatedInterfaceName,
+                ruleContent: updatedRuleContent
+            };
+
+            renderBindings();
+            closeModal('binding-edit-modal');
+        } else {
+            alert('请选择接口名称');
+        }
+    }
+
+    // 编辑绑定函数
+    function editBinding(index) {
+        const binding = bindings[index];
+        document.getElementById('binding-id').value = index;
+        document.getElementById('interface-name').value = binding.interfaceName;
+        document.getElementById('binding-rule-content').value = binding.ruleContent;
+
+        openModal('binding-edit-modal');
+    }
+    
+    // 删除绑定行函数
+    function deleteBindingRow(interfaceName) {
+        if (confirm(`确定要删除接口 ${interfaceName} 的所有绑定吗？`)) {
+            // 删除指定接口名称的所有绑定
+            bindings = bindings.filter(binding => binding.interfaceName !== interfaceName);
+            
+            // 重新渲染绑定列表
+            renderBindings();
+            
+            // 如果没有绑定了，隐藏绑定列表
+            if (bindings.length === 0) {
+                document.getElementById('bindings-container').style.display = 'none';
+            }
+        }
+    }
+    // 编辑规则
+    function editRule(ruleId) {
+        isEditing = true;
+        currentRuleId = ruleId;
+        const rule = rules.find(r => r.id === ruleId);
+
+        document.getElementById('modal-title').textContent = '编辑规则';
+        document.getElementById('rule-content').value = rule.content;
+        document.getElementById('confirm-rule').textContent = '确定';
+        openModal('rule-modal');
+    }
+
+    // 删除单个绑定
+    function deleteBinding(index) {
+        bindings.splice(index, 1);
+        renderBindings();
+    }
+
+    // 切换接口选项显示
+    function toggleInterfaceOptions(mode) {
+        // 如果没有传入mode参数，尝试从全局变量或单选按钮获取
+        if (!mode) {
+            // 首先尝试从全局变量获取
+            if (typeof currentOperationMode !== 'undefined' && currentOperationMode) {
+                mode = currentOperationMode;
+            } else {
+                // 如果全局变量不存在，尝试从单选按钮获取
+                const modeRadio = document.querySelector('input[name="operation-mode"]:checked');
+                if (modeRadio) {
+                    mode = modeRadio.value;
+                } else {
+                    // 默认使用单端模式
+                    mode = 'single';
+                }
+            }
+        }
+        
+        document.getElementById('single-interface-group').style.display =
+            mode === 'single' ? 'block' : 'none';
+        document.getElementById('dual-interface-group').style.display =
+            mode === 'dual' ? 'block' : 'none';
+
+        // 更新提示文案
+        const hint = document.getElementById('binding-hint');
+        if (hint) {
+            hint.textContent = mode === 'single'
+                ? '请选择系统已选的端口（仅显示已选），再应用规则。'
+                : '请选择系统已选的网桥（仅显示已选），再应用规则。';
+        }
+    }
+
+    // 绑定模态框接口选项：仅展示系统配置中已选择的端口/网桥
+    function populateBindingInterfaceOptions(interfaceConfig) {
+        const singleOptions = document.querySelector('#single-interface-group .interface-options');
+        const dualOptions = document.querySelector('#dual-interface-group .interface-options');
+        // 端口到ETH名称的映射（用于显示友好名称）
+        const portToEthMap = {
+            'enp1s0f2': 'ETH0',
+            'enp1s0f0': 'ETH1',
+            'fm1-mac5': 'ETH2',
+            'fm1-mac1': 'ETH3',
+            'enp1s0f3': 'ETH4',
+            'enp1s0f1': 'ETH5',
+            'fm1-mac6': 'ETH6',
+            'fm1-mac2': 'ETH7',
+            'fm1-mac4': 'ETH8'
+        };
+
+        // 渲染单端口列表到选项容器
+        if (singleOptions) {
+            singleOptions.innerHTML = '';
+            let ports = Array.isArray(interfaceConfig?.traffic_ports) ? interfaceConfig.traffic_ports : [];
+            // 若后端未返回traffic_ports，则回退到页面上已勾选的端口
+            if (!ports || ports.length === 0) {
+                ports = Array.from(document.querySelectorAll('input[name="ports"]:checked')).map(i => i.value);
+            }
+            if (ports.length > 0) {
+                const selectedRuleIds = Array.isArray(currentRuleId) ? currentRuleId : (currentRuleId != null ? [currentRuleId] : []);
+                const selectedRuleContents = selectedRuleIds
+                    .map(id => {
+                        const r = rules.find(rr => rr.id === id);
+                        return r ? r.content : null;
+                    })
+                    .filter(Boolean);
+                ports.forEach(port => {
+                    const label = document.createElement('label');
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.name = 'single-interface';
+                    const ethName = portToEthMap[port] || port;
+                    input.value = ethName; // 提交使用ETH名称，便于后端识别
+                    // 若所选规则已在该接口存在绑定，则禁用选择并展示徽标（规则维度判断）
+                    const alreadyBound = Array.isArray(bindings) && selectedRuleContents.length > 0 && bindings.some(b => b.interfaceName === ethName && selectedRuleContents.includes(b.ruleContent));
+                    if (alreadyBound) {
+                        input.disabled = true;
+                        label.classList.add('option-disabled');
+                        label.appendChild(input);
+                        label.append(` ${ethName}`);
+                        const badge = document.createElement('span');
+                        badge.className = 'status-badge applied';
+                        badge.textContent = '已应用';
+                        badge.title = '该网口已应用所选规则，不能重复应用';
+                        label.appendChild(badge);
+                    } else {
+                        label.appendChild(input);
+                        label.append(` ${ethName}`);
+                    }
+                    singleOptions.appendChild(label);
+                });
+            } else {
+                const tip = document.createElement('p');
+                tip.textContent = '未在系统配置中选择端口';
+                singleOptions.appendChild(tip);
+            }
+        }
+
+        // 渲染双端网桥列表到选项容器
+        if (dualOptions) {
+            dualOptions.innerHTML = '';
+            // 优先使用系统接口配置中的网桥；若为空则回退到页面上已勾选的网桥
+            let bridges = Array.isArray(interfaceConfig?.traffic_bridges) ? interfaceConfig.traffic_bridges : [];
+            if (!bridges || bridges.length === 0) {
+                bridges = Array.from(document.querySelectorAll('input[name="br"]:checked')).map(i => i.value);
+            }
+
+            if (bridges.length > 0) {
+                const selectedRuleIds = Array.isArray(currentRuleId) ? currentRuleId : (currentRuleId != null ? [currentRuleId] : []);
+                const selectedRuleContents = selectedRuleIds
+                    .map(id => {
+                        const r = rules.find(rr => rr.id === id);
+                        return r ? r.content : null;
+                    })
+                    .filter(Boolean);
+                bridges.forEach(bridge => {
+                    const label = document.createElement('label');
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.name = 'dual-interface';
+                    input.value = bridge;
+                    // 若所选规则已在该网桥存在绑定，则禁用选择并展示徽标（规则维度判断）
+                    const alreadyBound = Array.isArray(bindings) && selectedRuleContents.length > 0 && bindings.some(b => b.interfaceName === bridge && selectedRuleContents.includes(b.ruleContent));
+                    if (alreadyBound) {
+                        input.disabled = true;
+                        label.classList.add('option-disabled');
+                        label.appendChild(input);
+                        label.append(` ${bridge}`);
+                        const badge = document.createElement('span');
+                        badge.className = 'status-badge applied';
+                        badge.textContent = '已应用';
+                        badge.title = '该网桥已应用所选规则，不能重复应用';
+                        label.appendChild(badge);
+                    } else {
+                        label.appendChild(input);
+                        label.append(` ${bridge}`);
+                    }
+                    dualOptions.appendChild(label);
+                });
+            } else {
+                const tip = document.createElement('p');
+                tip.textContent = '未在系统配置中选择网桥';
+                dualOptions.appendChild(tip);
+            }
+        }
+    }
+
+// 发送绑定规则到服务器保存
+function saveBindingsToServer(bindingsData) {
+    const requestData = {
+        action: 'save',
+        bindings: bindingsData
+    };
+
+    console.log('准备发送绑定规则:', requestData);
+
+    fetch('/cgi-bin/filter_rule.cgi', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData)
+    })
+    .then(response => {
+        console.log('响应状态:', response.status, response.statusText);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('服务器响应:', data);
+        if (data.success) {
+            // 记录成功日志
+            logAttempt('config_change', null, true, `绑定规则保存成功: ${bindingsData.length}条规则`);
+            alert('绑定规则保存成功！');
+            // 保存成功后重置绑定列表的全选与勾选状态，恢复初始未选中状态
+            try {
+                const selectAllBindings = document.getElementById('select-all-bindings');
+                if (selectAllBindings) selectAllBindings.checked = false;
+                document.querySelectorAll('.binding-checkbox:checked').forEach(cb => cb.checked = false);
+            } catch (e) {
+                console.warn('重置绑定选择状态失败:', e);
+            }
+            // 成功后从服务器重新加载，确保索引与状态同步
+            loadBindingsFromServer();
+        } else {
+            // 记录失败日志
+            logAttempt('config_change', null, false, `绑定规则保存失败: ${data.message}`);
+            alert('保存失败: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('详细错误信息:', error);
+        // 记录错误日志
+        logAttempt('config_change', null, false, `绑定规则保存异常: ${error.message}`);
+        alert('保存过程中发生错误: ' + error.message);
+    });
+}
+
+// 从服务器删除绑定规则（使用服务端提供的index）
+function deleteBindingsFromServer(indexes) {
+    const requestData = {
+        action: 'delete',
+        indexes: indexes
+    };
+
+    console.log('准备删除绑定规则:', requestData);
+
+    fetch('/cgi-bin/filter_rule.cgi', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData)
+    })
+    .then(response => {
+        console.log('响应状态:', response.status, response.statusText);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('服务器响应:', data);
+        if (data.success) {
+            // 记录成功日志
+            logAttempt('config_change', null, true, `绑定规则删除成功: ${indexes.length}条规则`);
+            alert('绑定规则删除成功！');
+            // 成功后重新从服务器加载列表，避免索引错位
+            loadBindingsFromServer();
+        } else {
+            // 记录失败日志
+            logAttempt('config_change', null, false, `绑定规则删除失败: ${data.message}`);
+            alert('删除失败: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('详细错误信息:', error);
+        // 记录错误日志
+        logAttempt('config_change', null, false, `绑定规则删除异常: ${error.message}`);
+        alert('删除过程中发生错误: ' + error.message);
+    });
+}
+
+// 异步删除绑定规则（用于保存前清理同接口的旧绑定，无弹窗）
+function deleteBindingsFromServerAsync(indexes) {
+    if (!Array.isArray(indexes) || indexes.length === 0) {
+        return Promise.resolve({ skipped: true });
+    }
+    const requestData = {
+        action: 'delete',
+        indexes: indexes
+    };
+    return fetch('/cgi-bin/filter_rule.cgi', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData)
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (!(data && data.success)) {
+            throw new Error((data && data.message) || '删除失败');
+        }
+        // 删除成功后刷新列表，保持索引同步
+        loadBindingsFromServer();
+        return data;
+    });
+}
+
+// 从服务器加载绑定规则
+function loadBindingsFromServer() {
+    fetch('/cgi-bin/filter_rule.cgi?action=get')
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('从服务器获取的绑定规则:', data);
+        if (data.success && data.bindings) {
+            // 将服务器返回的绑定规则更新到本地，保留服务端索引
+            bindings = data.bindings.map((binding, idx) => ({
+                serverIndex: binding.index,
+                ruleId: idx + 1,
+                ruleContent: binding.rule,
+                interfaceType: binding.interface && binding.interface.includes('br') ? '双端口' : '单端口',
+                interfaceName: binding.interface
+            }));
+            
+            // 重新渲染绑定列表
+            renderBindings();
+        }
+    })
+    .catch(error => {
+        console.error('获取绑定规则失败:', error);
+    });
+}
+
+// 修改renderBindings函数，确保正确设置data-index属性
+function renderBindings() {
+    const tbody = document.getElementById('bindings-body');
+    tbody.innerHTML = '';
+
+    // 过滤掉空字符串和内容为"null"的绑定（隐藏已置空规则）
+    const validBindings = bindings.filter(binding => {
+        const rc = (binding.ruleContent || '').trim();
+        return rc !== '' && rc.toLowerCase() !== 'null';
+    });
+    
+    // 每个规则项单独一行显示（仅使用有效绑定）
+    validBindings.forEach((binding, index) => {
+        const row = document.createElement('tr');
+        const serverIndexAttr = (binding.serverIndex !== undefined && binding.serverIndex !== null) ? String(binding.serverIndex) : '';
+        row.innerHTML = `
+            <td><input type="checkbox" class="binding-checkbox" data-index="${serverIndexAttr}" data-local-index="${index}"></td>
+            <td>${index + 1}</td>
+            <td class="binding-interface">${binding.interfaceName}</td>
+            <td>${(binding.ruleContent || '').trim()}</td>
+            <td>
+                <button class="btn-edit" onclick="editBinding(${index})">编辑</button>
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+
+    // 显示或隐藏绑定容器
+    document.getElementById('bindings-container').style.display =
+        validBindings.length > 0 ? 'block' : 'none';
+}
+
+ 
+
+</script>
+
+<script>
+    // 根据用户角色控制导航栏显示
+    function setupNavigation() {
+        // 获取用户角色
+        const userRole = localStorage.getItem('userRole') || 'user';
+        console.log('获取到的角色:', userRole);
+        console.log('角色类型:', typeof userRole);
+        console.log('角色长度:', userRole.length);
+        console.log('角色字符编码:', Array.from(userRole).map(c => c.charCodeAt(0)));
+        
+        // 根据角色控制导航栏显示
+        const navItems = document.querySelectorAll('.top-nav .nav-item');
+        
+        // 设置不同角色可见的导航项
+        if (userRole === 'admin') {
+            // 管理员可以看到所有导航项
+            console.log('管理员角色：显示所有导航项');
+        } else if (userRole === 'operator') {
+            // 操作员可以看到首页、配置管理和告警管理
+            console.log('操作员角色：隐藏审计和管理导航项');
+            const auditLink = document.querySelector('a[href="audit.html"]');
+            const adminLink = document.querySelector('a[href="admin.html"]');
+            if (auditLink) auditLink.style.display = 'none';
+            if (adminLink) adminLink.style.display = 'none';
+        } 
+        else if(userRole === 'auditor')
+        {
+            console.log('审计员角色：隐藏配置、告警和管理导航项');
+            const configLink = document.querySelector('a[href="config.html"]');
+            const alertLink = document.querySelector('a[href="alert.html"]');
+            const adminLink = document.querySelector('a[href="admin.html"]');
+            if (configLink) configLink.style.display = 'none';
+            if (alertLink) alertLink.style.display = 'none';
+            if (adminLink) adminLink.style.display = 'none';
+        }
+        else {
+            // 普通用户只能看到首页和告警管理
+            console.log('普通用户角色：隐藏配置、审计和管理导航项');
+            const configLink = document.querySelector('a[href="config.html"]');
+            const auditLink = document.querySelector('a[href="audit.html"]');
+            const adminLink = document.querySelector('a[href="admin.html"]');
+            if (configLink) configLink.style.display = 'none';
+            if (auditLink) auditLink.style.display = 'none';
+            if (adminLink) adminLink.style.display = 'none';
+        }
+        
+        // 更新用户信息显示
+        const userInfoElement = document.querySelector('.user-info');
+        const userInfoSpan = document.getElementById('user-info-span');
+        if (userInfoElement && userInfoSpan) {
+            // 将英文角色名转换为中文
+            let roleText = '';
+            switch(userRole) {
+                case 'admin': roleText = '系统管理员'; break;
+                case 'operator': roleText = '安全操作员'; break;
+                case 'auditor': roleText = '安全审计员'; break;
+                default: roleText = '普通用户';
+            }
+            const username = localStorage.getItem('username') || '';
+            // 更新span标签内容
+            userInfoSpan.textContent = `${roleText} ${username ? '(' + username + ')' : ''}`;
+            console.log('更新用户信息:', roleText, username); // 添加调试输出
+        }
+    }
+
+    // 更新当前时间显示
+    function updateCurrentTime() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+
+        document.getElementById('current-time').textContent =
+            `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    }
+
+    // 隐藏普通用户的所有内容
+    function hideAllContentForNormalUser() {
+        const userRole = localStorage.getItem('userRole') || 'user';
+        if (userRole === 'user') {
+            // 隐藏整个页面内容，只保留必要的元素
+            const mainContent = document.querySelector('.main-content');
+            const header = document.querySelector('.header');
+            const footer = document.querySelector('.footer');
+            
+            if (mainContent) mainContent.style.display = 'none';
+            if (header) header.style.display = 'none';
+            if (footer) footer.style.display = 'none';
+            
+            // 显示权限提示信息
+            const body = document.body;
+            body.innerHTML = `
+                <div style="display: flex; justify-content: center; align-items: center; height: 100vh; background: #f5f5f5;">
+                    <div style="text-align: center; padding: 40px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                        <h2 style="color: #666; margin-bottom: 20px;">提示</h2>
+                        <p style="color: #999; margin-bottom: 30px;">请登录账号</p>
+                        <button onclick="location.href='index.html'" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                            返回登录页面
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    // 页面加载完成后设置导航和时间更新
+    document.addEventListener('DOMContentLoaded', function() {
+        setupNavigation();
+        updateCurrentTime();
+        setInterval(updateCurrentTime, 1000);
+        hideAllContentForNormalUser();
+    });
+    
+    // 确保导航设置在页面可见时也会执行
+    window.addEventListener('load', function() {
+        setupNavigation();
+        updateCurrentTime();
+        hideAllContentForNormalUser();
+    });
+</script>
+
+
+</body>
+
+</html>

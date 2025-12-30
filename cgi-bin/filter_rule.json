@@ -1,0 +1,31 @@
+{
+	"bindings":	[{
+			"index":	5,
+			"interface":	"ETH5",
+			"rule":	"null"
+		}, {
+			"index":	6,
+			"interface":	"ETH6",
+			"rule":	"null"
+		}, {
+			"index":	7,
+			"interface":	"ETH7",
+			"rule":	"null"
+		}, {
+			"index":	8,
+			"interface":	"ETH1",
+			"rule":	"null"
+		}, {
+			"index":	9,
+			"interface":	"ETH2",
+			"rule":	"null"
+		}, {
+			"index":	10,
+			"interface":	"ETH3",
+			"rule":	"null"
+		}, {
+			"index":	11,
+			"interface":	"ETH0",
+			"rule":	"null"
+		}]
+}

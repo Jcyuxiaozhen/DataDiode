@@ -1,0 +1,237 @@
+  .select-all {
+      display: flex;
+      align-items: center;
+  }
+
+  .select-all input {
+      margin-right: 8px;
+  }
+
+  .btn-group button {
+      padding: 8px 16px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+  }
+
+  .btn-add {
+      background-color: #4CAF50;
+      color: white;
+  }
+
+  .btn-delete {
+      background-color: #f44336;
+      color: white;
+  }
+
+  .btn-apply {
+      background-color: #2196F3;
+      color: white;
+  }
+
+
+  .rules-list {
+      width: 100%;
+      border-collapse: collapse;
+  }
+
+  .rules-list th,
+  .rules-list td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #eaeaea;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .rules-list th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+  }
+
+  .rules-list tr:hover {
+      background-color: #f8f9fa;
+  }
+
+  .rule-content {
+      background-color: var(--light-gray);
+      padding: 10px;
+      border-radius: 4px;
+      margin-bottom: 15px;
+     font-size: 1rem;
+      font-family: monospace;
+  }
+
+
+
+
+  .btn-edit {
+      background-color: #FFC107;
+      color: rgb(255, 255, 255);
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+  }
+
+  /* 模态窗口样式 */
+  .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+  }
+
+  .modal-content {
+      background-color: white;
+      padding: 25px;
+      border-radius: 8px;
+      width: 600px;
+      max-width: 90%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+  }
+
+  .modal-header h2 {
+      font-size: 1.5rem;
+      color: #333;
+  }
+
+  .close {
+      font-size: 24px;
+      cursor: pointer;
+      color: #aaa;
+  }
+
+  .close:hover {
+      color: #333;
+  }
+
+  .form-group {
+      margin-bottom: 20px;
+  }
+
+  /* .form-group.flex-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+  }
+
+  .form-group.flex-group .btn-primary {
+      margin-left: auto;
+  } */
+
+  .form-group label {
+    margin-top: 10px;
+      display: block;
+      margin-bottom: 5px;
+      margin-top: 15px;
+      font-weight: 500;
+      color: #2c3e50;
+  }
+
+  .form-group input,
+  .form-group select {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+  }
+
+
+  .interface-group {
+      margin-top: 15px;
+      display: none;
+  }
+
+  .interface-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+  }
+
+  .interface-options label {
+      display: flex;
+      align-items: center;
+      font-weight: normal;
+  }
+
+  .interface-options input {
+      width: auto;
+      margin-right: 8px;
+  }
+
+  .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 20px;
+  }
+
+  .modal-footer button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+  }
+
+  .btn-cancel {
+      background-color: #f1f1f1;
+      color: #333;
+  }
+
+  .btn-confirm {
+      background-color: #2196F3;
+      color: white;
+  }
+
+  .bindings-container {
+      margin-top: 30px;
+      display: none;
+  }
+
+  .bindings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eaeaea;
+  }
+
+  .bindings-list {
+      width: 100%;
+      border-collapse: collapse;
+  }
+
+  .bindings-list th,
+  .bindings-list td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #eaeaea;
+  }
+
+  .bindings-list th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+  }
+
+  .binding-interface {
+      font-weight: 500;
+      color: #2196F3;
+  }

@@ -1,0 +1,1104 @@
+[2018-01-28 19:08:05] networks_config.cgi started
+[2018-01-28 19:08:05] Content length: 91
+[2018-01-28 19:08:05] Received POST data
+[2018-01-28 19:08:05] {"interface":"ETH6","ip":"192.168.4.101","netmask":"255.255.255.0","gateway":"192.168.4.0"}
+[2018-01-28 19:08:05] Received configuration for ETH6: IP=192.168.4.101, Netmask=255.255.255.0, Gateway=192.168.4.0
+[2018-01-28 19:08:05] 11
+[2018-01-28 19:08:05] ETH6
+[2018-01-28 19:08:05] 22
+[2018-01-28 19:08:05] 33
+[2018-01-28 19:08:05] 44
+[2018-01-28 19:08:05]  11 Received configuration for (null)  : IP=192.168.4.101, Netmask=255.255.255.0, Gateway=192.168.4.0
+[2018-01-28 19:08:05] === Configuring Network Interface fm1-mac6 ===
+
+[2018-01-28 19:08:05] Executing: ip link set fm1-mac6 up
+
+[2018-01-28 19:08:05] Setting IP address for fm1-mac6: 192.168.4.101/255.255.255.0
+
+[2018-01-28 19:08:05] Successfully set IP address for fm1-mac6
+
+[2018-01-28 19:08:05] Setting gateway for fm1-mac6: 192.168.4.0
+
+[2018-01-28 19:08:05] Trying route command...
+
+[2018-01-28 19:08:05] Failed to set gateway for fm1-mac6
+
+[2018-01-28 19:08:05] 
+=== Interface fm1-mac6 Information ===
+
+[2018-01-28 19:08:05] IP Configuration:
+
+[2018-01-28 19:08:05] 
+Routing Table:
+
+[2018-01-28 19:08:05] 
+Default Gateway:
+
+[2018-01-28 19:08:05] Network configuration completed for fm1-mac6
+
+[2018-01-28 19:08:05] Configuration saved successfully
+[2018-01-28 19:10:41] networks_config.cgi started
+[2018-01-28 19:10:41] Content length: 91
+[2018-01-28 19:10:41] Received POST data
+[2018-01-28 19:10:41] {"interface":"ETH5","ip":"192.168.4.102","netmask":"255.255.255.0","gateway":"192.168.4.0"}
+[2018-01-28 19:10:41] Received configuration for ETH5: IP=192.168.4.102, Netmask=255.255.255.0, Gateway=192.168.4.0
+[2018-01-28 19:10:41] 11
+[2018-01-28 19:10:41] ETH5
+[2018-01-28 19:10:41] 22
+[2018-01-28 19:10:41] 33
+[2018-01-28 19:10:41] 44
+[2018-01-28 19:10:41]  11 Received configuration for (null)  : IP=192.168.4.102, Netmask=255.255.255.0, Gateway=192.168.4.0
+[2018-01-28 19:10:41] === Configuring Network Interface enp1s0f1 ===
+
+[2018-01-28 19:10:41] Executing: ip link set enp1s0f1 up
+
+[2018-01-28 19:10:41] Setting IP address for enp1s0f1: 192.168.4.102/255.255.255.0
+
+[2018-01-28 19:10:41] Successfully set IP address for enp1s0f1
+
+[2018-01-28 19:10:41] 
+=== Interface enp1s0f1 Information ===
+
+[2018-01-28 19:10:41] IP Configuration:
+
+[2018-01-28 19:10:41] 
+Routing Table:
+
+[2018-01-28 19:10:41] 
+Default Gateway:
+
+[2018-01-28 19:10:41] Network configuration completed for enp1s0f1
+
+[2018-01-28 19:10:41] Configuration saved successfully
+[2018-01-28 19:11:02] networks_config.cgi started
+[2018-01-28 19:11:02] Content length: 91
+[2018-01-28 19:11:02] Received POST data
+[2018-01-28 19:11:02] {"interface":"ETH5","ip":"192.168.4.100","netmask":"255.255.255.0","gateway":"192.168.4.0"}
+[2018-01-28 19:11:02] Received configuration for ETH5: IP=192.168.4.100, Netmask=255.255.255.0, Gateway=192.168.4.0
+[2018-01-28 19:11:02] 11
+[2018-01-28 19:11:02] ETH5
+[2018-01-28 19:11:02] 22
+[2018-01-28 19:11:02] 33
+[2018-01-28 19:11:02] 44
+[2018-01-28 19:11:02]  11 Received configuration for (null)  : IP=192.168.4.100, Netmask=255.255.255.0, Gateway=192.168.4.0
+[2018-01-28 19:11:02] === Configuring Network Interface enp1s0f1 ===
+
+[2018-01-28 19:11:02] Executing: ip link set enp1s0f1 up
+
+[2018-01-28 19:11:02] Setting IP address for enp1s0f1: 192.168.4.100/255.255.255.0
+
+[2018-01-28 19:11:02] Successfully set IP address for enp1s0f1
+
+[2018-01-28 19:11:02] 
+=== Interface enp1s0f1 Information ===
+
+[2018-01-28 19:11:02] IP Configuration:
+
+[2018-01-28 19:11:02] 
+Routing Table:
+
+[2018-01-28 19:11:02] 
+Default Gateway:
+
+[2018-01-28 19:11:02] Network configuration completed for enp1s0f1
+
+[2018-01-28 19:11:02] Configuration saved successfully
+[2018-01-28 19:12:07] networks_config.cgi started
+[2018-01-28 19:12:07] Content length: 105
+[2018-01-28 19:12:07] Received POST data
+[2018-01-28 19:12:07] {"interface":"ETH8","type":"mgmt","ip":"192.168.9.101","netmask":"255.255.255.0","gateway":"192.168.9.0"}
+[2018-01-28 19:12:07] Received configuration for ETH8 (mgmt): IP=192.168.9.101, Netmask=255.255.255.0, Gateway=192.168.9.0
+[2018-01-28 19:12:07] === Configuring Network Interface fm1-mac4 ===
+
+[2018-01-28 19:12:07] Executing: ip link set fm1-mac4 up
+
+[2018-01-28 19:12:07] Setting IP address for fm1-mac4: 192.168.9.101/255.255.255.0
+
+[2018-01-28 19:12:07] Successfully set IP address for fm1-mac4
+
+[2018-01-28 19:12:07] 
+=== Interface fm1-mac4 Information ===
+
+[2018-01-28 19:12:07] IP Configuration:
+
+[2018-01-28 19:12:07] 
+Routing Table:
+
+[2018-01-28 19:12:07] 
+Default Gateway:
+
+[2018-01-28 19:12:07] Network configuration completed for fm1-mac4
+
+[2018-01-28 19:12:07] Configuration saved successfully
+[2018-01-28 16:02:47] networks_config.cgi started
+[2018-01-28 16:02:47] Content length: 90
+[2018-01-28 16:02:47] Received POST data
+[2018-01-28 16:02:47] {"interface":"ETH0","ip":"192.168.7.10","netmask":"255.255.255.0","gateway":"192.168.7.0"}
+[2018-01-28 16:02:47] Received configuration for ETH0: IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2018-01-28 16:02:47] 11
+[2018-01-28 16:02:47] ETH0
+[2018-01-28 16:02:47] 22
+[2018-01-28 16:02:47] 33
+[2018-01-28 16:02:47] 44
+[2018-01-28 16:22:37] networks_config.cgi started
+[2018-01-28 16:22:37] Content length: 91
+[2018-01-28 16:22:37] Received POST data
+[2018-01-28 16:22:37] {"interface":"ETH7","ip":"192.168.2.101","netmask":"255.255.255.0","gateway":"192.168.2.0"}
+[2018-01-28 16:22:37] Received configuration for ETH7: IP=192.168.2.101, Netmask=255.255.255.0, Gateway=192.168.2.0
+[2018-01-28 16:22:37] 11
+[2018-01-28 16:22:37] ETH7
+[2018-01-28 16:22:37] 22
+[2018-01-28 16:22:37] 33
+[2018-01-28 16:22:37] 44
+[2018-01-28 16:22:37]  11 Received configuration for (null)  : IP=192.168.2.101, Netmask=255.255.255.0, Gateway=192.168.2.0
+[2018-01-28 16:22:37] === Configuring Network Interface fm1-mac2 ===
+
+[2018-01-28 16:22:37] Executing: ip link set fm1-mac2 up
+
+[2018-01-28 16:22:37] Setting IP address for fm1-mac2: 192.168.2.101/255.255.255.0
+
+[2018-01-28 16:22:38] Successfully set IP address for fm1-mac2
+
+[2018-01-28 16:22:38] 
+=== Interface fm1-mac2 Information ===
+
+[2018-01-28 16:22:38] IP Configuration:
+
+[2018-01-28 16:22:38] 
+Routing Table:
+
+[2018-01-28 16:22:38] 
+Default Gateway:
+
+[2018-01-28 16:22:38] Network configuration completed for fm1-mac2
+
+[2018-01-28 16:22:38] Configuration saved successfully
+[2018-01-28 16:22:38] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2018-01-28 16:44:33] networks_config.cgi started
+[2018-01-28 16:44:33] Content length: 91
+[2018-01-28 16:44:33] Received POST data
+[2018-01-28 16:44:33] {"interface":"ETH0","ip":"192.168.7.101","netmask":"255.255.255.0","gateway":"192.168.7.0"}
+[2018-01-28 16:44:33] Received configuration for ETH0: IP=192.168.7.101, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2018-01-28 16:44:33] 11
+[2018-01-28 16:44:33] ETH0
+[2018-01-28 16:44:33] 22
+[2018-01-28 16:44:33] 33
+[2018-01-28 16:44:33] 44
+[2018-01-28 16:44:33]  11 Received configuration for (null)  : IP=192.168.7.101, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2018-01-28 16:44:33] === Configuring Network Interface enp1s0f2 ===
+
+[2018-01-28 16:44:33] Executing: ip link set enp1s0f2 up
+
+[2018-01-28 16:44:33] Setting IP address for enp1s0f2: 192.168.7.101/255.255.255.0
+
+[2018-01-28 16:44:33] Successfully set IP address for enp1s0f2
+
+[2018-01-28 16:44:33] 
+=== Interface enp1s0f2 Information ===
+
+[2018-01-28 16:44:33] IP Configuration:
+
+[2018-01-28 16:44:33] 
+Routing Table:
+
+[2018-01-28 16:44:33] 
+Default Gateway:
+
+[2018-01-28 16:44:33] Network configuration completed for enp1s0f2
+
+[2018-01-28 16:44:33] Configuration saved successfully
+[2018-01-28 16:44:33] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2018-01-29 12:10:09] networks_config.cgi started
+[2018-01-29 12:10:09] Content length: 91
+[2018-01-29 12:10:09] Received POST data
+[2018-01-29 12:10:09] {"interface":"ETH0","ip":"192.168.7.111","netmask":"255.255.255.0","gateway":"192.168.7.0"}
+[2018-01-29 12:10:09] Received configuration for ETH0: IP=192.168.7.111, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2018-01-29 12:10:09] 11
+[2018-01-29 12:10:09] ETH0
+[2018-01-29 12:10:09] 22
+[2018-01-29 12:10:09] 33
+[2018-01-29 12:10:09] 44
+[2018-01-29 12:10:09]  11 Received configuration for (null)  : IP=192.168.7.111, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2018-01-29 12:10:09] === Configuring Network Interface enp1s0f2 ===
+
+[2018-01-29 12:10:09] Executing: ip link set enp1s0f2 up
+
+[2018-01-29 12:10:09] Setting IP address for enp1s0f2: 192.168.7.111/255.255.255.0
+
+[2018-01-29 12:10:09] Successfully set IP address for enp1s0f2
+
+[2018-01-29 12:10:09] 
+=== Interface enp1s0f2 Information ===
+
+[2018-01-29 12:10:09] IP Configuration:
+
+[2018-01-29 12:10:09] 
+Routing Table:
+
+[2018-01-29 12:10:09] 
+Default Gateway:
+
+[2018-01-29 12:10:09] Network configuration completed for enp1s0f2
+
+[2018-01-29 12:10:09] Configuration saved successfully
+[2018-01-29 12:10:09] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2018-01-28 16:09:27] networks_config.cgi started
+[2018-01-28 16:09:27] Content length: 90
+[2018-01-28 16:09:27] Received POST data
+[2018-01-28 16:09:27] {"interface":"ETH0","ip":"192.168.7.10","netmask":"255.255.255.0","gateway":"192.168.7.0"}
+[2018-01-28 16:09:27] Received configuration for ETH0: IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2018-01-28 16:09:27] 11
+[2018-01-28 16:09:27] ETH0
+[2018-01-28 16:09:27] 22
+[2018-01-28 16:09:27] 33
+[2018-01-28 16:09:27] 44
+[2018-01-28 16:09:27]  11 Received configuration for (null)  : IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2018-01-28 16:09:27] === Configuring Network Interface enp1s0f2 ===
+
+[2018-01-28 16:09:27] Executing: ip link set enp1s0f2 up
+
+[2018-01-28 16:09:27] Setting IP address for enp1s0f2: 192.168.7.10/255.255.255.0
+
+[2018-01-28 16:09:27] Successfully set IP address for enp1s0f2
+
+[2018-01-28 16:09:27] 
+=== Interface enp1s0f2 Information ===
+
+[2018-01-28 16:09:27] IP Configuration:
+
+[2018-01-28 16:09:27] 
+Routing Table:
+
+[2018-01-28 16:09:27] 
+Default Gateway:
+
+[2018-01-28 16:09:27] Network configuration completed for enp1s0f2
+
+[2018-01-28 16:09:27] Configuration saved successfully
+[2018-01-28 16:09:27] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2018-01-28 16:09:38] networks_config.cgi started
+[2018-01-28 16:09:38] Content length: 90
+[2018-01-28 16:09:38] Received POST data
+[2018-01-28 16:09:38] {"interface":"ETH7","ip":"192.168.2.10","netmask":"255.255.255.0","gateway":"192.168.2.0"}
+[2018-01-28 16:09:38] Received configuration for ETH7: IP=192.168.2.10, Netmask=255.255.255.0, Gateway=192.168.2.0
+[2018-01-28 16:09:38] 11
+[2018-01-28 16:09:38] ETH7
+[2018-01-28 16:09:38] 22
+[2018-01-28 16:09:38] 33
+[2018-01-28 16:09:38] 44
+[2018-01-28 16:09:38]  11 Received configuration for (null)  : IP=192.168.2.10, Netmask=255.255.255.0, Gateway=192.168.2.0
+[2018-01-28 16:09:38] === Configuring Network Interface fm1-mac2 ===
+
+[2018-01-28 16:09:38] Executing: ip link set fm1-mac2 up
+
+[2018-01-28 16:09:38] Setting IP address for fm1-mac2: 192.168.2.10/255.255.255.0
+
+[2018-01-28 16:09:38] Successfully set IP address for fm1-mac2
+
+[2018-01-28 16:09:38] 
+=== Interface fm1-mac2 Information ===
+
+[2018-01-28 16:09:38] IP Configuration:
+
+[2018-01-28 16:09:38] 
+Routing Table:
+
+[2018-01-28 16:09:38] 
+Default Gateway:
+
+[2018-01-28 16:09:38] Network configuration completed for fm1-mac2
+
+[2018-01-28 16:09:38] Configuration saved successfully
+[2018-01-28 16:09:38] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2018-01-29 08:20:03] networks_config.cgi started
+[2018-01-29 08:20:03] Content length: 91
+[2018-01-29 08:20:03] Received POST data
+[2018-01-29 08:20:03] {"interface":"ETH0","ip":"192.168.18.10","netmask":"255.255.255.0","gateway":"192.168.1.0"}
+[2018-01-29 08:20:03] Received configuration for ETH0: IP=192.168.18.10, Netmask=255.255.255.0, Gateway=192.168.1.0
+[2018-01-29 08:20:03] 11
+[2018-01-29 08:20:03] ETH0
+[2018-01-29 08:20:03] 22
+[2018-01-29 08:20:03] 33
+[2018-01-29 08:20:03] 44
+[2018-01-29 08:20:03]  11 Received configuration for (null)  : IP=192.168.18.10, Netmask=255.255.255.0, Gateway=192.168.1.0
+[2018-01-29 08:20:03] === Configuring Network Interface enp1s0f2 ===
+
+[2018-01-29 08:20:03] Executing: ip link set enp1s0f2 up
+
+[2018-01-29 08:20:03] Setting IP address for enp1s0f2: 192.168.18.10/255.255.255.0
+
+[2018-01-29 08:20:03] Successfully set IP address for enp1s0f2
+
+[2018-01-29 08:20:03] 
+=== Interface enp1s0f2 Information ===
+
+[2018-01-29 08:20:03] IP Configuration:
+
+[2018-01-29 08:20:03] 
+Routing Table:
+
+[2018-01-29 08:20:03] 
+Default Gateway:
+
+[2018-01-29 08:20:03] Network configuration completed for enp1s0f2
+
+[2018-01-29 08:20:03] Configuration saved successfully
+[2018-01-29 08:20:03] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2018-01-28 16:09:00] networks_config.cgi started
+[2018-01-28 16:09:00] Content length: 90
+[2018-01-28 16:09:00] Received POST data
+[2018-01-28 16:09:00] {"interface":"ETH0","ip":"192.168.1.10","netmask":"255.255.255.0","gateway":"192.168.1.0"}
+[2018-01-28 16:09:00] Received configuration for ETH0: IP=192.168.1.10, Netmask=255.255.255.0, Gateway=192.168.1.0
+[2018-01-28 16:09:00] 11
+[2018-01-28 16:09:00] ETH0
+[2018-01-28 16:09:00] 22
+[2018-01-28 16:09:00] 33
+[2018-01-28 16:09:00] 44
+[2018-01-28 16:09:00]  11 Received configuration for (null)  : IP=192.168.1.10, Netmask=255.255.255.0, Gateway=192.168.1.0
+[2018-01-28 16:09:00] === Configuring Network Interface enp1s0f2 ===
+
+[2018-01-28 16:09:00] Executing: ip link set enp1s0f2 up
+
+[2018-01-28 16:09:00] Setting IP address for enp1s0f2: 192.168.1.10/255.255.255.0
+
+[2018-01-28 16:09:00] Successfully set IP address for enp1s0f2
+
+[2018-01-28 16:09:00] 
+=== Interface enp1s0f2 Information ===
+
+[2018-01-28 16:09:00] IP Configuration:
+
+[2018-01-28 16:09:00] 
+Routing Table:
+
+[2018-01-28 16:09:00] 
+Default Gateway:
+
+[2018-01-28 16:09:00] Network configuration completed for enp1s0f2
+
+[2018-01-28 16:09:00] Configuration saved successfully
+[2018-01-28 16:09:00] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2018-01-28 16:12:02] networks_config.cgi started
+[2018-01-28 16:12:02] Content length: 90
+[2018-01-28 16:12:02] Received POST data
+[2018-01-28 16:12:02] {"interface":"ETH0","ip":"192.168.1.10","netmask":"255.255.255.0","gateway":"192.168.1.0"}
+[2018-01-28 16:12:02] Received configuration for ETH0: IP=192.168.1.10, Netmask=255.255.255.0, Gateway=192.168.1.0
+[2018-01-28 16:12:02] 11
+[2018-01-28 16:12:02] ETH0
+[2018-01-28 16:12:02] 22
+[2018-01-28 16:12:02] 33
+[2018-01-28 16:12:02] 44
+[2018-01-28 16:12:02]  11 Received configuration for (null)  : IP=192.168.1.10, Netmask=255.255.255.0, Gateway=192.168.1.0
+[2018-01-28 16:12:02] === Configuring Network Interface enp1s0f2 ===
+
+[2018-01-28 16:12:02] Executing: ip link set enp1s0f2 up
+
+[2018-01-28 16:12:02] Setting IP address for enp1s0f2: 192.168.1.10/255.255.255.0
+
+[2018-01-28 16:12:02] Successfully set IP address for enp1s0f2
+
+[2018-01-28 16:12:02] 
+=== Interface enp1s0f2 Information ===
+
+[2018-01-28 16:12:02] IP Configuration:
+
+[2018-01-28 16:12:02] 
+Routing Table:
+
+[2018-01-28 16:12:02] 
+Default Gateway:
+
+[2018-01-28 16:12:02] Network configuration completed for enp1s0f2
+
+[2018-01-28 16:12:02] Configuration saved successfully
+[2018-01-28 16:12:02] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2018-01-28 16:12:17] networks_config.cgi started
+[2018-01-28 16:12:17] Content length: 90
+[2018-01-28 16:12:17] Received POST data
+[2018-01-28 16:12:17] {"interface":"ETH0","ip":"192.168.7.10","netmask":"255.255.255.0","gateway":"192.168.1.0"}
+[2018-01-28 16:12:17] Received configuration for ETH0: IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.1.0
+[2018-01-28 16:12:17] 11
+[2018-01-28 16:12:17] ETH0
+[2018-01-28 16:12:17] 22
+[2018-01-28 16:12:17] 33
+[2018-01-28 16:12:17] 44
+[2018-01-28 16:12:17]  11 Received configuration for (null)  : IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.1.0
+[2018-01-28 16:12:17] === Configuring Network Interface enp1s0f2 ===
+
+[2018-01-28 16:12:17] Executing: ip link set enp1s0f2 up
+
+[2018-01-28 16:12:17] Setting IP address for enp1s0f2: 192.168.7.10/255.255.255.0
+
+[2018-01-28 16:12:17] Successfully set IP address for enp1s0f2
+
+[2018-01-28 16:12:17] 
+=== Interface enp1s0f2 Information ===
+
+[2018-01-28 16:12:17] IP Configuration:
+
+[2018-01-28 16:12:17] 
+Routing Table:
+
+[2018-01-28 16:12:17] 
+Default Gateway:
+
+[2018-01-28 16:12:17] Network configuration completed for enp1s0f2
+
+[2018-01-28 16:12:17] Configuration saved successfully
+[2018-01-28 16:12:17] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2018-01-28 16:14:03] networks_config.cgi started
+[2018-01-28 16:14:03] Content length: 90
+[2018-01-28 16:14:03] Received POST data
+[2018-01-28 16:14:03] {"interface":"ETH0","ip":"192.168.1.10","netmask":"255.255.255.0","gateway":"192.168.1.0"}
+[2018-01-28 16:14:03] Received configuration for ETH0: IP=192.168.1.10, Netmask=255.255.255.0, Gateway=192.168.1.0
+[2018-01-28 16:14:03] 11
+[2018-01-28 16:14:03] ETH0
+[2018-01-28 16:14:03] 22
+[2018-01-28 16:14:03] 33
+[2018-01-28 16:14:03] 44
+[2018-01-28 16:14:03]  11 Received configuration for (null)  : IP=192.168.1.10, Netmask=255.255.255.0, Gateway=192.168.1.0
+[2018-01-28 16:14:03] === Configuring Network Interface enp1s0f2 ===
+
+[2018-01-28 16:14:03] Executing: ip link set enp1s0f2 up
+
+[2018-01-28 16:14:03] Setting IP address for enp1s0f2: 192.168.1.10/255.255.255.0
+
+[2018-01-28 16:14:03] Successfully set IP address for enp1s0f2
+
+[2018-01-28 16:14:03] 
+=== Interface enp1s0f2 Information ===
+
+[2018-01-28 16:14:03] IP Configuration:
+
+[2018-01-28 16:14:03] 
+Routing Table:
+
+[2018-01-28 16:14:03] 
+Default Gateway:
+
+[2018-01-28 16:14:03] Network configuration completed for enp1s0f2
+
+[2018-01-28 16:14:03] Configuration saved successfully
+[2018-01-28 16:14:03] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2018-01-28 16:14:44] networks_config.cgi started
+[2018-01-28 16:14:44] Content length: 90
+[2018-01-28 16:14:44] Received POST data
+[2018-01-28 16:14:44] {"interface":"ETH6","ip":"192.168.7.10","netmask":"255.255.255.0","gateway":"192.168.7.0"}
+[2018-01-28 16:14:44] Received configuration for ETH6: IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2018-01-28 16:14:44] 11
+[2018-01-28 16:14:44] ETH6
+[2018-01-28 16:14:44] 22
+[2018-01-28 16:14:44] 33
+[2018-01-28 16:14:44] 44
+[2018-01-28 16:14:44]  11 Received configuration for (null)  : IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2018-01-28 16:14:44] === Configuring Network Interface fm1-mac6 ===
+
+[2018-01-28 16:14:44] Executing: ip link set fm1-mac6 up
+
+[2018-01-28 16:14:44] Setting IP address for fm1-mac6: 192.168.7.10/255.255.255.0
+
+[2018-01-28 16:14:44] Successfully set IP address for fm1-mac6
+
+[2018-01-28 16:14:44] 
+=== Interface fm1-mac6 Information ===
+
+[2018-01-28 16:14:44] IP Configuration:
+
+[2018-01-28 16:14:44] 
+Routing Table:
+
+[2018-01-28 16:14:44] 
+Default Gateway:
+
+[2018-01-28 16:14:44] Network configuration completed for fm1-mac6
+
+[2018-01-28 16:14:44] Configuration saved successfully
+[2018-01-28 16:14:44] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2018-01-28 16:16:11] networks_config.cgi started
+[2018-01-28 16:16:11] Content length: 91
+[2018-01-28 16:16:11] Received POST data
+[2018-01-28 16:16:11] {"interface":"ETH6","ip":"192.168.73.10","netmask":"255.255.255.0","gateway":"192.168.7.0"}
+[2018-01-28 16:16:11] Received configuration for ETH6: IP=192.168.73.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2018-01-28 16:16:11] 11
+[2018-01-28 16:16:11] ETH6
+[2018-01-28 16:16:11] 22
+[2018-01-28 16:16:11] 33
+[2018-01-28 16:16:11] 44
+[2018-01-28 16:16:11]  11 Received configuration for (null)  : IP=192.168.73.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2018-01-28 16:16:11] === Configuring Network Interface fm1-mac6 ===
+
+[2018-01-28 16:16:11] Executing: ip link set fm1-mac6 up
+
+[2018-01-28 16:16:11] Setting IP address for fm1-mac6: 192.168.73.10/255.255.255.0
+
+[2018-01-28 16:16:11] Successfully set IP address for fm1-mac6
+
+[2018-01-28 16:16:11] 
+=== Interface fm1-mac6 Information ===
+
+[2018-01-28 16:16:11] IP Configuration:
+
+[2018-01-28 16:16:11] 
+Routing Table:
+
+[2018-01-28 16:16:11] 
+Default Gateway:
+
+[2018-01-28 16:16:11] Network configuration completed for fm1-mac6
+
+[2018-01-28 16:16:11] Configuration saved successfully
+[2018-01-28 16:16:11] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2018-01-28 16:18:42] networks_config.cgi started
+[2018-01-28 16:18:42] Content length: 90
+[2018-01-28 16:18:42] Received POST data
+[2018-01-28 16:18:42] {"interface":"ETH6","ip":"192.168.7.10","netmask":"255.255.255.0","gateway":"192.168.7.0"}
+[2018-01-28 16:18:42] Received configuration for ETH6: IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2018-01-28 16:18:42] 11
+[2018-01-28 16:18:42] ETH6
+[2018-01-28 16:18:42] 22
+[2018-01-28 16:18:42] 33
+[2018-01-28 16:18:42] 44
+[2018-01-28 16:18:42]  11 Received configuration for (null)  : IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2018-01-28 16:18:42] === Configuring Network Interface enp1s0f2 ===
+
+[2018-01-28 16:18:42] Executing: ip link set enp1s0f2 up
+
+[2018-01-28 16:18:42] Setting IP address for enp1s0f2: 192.168.7.10/255.255.255.0
+
+[2018-01-28 16:18:42] Successfully set IP address for enp1s0f2
+
+[2018-01-28 16:18:42] 
+=== Interface enp1s0f2 Information ===
+
+[2018-01-28 16:18:42] IP Configuration:
+
+[2018-01-28 16:18:42] 
+Routing Table:
+
+[2018-01-28 16:18:42] 
+Default Gateway:
+
+[2018-01-28 16:18:42] Network configuration completed for enp1s0f2
+
+[2018-01-28 16:18:42] Configuration saved successfully
+[2018-01-28 16:18:42] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2018-01-28 16:19:28] networks_config.cgi started
+[2018-01-28 16:19:28] Content length: 90
+[2018-01-28 16:19:28] Received POST data
+[2018-01-28 16:19:28] {"interface":"ETH3","ip":"192.168.4.10","netmask":"255.255.255.0","gateway":"192.168.4.0"}
+[2018-01-28 16:19:28] Received configuration for ETH3: IP=192.168.4.10, Netmask=255.255.255.0, Gateway=192.168.4.0
+[2018-01-28 16:19:28] 11
+[2018-01-28 16:19:28] ETH3
+[2018-01-28 16:19:28] 22
+[2018-01-28 16:19:28] 33
+[2018-01-28 16:19:28] 44
+[2018-01-28 16:19:28]  11 Received configuration for (null)  : IP=192.168.4.10, Netmask=255.255.255.0, Gateway=192.168.4.0
+[2018-01-28 16:19:28] === Configuring Network Interface fm1-mac6 ===
+
+[2018-01-28 16:19:28] Executing: ip link set fm1-mac6 up
+
+[2018-01-28 16:19:28] Setting IP address for fm1-mac6: 192.168.4.10/255.255.255.0
+
+[2018-01-28 16:19:28] Successfully set IP address for fm1-mac6
+
+[2018-01-28 16:19:28] 
+=== Interface fm1-mac6 Information ===
+
+[2018-01-28 16:19:28] IP Configuration:
+
+[2018-01-28 16:19:28] 
+Routing Table:
+
+[2018-01-28 16:19:28] 
+Default Gateway:
+
+[2018-01-28 16:19:28] Network configuration completed for fm1-mac6
+
+[2018-01-28 16:19:28] Configuration saved successfully
+[2018-01-28 16:19:28] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2025-10-30 11:14:09] networks_config.cgi started
+[2025-10-30 11:14:09] Content length: 91
+[2025-10-30 11:14:09] Received POST data
+[2025-10-30 11:14:09] {"interface":"ETH0","ip":"192.168.7.101","netmask":"255.255.255.0","gateway":"192.168.7.0"}
+[2025-10-30 11:14:09] Received configuration for ETH0: IP=192.168.7.101, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2025-10-30 11:14:09] 11
+[2025-10-30 11:14:09] ETH0
+[2025-10-30 11:14:09] 22
+[2025-10-30 11:14:09] 33
+[2025-10-30 11:14:09] 44
+[2025-10-30 11:14:09]  11 Received configuration for (null)  : IP=192.168.7.101, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2025-10-30 11:14:09] === Configuring Network Interface fm1-mac1 ===
+
+[2025-10-30 11:14:09] Executing: ip link set fm1-mac1 up
+
+[2025-10-30 11:14:09] Setting IP address for fm1-mac1: 192.168.7.101/255.255.255.0
+
+[2025-10-30 11:14:09] Successfully set IP address for fm1-mac1
+
+[2025-10-30 11:14:09] 
+=== Interface fm1-mac1 Information ===
+
+[2025-10-30 11:14:09] IP Configuration:
+
+[2025-10-30 11:14:09] 
+Routing Table:
+
+[2025-10-30 11:14:09] 
+Default Gateway:
+
+[2025-10-30 11:14:09] Network configuration completed for fm1-mac1
+
+[2025-10-30 11:14:09] Configuration saved successfully
+[2025-10-30 11:14:09] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2025-10-30 11:14:13] networks_config.cgi started
+[2025-10-30 11:14:13] Content length: 90
+[2025-10-30 11:14:13] Received POST data
+[2025-10-30 11:14:13] {"interface":"ETH0","ip":"192.168.7.10","netmask":"255.255.255.0","gateway":"192.168.7.0"}
+[2025-10-30 11:14:13] Received configuration for ETH0: IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2025-10-30 11:14:13] 11
+[2025-10-30 11:14:13] ETH0
+[2025-10-30 11:14:13] 22
+[2025-10-30 11:14:13] 33
+[2025-10-30 11:14:13] 44
+[2025-10-30 11:14:13]  11 Received configuration for (null)  : IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2025-10-30 11:14:13] === Configuring Network Interface fm1-mac1 ===
+
+[2025-10-30 11:14:13] Executing: ip link set fm1-mac1 up
+
+[2025-10-30 11:14:13] Setting IP address for fm1-mac1: 192.168.7.10/255.255.255.0
+
+[2025-10-30 11:14:13] Successfully set IP address for fm1-mac1
+
+[2025-10-30 11:14:13] 
+=== Interface fm1-mac1 Information ===
+
+[2025-10-30 11:14:13] IP Configuration:
+
+[2025-10-30 11:14:13] 
+Routing Table:
+
+[2025-10-30 11:14:13] 
+Default Gateway:
+
+[2025-10-30 11:14:13] Network configuration completed for fm1-mac1
+
+[2025-10-30 11:14:13] Configuration saved successfully
+[2025-10-30 11:14:13] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2025-10-30 11:14:29] networks_config.cgi started
+[2025-10-30 11:14:29] Content length: 90
+[2025-10-30 11:14:29] Received POST data
+[2025-10-30 11:14:29] {"interface":"ETH1","ip":"192.168.5.10","netmask":"255.255.255.0","gateway":"192.168.5.0"}
+[2025-10-30 11:14:29] Received configuration for ETH1: IP=192.168.5.10, Netmask=255.255.255.0, Gateway=192.168.5.0
+[2025-10-30 11:14:29] 11
+[2025-10-30 11:14:29] ETH1
+[2025-10-30 11:14:29] 22
+[2025-10-30 11:14:29] 33
+[2025-10-30 11:14:29] 44
+[2025-10-30 11:14:29]  11 Received configuration for (null)  : IP=192.168.5.10, Netmask=255.255.255.0, Gateway=192.168.5.0
+[2025-10-30 11:14:29] === Configuring Network Interface fm1-mac2 ===
+
+[2025-10-30 11:14:29] Executing: ip link set fm1-mac2 up
+
+[2025-10-30 11:14:29] Setting IP address for fm1-mac2: 192.168.5.10/255.255.255.0
+
+[2025-10-30 11:14:29] Successfully set IP address for fm1-mac2
+
+[2025-10-30 11:14:29] 
+=== Interface fm1-mac2 Information ===
+
+[2025-10-30 11:14:29] IP Configuration:
+
+[2025-10-30 11:14:29] 
+Routing Table:
+
+[2025-10-30 11:14:29] 
+Default Gateway:
+
+[2025-10-30 11:14:29] Network configuration completed for fm1-mac2
+
+[2025-10-30 11:14:29] Configuration saved successfully
+[2025-10-30 11:14:29] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2025-10-30 11:14:31] networks_config.cgi started
+[2025-10-30 11:14:31] Content length: 90
+[2025-10-30 11:14:31] Received POST data
+[2025-10-30 11:14:31] {"interface":"ETH2","ip":"192.168.3.10","netmask":"255.255.255.0","gateway":"192.168.3.0"}
+[2025-10-30 11:14:31] Received configuration for ETH2: IP=192.168.3.10, Netmask=255.255.255.0, Gateway=192.168.3.0
+[2025-10-30 11:14:31] 11
+[2025-10-30 11:14:31] ETH2
+[2025-10-30 11:14:31] 22
+[2025-10-30 11:14:31] 33
+[2025-10-30 11:14:31] 44
+[2025-10-30 11:14:31]  11 Received configuration for (null)  : IP=192.168.3.10, Netmask=255.255.255.0, Gateway=192.168.3.0
+[2025-10-30 11:14:31] === Configuring Network Interface fm1-mac5 ===
+
+[2025-10-30 11:14:31] Executing: ip link set fm1-mac5 up
+
+[2025-10-30 11:14:31] Setting IP address for fm1-mac5: 192.168.3.10/255.255.255.0
+
+[2025-10-30 11:14:31] Successfully set IP address for fm1-mac5
+
+[2025-10-30 11:14:31] 
+=== Interface fm1-mac5 Information ===
+
+[2025-10-30 11:14:31] IP Configuration:
+
+[2025-10-30 11:14:31] 
+Routing Table:
+
+[2025-10-30 11:14:32] 
+Default Gateway:
+
+[2025-10-30 11:14:32] Network configuration completed for fm1-mac5
+
+[2025-10-30 11:14:32] Configuration saved successfully
+[2025-10-30 11:14:32] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2025-10-30 11:14:35] networks_config.cgi started
+[2025-10-30 11:14:35] Content length: 90
+[2025-10-30 11:14:35] Received POST data
+[2025-10-30 11:14:35] {"interface":"ETH6","ip":"192.168.4.10","netmask":"255.255.255.0","gateway":"192.168.7.0"}
+[2025-10-30 11:14:35] Received configuration for ETH6: IP=192.168.4.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2025-10-30 11:14:35] 11
+[2025-10-30 11:14:35] ETH6
+[2025-10-30 11:14:35] 22
+[2025-10-30 11:14:35] 33
+[2025-10-30 11:14:35] 44
+[2025-10-30 11:14:35]  11 Received configuration for (null)  : IP=192.168.4.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2025-10-30 11:14:35] === Configuring Network Interface enp1s0f2 ===
+
+[2025-10-30 11:14:35] Executing: ip link set enp1s0f2 up
+
+[2025-10-30 11:14:35] Setting IP address for enp1s0f2: 192.168.4.10/255.255.255.0
+
+[2025-10-30 11:14:35] Successfully set IP address for enp1s0f2
+
+[2025-10-30 11:14:35] 
+=== Interface enp1s0f2 Information ===
+
+[2025-10-30 11:14:35] IP Configuration:
+
+[2025-10-30 11:14:35] 
+Routing Table:
+
+[2025-10-30 11:14:35] 
+Default Gateway:
+
+[2025-10-30 11:14:35] Network configuration completed for enp1s0f2
+
+[2025-10-30 11:14:35] Configuration saved successfully
+[2025-10-30 11:14:35] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2025-10-30 11:19:27] networks_config.cgi started
+[2025-10-30 11:19:27] Content length: 90
+[2025-10-30 11:19:27] Received POST data
+[2025-10-30 11:19:27] {"interface":"ETH0","ip":"192.168.7.10","netmask":"255.255.255.0","gateway":"192.168.7.0"}
+[2025-10-30 11:19:27] Received configuration for ETH0: IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2025-10-30 11:19:27] 11
+[2025-10-30 11:19:27] ETH0
+[2025-10-30 11:19:27] 22
+[2025-10-30 11:19:27] 33
+[2025-10-30 11:19:27] 44
+[2025-10-30 11:19:27]  11 Received configuration for (null)  : IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.7.0
+[2025-10-30 11:19:27] === Configuring Network Interface fm1-mac1 ===
+
+[2025-10-30 11:19:27] Executing: ip link set fm1-mac1 up
+
+[2025-10-30 11:19:28] Setting IP address for fm1-mac1: 192.168.7.10/255.255.255.0
+
+[2025-10-30 11:19:28] Successfully set IP address for fm1-mac1
+
+[2025-10-30 11:19:28] 
+=== Interface fm1-mac1 Information ===
+
+[2025-10-30 11:19:28] IP Configuration:
+
+[2025-10-30 11:19:28] 
+Routing Table:
+
+[2025-10-30 11:19:28] 
+Default Gateway:
+
+[2025-10-30 11:19:28] Network configuration completed for fm1-mac1
+
+[2025-10-30 11:19:28] Configuration saved successfully
+[2025-10-30 11:19:28] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2025-10-30 11:19:33] networks_config.cgi started
+[2025-10-30 11:19:33] Content length: 90
+[2025-10-30 11:19:33] Received POST data
+[2025-10-30 11:19:33] {"interface":"ETH1","ip":"192.168.5.10","netmask":"255.255.255.0","gateway":"192.168.5.0"}
+[2025-10-30 11:19:33] Received configuration for ETH1: IP=192.168.5.10, Netmask=255.255.255.0, Gateway=192.168.5.0
+[2025-10-30 11:19:33] 11
+[2025-10-30 11:19:33] ETH1
+[2025-10-30 11:19:33] 22
+[2025-10-30 11:19:33] 33
+[2025-10-30 11:19:33] 44
+[2025-10-30 11:19:33]  11 Received configuration for (null)  : IP=192.168.5.10, Netmask=255.255.255.0, Gateway=192.168.5.0
+[2025-10-30 11:19:33] === Configuring Network Interface fm1-mac2 ===
+
+[2025-10-30 11:19:33] Executing: ip link set fm1-mac2 up
+
+[2025-10-30 11:19:33] Setting IP address for fm1-mac2: 192.168.5.10/255.255.255.0
+
+[2025-10-30 11:19:33] Successfully set IP address for fm1-mac2
+
+[2025-10-30 11:19:33] 
+=== Interface fm1-mac2 Information ===
+
+[2025-10-30 11:19:33] IP Configuration:
+
+[2025-10-30 11:19:33] 
+Routing Table:
+
+[2025-10-30 11:19:33] 
+Default Gateway:
+
+[2025-10-30 11:19:33] Network configuration completed for fm1-mac2
+
+[2025-10-30 11:19:33] Configuration saved successfully
+[2025-10-30 11:19:33] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2025-10-30 11:20:06] networks_config.cgi started
+[2025-10-30 11:20:06] Content length: 92
+[2025-10-30 11:20:06] Received POST data
+[2025-10-30 11:20:06] {"interface":"ETH0","ip":"192.168.7.10","netmask":"255.255.255.0","gateway":"192.168.7.255"}
+[2025-10-30 11:20:06] Received configuration for ETH0: IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.7.255
+[2025-10-30 11:20:06] 11
+[2025-10-30 11:20:06] ETH0
+[2025-10-30 11:20:06] 22
+[2025-10-30 11:20:06] 33
+[2025-10-30 11:20:06] 44
+[2025-10-30 11:20:06]  11 Received configuration for (null)  : IP=192.168.7.10, Netmask=255.255.255.0, Gateway=192.168.7.255
+[2025-10-30 11:20:06] === Configuring Network Interface fm1-mac1 ===
+
+[2025-10-30 11:20:06] Executing: ip link set fm1-mac1 up
+
+[2025-10-30 11:20:06] Setting IP address for fm1-mac1: 192.168.7.10/255.255.255.0
+
+[2025-10-30 11:20:06] Successfully set IP address for fm1-mac1
+
+[2025-10-30 11:20:06] 
+=== Interface fm1-mac1 Information ===
+
+[2025-10-30 11:20:06] IP Configuration:
+
+[2025-10-30 11:20:06] 
+Routing Table:
+
+[2025-10-30 11:20:06] 
+Default Gateway:
+
+[2025-10-30 11:20:06] Network configuration completed for fm1-mac1
+
+[2025-10-30 11:20:06] Configuration saved successfully
+[2025-10-30 11:20:06] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2025-10-30 11:20:19] networks_config.cgi started
+[2025-10-30 11:20:19] Content length: 92
+[2025-10-30 11:20:19] Received POST data
+[2025-10-30 11:20:19] {"interface":"ETH7","ip":"192.168.2.10","netmask":"255.255.255.0","gateway":"192.168.8.255"}
+[2025-10-30 11:20:19] Received configuration for ETH7: IP=192.168.2.10, Netmask=255.255.255.0, Gateway=192.168.8.255
+[2025-10-30 11:20:19] 11
+[2025-10-30 11:20:19] ETH7
+[2025-10-30 11:20:19] 22
+[2025-10-30 11:20:19] 33
+[2025-10-30 11:20:19] 44
+[2025-10-30 11:20:19]  11 Received configuration for (null)  : IP=192.168.2.10, Netmask=255.255.255.0, Gateway=192.168.8.255
+[2025-10-30 11:20:19] === Configuring Network Interface enp1s0f3 ===
+
+[2025-10-30 11:20:19] Executing: ip link set enp1s0f3 up
+
+[2025-10-30 11:20:19] Setting IP address for enp1s0f3: 192.168.2.10/255.255.255.0
+
+[2025-10-30 11:20:19] Successfully set IP address for enp1s0f3
+
+[2025-10-30 11:20:19] 
+=== Interface enp1s0f3 Information ===
+
+[2025-10-30 11:20:19] IP Configuration:
+
+[2025-10-30 11:20:19] 
+Routing Table:
+
+[2025-10-30 11:20:19] 
+Default Gateway:
+
+[2025-10-30 11:20:19] Network configuration completed for enp1s0f3
+
+[2025-10-30 11:20:19] Configuration saved successfully
+[2025-10-30 11:20:19] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2025-10-30 11:20:27] networks_config.cgi started
+[2025-10-30 11:20:27] Content length: 92
+[2025-10-30 11:20:27] Received POST data
+[2025-10-30 11:20:27] {"interface":"ETH6","ip":"192.168.4.10","netmask":"255.255.255.0","gateway":"192.168.4.255"}
+[2025-10-30 11:20:27] Received configuration for ETH6: IP=192.168.4.10, Netmask=255.255.255.0, Gateway=192.168.4.255
+[2025-10-30 11:20:27] 11
+[2025-10-30 11:20:27] ETH6
+[2025-10-30 11:20:27] 22
+[2025-10-30 11:20:27] 33
+[2025-10-30 11:20:27] 44
+[2025-10-30 11:20:27]  11 Received configuration for (null)  : IP=192.168.4.10, Netmask=255.255.255.0, Gateway=192.168.4.255
+[2025-10-30 11:20:27] === Configuring Network Interface enp1s0f2 ===
+
+[2025-10-30 11:20:27] Executing: ip link set enp1s0f2 up
+
+[2025-10-30 11:20:27] Setting IP address for enp1s0f2: 192.168.4.10/255.255.255.0
+
+[2025-10-30 11:20:27] Successfully set IP address for enp1s0f2
+
+[2025-10-30 11:20:27] 
+=== Interface enp1s0f2 Information ===
+
+[2025-10-30 11:20:27] IP Configuration:
+
+[2025-10-30 11:20:27] 
+Routing Table:
+
+[2025-10-30 11:20:27] 
+Default Gateway:
+
+[2025-10-30 11:20:27] Network configuration completed for enp1s0f2
+
+[2025-10-30 11:20:27] Configuration saved successfully
+[2025-10-30 11:20:27] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2025-10-30 11:20:32] networks_config.cgi started
+[2025-10-30 11:20:32] Content length: 92
+[2025-10-30 11:20:32] Received POST data
+[2025-10-30 11:20:32] {"interface":"ETH5","ip":"192.168.6.10","netmask":"255.255.255.0","gateway":"192.168.6.255"}
+[2025-10-30 11:20:32] Received configuration for ETH5: IP=192.168.6.10, Netmask=255.255.255.0, Gateway=192.168.6.255
+[2025-10-30 11:20:32] 11
+[2025-10-30 11:20:32] ETH5
+[2025-10-30 11:20:32] 22
+[2025-10-30 11:20:32] 33
+[2025-10-30 11:20:32] 44
+[2025-10-30 11:20:32]  11 Received configuration for (null)  : IP=192.168.6.10, Netmask=255.255.255.0, Gateway=192.168.6.255
+[2025-10-30 11:20:32] === Configuring Network Interface enp1s0f1 ===
+
+[2025-10-30 11:20:32] Executing: ip link set enp1s0f1 up
+
+[2025-10-30 11:20:32] Setting IP address for enp1s0f1: 192.168.6.10/255.255.255.0
+
+[2025-10-30 11:20:32] Successfully set IP address for enp1s0f1
+
+[2025-10-30 11:20:32] 
+=== Interface enp1s0f1 Information ===
+
+[2025-10-30 11:20:32] IP Configuration:
+
+[2025-10-30 11:20:32] 
+Routing Table:
+
+[2025-10-30 11:20:32] 
+Default Gateway:
+
+[2025-10-30 11:20:32] Network configuration completed for enp1s0f1
+
+[2025-10-30 11:20:32] Configuration saved successfully
+[2025-10-30 11:20:32] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}
+[2025-10-30 11:20:36] networks_config.cgi started
+[2025-10-30 11:20:36] Content length: 92
+[2025-10-30 11:20:36] Received POST data
+[2025-10-30 11:20:36] {"interface":"ETH4","ip":"192.168.8.10","netmask":"255.255.255.0","gateway":"192.168.8.255"}
+[2025-10-30 11:20:36] Received configuration for ETH4: IP=192.168.8.10, Netmask=255.255.255.0, Gateway=192.168.8.255
+[2025-10-30 11:20:36] 11
+[2025-10-30 11:20:36] ETH4
+[2025-10-30 11:20:36] 22
+[2025-10-30 11:20:36] 33
+[2025-10-30 11:20:36] 44
+[2025-10-30 11:20:36]  11 Received configuration for (null)  : IP=192.168.8.10, Netmask=255.255.255.0, Gateway=192.168.8.255
+[2025-10-30 11:20:36] === Configuring Network Interface enp1s0f0 ===
+
+[2025-10-30 11:20:36] Executing: ip link set enp1s0f0 up
+
+[2025-10-30 11:20:36] Setting IP address for enp1s0f0: 192.168.8.10/255.255.255.0
+
+[2025-10-30 11:20:36] Successfully set IP address for enp1s0f0
+
+[2025-10-30 11:20:36] 
+=== Interface enp1s0f0 Information ===
+
+[2025-10-30 11:20:36] IP Configuration:
+
+[2025-10-30 11:20:36] 
+Routing Table:
+
+[2025-10-30 11:20:36] 
+Default Gateway:
+
+[2025-10-30 11:20:36] Network configuration completed for enp1s0f0
+
+[2025-10-30 11:20:36] Configuration saved successfully
+[2025-10-30 11:20:36] {
+	"success":	true,
+	"message":	"Network configuration saved successfully"
+}

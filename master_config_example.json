@@ -1,0 +1,117 @@
+{
+  "filter_rule": {
+    "bindings": [
+      {
+        "index": 5,
+        "interface": "ETH5",
+        "rule": "null"
+      },
+      {
+        "index": 6,
+        "interface": "ETH6",
+        "rule": "null"
+      },
+      {
+        "index": 7,
+        "interface": "ETH7",
+        "rule": "null"
+      },
+      {
+        "index": 8,
+        "interface": "ETH1",
+        "rule": "null"
+      },
+      {
+        "index": 9,
+        "interface": "ETH2",
+        "rule": "null"
+      },
+      {
+        "index": 10,
+        "interface": "ETH3",
+        "rule": "null"
+      },
+      {
+        "index": 11,
+        "interface": "ETH0",
+        "rule": "null"
+      }
+    ],
+    "rules": [
+      { "id": "R1", "content": "tcp port 80" },
+      { "id": "R2", "content": "udp and port 53" }
+    ]
+  },
+  "interface_config": {
+    "operation_mode": "single",
+    "output_direction": "single",
+    "target_ip": "",
+    "target_mac": "",
+    "traffic_ports": ["enp1s0f0", "enp1s0f1"]
+  },
+  "network_config": {
+    "ETH0": {
+      "ip": "192.168.7.10",
+      "netmask": "255.255.255.0",
+      "gateway": "192.168.7.255"
+    },
+    "ETH1": {
+      "ip": "192.168.5.10",
+      "netmask": "255.255.255.0",
+      "gateway": "192.168.5.0"
+    },
+    "ETH2": {
+      "ip": "192.168.3.10",
+      "netmask": "255.255.255.0",
+      "gateway": "192.168.3.0"
+    },
+    "ETH3": {
+      "ip": "192.168.1.10",
+      "netmask": "255.255.255.0",
+      "gateway": "192.168.1.0"
+    },
+    "ETH4": {
+      "ip": "192.168.8.10",
+      "netmask": "255.255.255.0",
+      "gateway": "192.168.8.255"
+    },
+    "ETH5": {
+      "ip": "192.168.6.10",
+      "netmask": "255.255.255.0",
+      "gateway": "192.168.6.255"
+    },
+    "ETH6": {
+      "ip": "192.168.4.10",
+      "netmask": "255.255.255.0",
+      "gateway": "192.168.4.255"
+    },
+    "ETH7": {
+      "ip": "192.168.2.10",
+      "netmask": "255.255.255.0",
+      "gateway": "192.168.8.255"
+    },
+    "ETH8": {
+      "mgmt": {
+        "ip": "192.168.10.222",
+        "netmask": "255.255.255.0",
+        "gateway": "192.168.10.13"
+      },
+      "data": {
+        "ip": "192.168.9.10",
+        "netmask": "255.255.0.0",
+        "gateway": "192.168.9.1"
+      }
+    }
+  },
+  "storage_config": {
+    "storage_period": 5,
+    "last_export_time": "2018-01-28 17:30:37"
+  },
+  "syslog_config": {
+    "enabled": false,
+    "server": "192.168.1.100",
+    "port": 514,
+    "protocol": "UDP",
+    "mac": "6C-1F-F7-5D-68-CA"
+  }
+}

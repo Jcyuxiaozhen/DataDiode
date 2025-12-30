@@ -1,0 +1,3188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统管理后台</title>
+    <!--link rel="stylesheet" href="./css/all.min.css">
+    <link href="./css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/bootstrap-icons.css"-->
+
+    <link rel="stylesheet" href="css/all.min.css">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap-icons.css">
+    <script src="JS/logout.js"></script>
+    <script src="JS/bootstrap.bundle.min.js"></script>
+    <style>
+        header {
+            text-align: center;
+            margin-bottom: 10px;
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            border-radius: 8px 8px 0px 0px;
+
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0px;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .interface-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .interface-header {
+            display: grid;
+            grid-template-columns: 1fr 2fr 2fr 2fr 1fr;
+            background-color: #3498DB;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 0px 0px 0 0;
+            font-weight: bold;
+        }
+
+        .interface-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .interface-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .interface-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr 2fr 2fr 1fr;
+            padding: 20px;
+            align-items: center;
+        }
+
+        .interface-icon {
+            font-size: 2rem;
+            color: #3498db;
+        }
+
+        .ip-info {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+        }
+
+        .action-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .mgmt {
+            border-left: 5px solid #2ecc71;
+        }
+
+        .data {
+            border-left: 5px solid #e74c3c;
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close-btn {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .close-btn:hover {
+            color: #34495e;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .cancel-btn {
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .save-btn {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cancel-btn:hover {
+            background-color: #7f8c8d;
+        }
+
+        .save-btn:hover {
+            background-color: #27ae60;
+        }
+
+        @media (max-width: 768px) {
+            .interface-header {
+                display: none;
+            }
+
+            .interface-content {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .interface-icon {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .action-bar {
+            padding: 15px 20px;
+            background: #ecf0f1;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-bar button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background: #3498db;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+            font-size: 14px;
+        }
+
+        .action-bar button:hover {
+            background: #2980b9;
+        }
+
+        .action-bar button i {
+            font-size: 14px;
+        }
+
+        .user-list-container {
+            padding: 20px;
+            overflow: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 5px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .status-enabled {
+            color: #2ecc71;
+            font-weight: 500;
+        }
+
+        .status-disabled {
+            color: #e74c3c;
+            font-weight: 500;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #3498db;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        .action-btn:hover {
+            color: #2980b9;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 450px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #2c3e50;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-buttons button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .confirm-btn {
+            background: #3498db;
+            color: white;
+        }
+
+        .confirm-btn:hover {
+            background: #2980b9;
+        }
+
+        .cancel-btn {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .cancel-btn:hover {
+            background: #d0d0d0;
+        }
+
+        .password-rules {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        .user-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+    </style>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .top-header {
+            background: linear-gradient(to right, #212830, #212830);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            height: 65px;
+            margin-top: 0px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            margin-right: 15px;
+            height: 48px;
+        }
+
+        .system-name {
+            font-size: 40px;
+            position: relative;
+            padding-left: 15px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+        }
+
+        .system-name::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 40px;
+            /* 调整这个值来控制边框高度 */
+            width: 1px;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .current-time {
+            margin-right: 20px;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 4px;
+            width: 180px;
+            text-align: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info i {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 78px;
+            height: 31px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 15px;
+            transition: background 0.3s;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* 顶部导航菜单 */
+        .top-nav {
+            background: #34495e;
+            display: flex;
+            padding: 0;
+            /* margin-bottom: 25px; */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            padding: 14px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-item:hover {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .nav-item.active {
+            background: #3498db;
+            color: white;
+            border-bottom-color: #1a6a9e;
+        }
+
+        .nav-item i {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .main-container {
+            flex: 1;
+            padding: 1px;
+            margin-bottom: 1px;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 6px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            min-height: 400px;
+        }
+
+        .module-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .config-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .radio-item input {
+            margin-right: 5px;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-item input {
+            margin-right: 5px;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-success {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #27ae60;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .table th,
+        .table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .table th {
+            background: #f1f1f1;
+            font-weight: 500;
+        }
+
+        .table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .rule-editor {
+            font-family: monospace;
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .port-pairing {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .pair-group {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .pair-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .pair-title {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: #7f8c8d;
+            font-size: 14px;
+            background: white;
+            border-top: 1px solid #eee;
+        }
+
+        .mode-config {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .mode-config.active {
+            display: block;
+        }
+
+        .port-pairs-container {
+            margin-top: 15px;
+        }
+
+        .port-pair {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        .port-select {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .pair-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .available-ports {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e8f4fc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 992px) {
+            .top-nav {
+                flex-wrap: wrap;
+            }
+
+            .nav-item {
+                padding: 12px 15px;
+                flex: 1 0 33.33%;
+            }
+
+            .nav-item i {
+                margin-right: 5px;
+            }
+
+            .checkbox-group {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .port-pairing {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 10px;
+            }
+
+            .header-left,
+            .header-right {
+                width: 100%;
+                justify-content: center;
+                margin: 5px 0;
+            }
+
+            .nav-item {
+                flex: 1 0 50%;
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .nav-item i {
+                font-size: 14px;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .port-pair {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+    <style>
+        /* 覆盖性修正：统一“用户管理”“系统设置”标题字体并加粗 */
+        :root {
+            --app-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .header-left span {
+            font-family: var(--app-font) !important;
+            font-weight: 700 !important;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+    <div class="top-header">
+        <div class="header-left">
+            <div class="logo"><img src="./pic/log.png" alt="CRSC"></div>
+            <div class="system-name">数据二极管</div>
+        </div>
+        <div class="header-right">
+            <div class="current-time" id="current-time">2025-09-05 17:00:29</div>
+            <div class="user-info">
+                <i class="fas fa-user"></i>
+                <span id="user-info-span"></span>
+            </div>
+            <button class="logout-btn" onclick="location.href='index.html'"
+                style="width: 78px; height: 31px; font-size: 14px;">
+                <i class="fas fa-sign-out-alt"></i>
+                <bean style="font-size: 14px;">退出</bean>
+            </button>
+        </div>
+    </div>
+
+    <!-- 顶部导航菜单 -->
+    <div class="top-nav">
+        <a href="home.html" class="nav-item">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>首页</span>
+        </a>
+        <a href="config.html" class="nav-item">
+            <i class="fas fa-cog"></i>
+            <span>配置管理</span>
+        </a>
+        <a href="alert.html" class="nav-item">
+            <i class="fas fa-bell"></i>
+            <span>告警管理</span>
+        </a>
+
+        <a href="audit.html" class="nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            <span>日志审计</span>
+        </a>
+        <a href="admin.html" class="nav-item">
+            <i class="fas fa-user-shield"></i>
+            <span>系统管理</span>
+        </a>
+    </div>
+
+
+
+
+    <div class="main-container" style="margin-bottom: 20px; ">
+        <div class="card" style="margin-bottom: 20px; border: 0px solid #ccc;">
+            <div class="content-area">
+                <div class="card" style="margin-bottom: 20px; border: 0px solid #ccc;">
+                    <header class="header-left ">
+                        <!-- <i class="bi bi-gear" style="margin-right: 10px;font-size: 26px;" class="text-align:left"></i> -->
+                        <span style="font-size: 28px;">用户管理</span>
+                    </header>
+
+                    <div class="action-bar">
+                        <button id="add-user-btn"><i class="fas fa-plus"></i> 添加</button>
+                        <button id="delete-user-btn"><i class="fas fa-trash"></i> 删除</button>
+                        <button id="enable-user-btn"><i class="fas fa-check-circle"></i> 启用</button>
+                        <button id="disable-user-btn"><i class="fas fa-ban"></i> 禁用</button>
+                        <button id="refresh-btn"><i class="fas fa-sync-alt"></i> 刷新</button>
+                    </div>
+
+                    <div class="user-list-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th width="50px">选择</th>
+                                    <th>用户名</th>
+                                    <th>角色</th>
+                                    <!--th>邮箱</th-->
+                                    <th>最后登录时间</th>
+                                    <th>状态</th>
+                                    <!--th>锁定状态</th-->
+                                    <th width="100px">编辑</th>
+                                    <th width="100px">查看</th>
+                                    <th width="120px">重置密码</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-list">
+                                <!-- 用户数据将通过JavaScript动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 添加/编辑用户模态框 -->
+                <div id="user-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 id="modal-title">添加用户</h2>
+                            <button class="close-btn">&times;</button>
+                        </div>
+                        <div class="form-group">
+                            <label for="username">用户名</label>
+                            <input type="text" id="username" placeholder="请输入用户名">
+                        </div>
+                        <!--div class="form-group">
+                <label for="email">邮箱地址</label>
+                <input type="email" id="email" placeholder="请输入邮箱地址">
+            </div-->
+                        <div class="form-group">
+                            <label for="role">角色</label>
+                            <select id="role">
+                                <option value="admin">系统管理员</option>
+                                <option value="auditor">安全审计员</option>
+                                <!-- <option value="super_admin">超级管理员</option> -->
+                                <option value="operator">安全操作员</option>
+                            </select>
+                        </div>
+                        <div class="modal-buttons">
+                            <button class="cancel-btn" id="modal-cancel">取消</button>
+                            <button class="confirm-btn" id="modal-confirm">确定</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 查看用户模态框 -->
+                <div id="view-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>查看用户信息</h2>
+                            <button class="close-btn">&times;</button>
+                        </div>
+                        <div class="form-group">
+                            <label>用户名</label>
+                            <p id="view-username" style="padding: 10px; background: #f8f9fa; border-radius: 5px;"></p>
+                        </div>
+                        <!--div class="form-group">
+                <label>邮箱地址</label>
+                <p id="view-email" style="padding: 10px; background: #f8f9fa; border-radius: 5px;"></p>
+            </div-->
+                        <div class="form-group">
+                            <label>角色</label>
+                            <p id="view-role" style="padding: 10px; background: #f8f9fa; border-radius: 5px;"></p>
+                        </div>
+                        <div class="modal-buttons">
+                            <button class="cancel-btn" id="view-close">关闭</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 重置密码模态框 -->
+                <div id="password-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>重置密码</h2>
+                            <button class="close-btn">&times;</button>
+                        </div>
+                        <div class="form-group">
+                            <label>用户名</label>
+                            <p id="password-username" style="padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                            </p>
+                        </div>
+                        <div class="form-group">
+                            <label>角色</label>
+                            <p id="password-role" style="padding: 10px; background: #f8f9fa; border-radius: 5px;"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="old-password">原密码</label>
+                            <input type="password" id="old-password" placeholder="请输入原密码">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">新密码</label>
+                            <input type="password" id="new-password" placeholder="请输入新密码">
+                            <!-- <div class="password-rules">密码长度至少8位，包含字母和数字</div> -->
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password">确认新密码</label>
+                            <input type="password" id="confirm-password" placeholder="请再次输入新密码">
+                        </div>
+                        <div class="modal-buttons">
+                            <button class="cancel-btn" id="password-cancel">取消</button>
+                            <button class="confirm-btn" id="password-submit">提交</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 恢复出厂设置确认模态框 -->
+                <div id="factory-reset-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>恢复出厂设置</h2>
+                            <button class="close-btn">&times;</button>
+                        </div>
+                        <div style="padding: 20px 0;">
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <i class="bi bi-exclamation-triangle" style="font-size: 48px; color: #dc3545;"></i>
+                            </div>
+                            <p style="font-size: 16px; text-align: center; margin-bottom: 15px; color: #dc3545; font-weight: 600;">
+                                提示：数据清除后无法恢复
+                            <!-- </p>
+                            <p style="font-size: 14px; text-align: center; margin-bottom: 20px; color: #666;">
+                                恢复出厂设置将会：<br>
+                                • 清除所有用户数据<br>
+                                • 重置所有系统配置<br>
+                                • 删除所有日志记录<br>
+                                • 恢复默认网络设置<br><br>
+                                <strong>此操作无法撤销，请谨慎操作！</strong>
+                            </p> -->
+                        </div>
+                        <div class="modal-buttons">
+                            <button class="cancel-btn" id="factory-reset-cancel">取消</button>
+                            <button class="confirm-btn" id="factory-reset-confirm" style="background-color: #dc3545;">确定恢复</button>
+                        </div>
+                    </div>
+                </div>
+          <!-- 系统设置区 - 修改配置导入导出部分 -->
+          <div class="card" style="border: 0px solid #ccc;">
+                <header class="header-left">
+                    <span style="font-size: 28px;">系统设置</span>
+                </header>
+
+                <div class="card-body">
+                    <!-- 删除系统升级管理部分 -->
+                    
+                    <h4 class="section-title">配置导入与导出</h4>
+                    <div class="col-md-12" style="margin-bottom: 20px;">
+                        <button class="btn btn-success me-2" id="import-btn">
+                            <i class="bi bi-cloud-arrow-up"></i> 配置导入
+                        </button>
+                        <button class="btn btn-primary" id="export-btn">
+                            <i class="bi bi-cloud-arrow-down"></i> 配置导出
+                        </button>
+                    </div>
+
+                    <!-- 导入配置弹窗 -->
+                    <div id="import-modal" class="modal" style="display: none;">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5>配置导入</h5>
+                                <button class="close-btn">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <div id="import-usb-status" style="margin-bottom: 10px;"></div>
+                                <div id="import-file-tree" class="file-tree" style="display: none;">
+                                    <!-- 文件树将在这里动态生成 -->
+                                </div>
+                                <div id="import-progress" style="display: none; margin-top: 10px;">
+                                    <div class="progress-bar" id="import-progress-bar"
+                                        style="width: 0%; background-color: #28a745; height: 20px; border-radius: 10px; text-align: center; color: white; line-height: 20px;">
+                                        0%</div>
+                                </div>
+                                <div id="import-result" style="margin-top: 10px;"></div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" id="import-cancel-btn">取消</button>
+                                <button class="btn btn-success" id="import-start-btn" disabled>开始导入</button>
+                            </div>
+                        </div>
+                    </div>
+
+			<!-- 恢复出厂设置确认模态框 -->
+                <div id="factory-reset-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>恢复出厂设置</h2>
+                            <button class="close-btn">&times;</button>
+                        </div>
+                        <div style="padding: 20px 0;">
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <i class="bi bi-exclamation-triangle" style="font-size: 48px; color: #dc3545;"></i>
+                            </div>
+                            <p style="font-size: 16px; text-align: center; margin-bottom: 15px; color: #dc3545; font-weight: 600;">
+                                提示：数据清除后无法恢复
+                            <!-- </p>
+                            <p style="font-size: 14px; text-align: center; margin-bottom: 20px; color: #666;">
+                                恢复出厂设置将会：<br>
+                                • 清除所有用户数据<br>
+                                • 重置所有系统配置<br>
+                                • 删除所有日志记录<br>
+                                • 恢复默认网络设置<br><br>
+                                <strong>此操作无法撤销，请谨慎操作！</strong>
+                            </p> -->
+                        </div>
+                        <div class="modal-buttons">
+                            <button class="cancel-btn" id="factory-reset-cancel">取消</button>
+                            <button class="confirm-btn" id="factory-reset-confirm" style="background-color: #dc3545;">确定恢复</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 恢复出厂设置进度/结果弹框 -->
+                <div id="factory-reset-status-modal" class="modal" style="display: none;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5>恢复出厂设置</h5>
+                            <button class="close-btn" id="factory-progress-close-x" style="display: none;">&times;</button>
+                        </div>
+                        <div class="modal-body" style="text-align: center; padding: 20px 0;">
+                            <i id="factory-reset-status-icon" class="bi bi-arrow-repeat" style="font-size: 48px; color: #007bff;"></i>
+                            <p id="factory-reset-status-text" style="margin-top: 10px; font-size: 16px;">系统正在恢复出厂设置，请稍候...</p>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-primary" id="factory-reset-status-close" style="display: none;">关闭</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 导出配置弹窗 -->
+                <div id="export-modal" class="modal" style="display: none;">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5>配置导出</h5>
+                                <button class="close-btn">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <div id="export-usb-status" style="margin-bottom: 10px;"></div>
+                                <div class="alert alert-info" style="margin-bottom: 15px;">
+                                    <i class="fas fa-info-circle"></i>
+                                    系统将自动读取所有配置模块，生成主配置文件 master_config.json 并直接导出到U盘根目录。
+                                </div>
+                                <div id="export-file-tree" class="file-tree" style="display: none;">
+                                    <!-- 文件树将在这里动态生成 -->
+                                </div>
+                                <div id="export-progress" style="display: none; margin-top: 10px;">
+                                    <div class="progress-bar" id="export-progress-bar"
+                                        style="width: 0%; background-color: #007bff; height: 20px; border-radius: 10px; text-align: center; color: white; line-height: 20px;">
+                                        导出进度 0%</div>
+                                </div>
+                                <div id="export-result" style="margin-top: 10px;"></div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" id="export-cancel-btn">取消</button>
+                                <button class="btn btn-primary" id="export-start-btn">开始导出</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 日志告警存储周期设置 -->
+                    <h4 class="section-title mt-4">日志告警存储周期设置</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="logrotate-count">保留文件数量(1-52)：</label>
+                                <input type="number" class="form-control" id="logrotate-count" min="1" max="52">
+                                <!-- <small class="form-text text-muted">设置保留的日志文件数量 (1-52)</small> -->
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="logrotate-frequency">文件轮转频率：</label>
+                                <select class="form-control" id="logrotate-frequency">
+                                <option value="daily">每天</option>
+                                <option value="weekly">每周</option>
+                                <option value="monthly">每月</option>
+                            </select>
+                                <!-- <small class="form-text text-muted">设置文件轮转的频率</small> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <button class="btn btn-primary" id="save-logrotate-config">
+                                <i class="bi bi-save"></i> 保存设置
+                            </button>
+                            <span id="logrotate-save-status" class="ml-2" style="display: none;"></span>
+                        </div>
+                    </div>
+
+                    <!-- 恢复出厂设置部分保持不变 -->
+                    <h4 class="section-title mt-4">默认值重置</h4>
+                    <button class="btn btn-danger" id="factory-reset-btn">
+                        <i class="bi bi-arrow-clockwise"></i> 恢复出厂设置
+                    </button>
+                </div>
+            </div>
+            </div>
+
+                
+       
+
+
+
+                <div class="footer">
+                    <p>© 北京全路通信信号研究设计院集团有限公司 | <a href="#">版权所有</a> </p>
+                </div>
+               
+
+
+               
+
+
+                <script>
+
+                    // // 初始用户数据
+                    // const initialUsers = [
+                    //     { id: 1, username: 'operate', role: '安全操作员', lastLogin: '2025-06-15 18:30:25', status: '启用', locked: '正常', editable: false },
+                    //     { id: 2, username: 'admin', role: '系统管理员', lastLogin: '2023-06-15 14:30:25', status: '启用', locked: '正常', editable: false },
+                    //     { id: 3, username: 'security', role: '安全审计员', lastLogin: '2023-06-10 09:12:47', status: '启用', locked: '正常', editable: false },
+
+                    // ];
+
+                    // let users = [...initialUsers];
+
+                    // 从服务器获取用户列表
+                    function fetchUserList() {
+                        // 创建请求数据
+                        const requestData = {
+                            "command": "getUserList",
+                            "data": {}
+                        };
+
+                        // 发送请求到后端
+                        fetch('/cgi-bin/user_management.cgi', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(requestData)
+                        })
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error('网络响应不正常');
+                                }
+                                return response.json();
+                            })
+                            .then(data => {
+                                if (data.result === "success") {
+                                    // 调试输出原始数据
+                                    console.log('从后端获取的原始数据:', data.data.users);
+
+                                    // 预处理用户数据，将中文转换为英文，然后再应用映射
+                                    users = data.data.users.map(user => {
+                                        // 创建用户对象的副本
+                                        const processedUser = { ...user };
+
+                                        // 将中文角色转换为英文
+                                        if (user.role === '系统管理员') {
+                                            processedUser.role = 'admin';
+                                        } else if (user.role === '普通用户') {
+                                            processedUser.role = 'user';
+                                        } else if (user.role === '系统管理员') {
+                                            processedUser.role = 'admin';
+                                        } else if (user.role === '安全审计员') {
+                                            processedUser.role = 'auditor';
+                                        // } else if (user.role === '超级管理员') {
+                                        //     processedUser.role = 'admin';
+                                        } else if (user.role === '安全操作员') {
+                                            processedUser.role = 'operator';
+                                        }
+
+                                        // 将中文状态转换为英文
+                                        if (user.status === '启用') {
+                                            processedUser.status = 'enabled';
+                                        } else if (user.status === '禁用') {
+                                            processedUser.status = 'disabled';
+                                        }
+
+                                        // 将中文锁定状态转换为英文
+                                        if (user.locked === '正常') {
+                                            processedUser.locked = 'normal';
+                                        } else if (user.locked === '锁定') {
+                                            processedUser.locked = 'locked';
+                                        }
+
+                                        return processedUser;
+                                    });
+
+                                    // 调试输出处理后的数据
+                                    console.log('处理后的用户数据:', users);
+
+                                    // 渲染用户列表
+                                    renderUserList();
+                                    console.log('用户列表获取成功');
+                                } else {
+                                    alert('获取用户列表失败: ' + data.message);
+                                }
+                            })
+                            .catch(error => {
+                                console.error('获取用户列表出错:', error);
+                                alert('获取用户列表失败，请检查网络连接');
+                            });
+                    }
+                    let selectedUserId = null;
+                    let editingUserId = null;
+                    let resetPasswordUserId = null;
+                    let resetPasswordUsername = null;
+
+                    // DOM元素
+                    let userList = document.getElementById('user-list');
+                    const userModal = document.getElementById('user-modal');
+                    const viewModal = document.getElementById('view-modal');
+                    const passwordModal = document.getElementById('password-modal');
+
+                    // 定义全局映射对象
+                    const roleMappings = {
+                        'admin': '系统管理员',
+                        'operator': '安全操作员',
+                        'auditor': '安全审计员',
+                        'user': '普通用户'
+                    };
+
+                    const statusMappings = {
+                        'enabled': '启用',
+                        'disabled': '禁用'
+                    };
+
+                    const lockedMappings = {
+                        'normal': '正常',
+                        'locked': '锁定'
+                    };
+
+                    // 初始化用户列表
+                    function renderUserList() {
+                        userList.innerHTML = '';
+
+                        // 调试输出
+                        console.log('渲染用户列表:', users);
+
+                        users.forEach(user => {
+                            const row = document.createElement('tr');
+
+                            // 调试输出每个用户的角色、状态和锁定状态
+                            console.log(`用户 ${user.username} - 角色: ${user.role}, 状态: ${user.status}, 锁定状态: ${user.locked}`);
+
+
+                            // 选择列
+                            const selectCell = document.createElement('td');
+                            if (user.editable === false) {
+                                selectCell.innerHTML = '';
+                            } else {
+                                selectCell.innerHTML = `<input type="checkbox" class="user-checkbox" data-id="${user.id}">`;
+                            }
+
+                            // 用户名列
+                            const usernameCell = document.createElement('td');
+                            usernameCell.textContent = user.username;
+
+                            // 角色列
+                            const roleCell = document.createElement('td');
+                            roleCell.textContent = roleMappings[user.role] || user.role;
+
+                            // 邮箱列
+                            // const emailCell = document.createElement('td');
+                            // emailCell.textContent = user.email;
+
+                            // 最后登录时间列
+                            const lastLoginCell = document.createElement('td');
+                            // 检查是否为"从未登录"或"never"
+                            if (user.lastLogin === "从未登录" || user.lastLogin === "never") {
+                                lastLoginCell.textContent = "从未登录";
+                            }
+                            // 检查是否为日期格式字符串（如"2023-09-19 10:30:00"）
+                            else if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(user.lastLogin)) {
+                                // 如果是日期格式字符串，检查是否缺少秒数
+                                if (!user.lastLogin.includes(':')) {
+                                    // 如果缺少秒数，添加":00"
+                                    lastLoginCell.textContent = user.lastLogin + ":00";
+                                } else {
+                                    // 直接显示后端发送的格式化时间字符串
+                                    lastLoginCell.textContent = user.lastLogin;
+                                }
+                            }
+                            // 检查是否为数字时间戳
+                            else if (/^\d+$/.test(user.lastLogin)) {
+                                // 将字符串转换为数值
+                                const timestamp = parseInt(user.lastLogin, 10);
+
+                                // 创建日期对象 - 根据时间戳长度和值判断是秒级还是毫秒级
+                                let date;
+
+                                // 特殊处理：检查是否为特定范围的秒级时间戳（2023-2027年左右）
+                                if (timestamp >= 1700000000 && timestamp <= 1800000000) {
+                                    // 这是秒级时间戳，可能是2023-2027年之间
+                                    date = new Date(timestamp * 1000);
+                                }
+                                // 常规处理：根据长度判断
+                                else if (String(timestamp).length >= 13) {
+                                    // 毫秒级时间戳
+                                    date = new Date(timestamp);
+                                } else {
+                                    // 处理秒级时间戳
+                                    date = new Date(timestamp * 1000);
+                                }
+
+                                // 检查日期是否有效（在合理范围内）
+                                const year = date.getFullYear();
+                                if (year >= 1970 && year <= 2100) {
+                                    // 使用UTC时间格式化日期，与后端保持一致
+                                    const year = date.getUTCFullYear();
+                                    const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+                                    const day = String(date.getUTCDate()).padStart(2, '0');
+                                    const hours = String(date.getUTCHours()).padStart(2, '0');
+                                    const minutes = String(date.getUTCMinutes()).padStart(2, '0');
+                                    const seconds = String(date.getUTCSeconds()).padStart(2, '0');
+                                    const formattedDate = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+                                    lastLoginCell.textContent = formattedDate;
+                                } else {
+                                    // 日期超出合理范围，直接显示原始值
+                                    lastLoginCell.textContent = user.lastLogin;
+                                }
+                            } else {
+                                // 如果不是数字时间戳，直接显示原始值
+                                lastLoginCell.textContent = user.lastLogin;
+                            }
+
+                            // 状态列
+                            const statusCell = document.createElement('td');
+                            const statusText = statusMappings[user.status] || user.status;
+                            statusCell.textContent = statusText;
+                            statusCell.className = statusText === '启用' ? 'status-enabled' : 'status-disabled';
+
+                            // 锁定状态列（已注释，隐藏该列）
+                            // const lockedCell = document.createElement('td');
+                            // lockedCell.textContent = lockedMappings[user.locked] || user.locked;
+
+                            // 编辑列
+                            const editCell = document.createElement('td');
+                            if (user.editable === false) {
+                                editCell.innerHTML = '';
+                            } else {
+                                editCell.innerHTML = `<button class="action-btn edit-btn" data-id="${user.id}"><i class="fas fa-edit"></i></button>`;
+                            }
+
+                            // 查看列
+                            const viewCell = document.createElement('td');
+                            if (user.editable === false) {
+                                viewCell.innerHTML = '';
+                            } else {
+                                viewCell.innerHTML = `<button class="action-btn view-btn" data-id="${user.id}"><i class="fas fa-eye"></i></button>`;
+                            }
+
+                            // 重置密码列
+                            const passwordCell = document.createElement('td');
+                            passwordCell.innerHTML = `<button class="action-btn password-btn" data-id="${user.id}"><i class="fas fa-key"></i> 重置密码</button>`;
+
+                            // 添加所有单元格到行
+                            row.appendChild(selectCell);
+                            row.appendChild(usernameCell);
+                            row.appendChild(roleCell);
+                            // row.appendChild(emailCell);
+                            row.appendChild(lastLoginCell);
+                            row.appendChild(statusCell);
+                            // row.appendChild(lockedCell);
+                            row.appendChild(editCell);
+                            row.appendChild(viewCell);
+                            row.appendChild(passwordCell);
+
+                            // 添加行到表格
+                            userList.appendChild(row);
+                        });
+
+                        // 为新添加的按钮添加事件监听器
+                        addButtonEventListeners();
+                    }
+
+                    // 为新添加的按钮添加事件监听器
+                    function addButtonEventListeners() {
+                        // 使用事件委托避免重复绑定事件监听器
+                        // 移除之前可能存在的事件监听器
+                        const userListTable = document.querySelector('#user-list');
+
+                        // 克隆节点以移除所有事件监听器
+                        const newUserListTable = userListTable.cloneNode(true);
+                        userListTable.parentNode.replaceChild(newUserListTable, userListTable);
+
+                        // 重新获取userList引用，因为DOM节点已经被替换
+                        userList = document.getElementById('user-list');
+
+                        // 使用事件委托为按钮添加事件监听器
+                        document.querySelector('#user-list').addEventListener('click', (e) => {
+                            // 编辑用户按钮
+                            if (e.target.closest('.edit-btn')) {
+                                const userId = parseInt(e.target.closest('.edit-btn').dataset.id);
+                                const user = users.find(u => u.id === userId);
+
+                                if (user) {
+                                    editingUserId = userId;
+                                    document.getElementById('modal-title').textContent = '编辑用户';
+                                    document.getElementById('username').value = user.username;
+                                    document.getElementById('role').value = user.role;
+                                    userModal.style.display = 'flex';
+                                }
+                            }
+
+                            // 查看用户按钮
+                            else if (e.target.closest('.view-btn')) {
+                                const userId = parseInt(e.target.closest('.view-btn').dataset.id);
+                                const user = users.find(u => u.id === userId);
+
+                                if (user) {
+                                    document.getElementById('view-username').textContent = user.username;
+                                    document.getElementById('view-role').textContent = user.role;
+                                    viewModal.style.display = 'flex';
+                                }
+                            }
+
+                            // 重置密码按钮
+                            else if (e.target.closest('.password-btn')) {
+                                const userId = parseInt(e.target.closest('.password-btn').dataset.id);
+                                const user = users.find(u => u.id === userId);
+
+                                if (user) {
+                                    resetPasswordUserId = userId;
+                                    resetPasswordUsername = user.username;
+                                    document.getElementById('password-username').textContent = user.username;
+
+                                    // 将英文角色名转换为中文
+                                    let roleText = '';
+                                    switch (user.role) {
+                                        case 'admin': roleText = '系统管理员'; break;
+                                        case 'operator': roleText = '安全操作员'; break;
+                                        case 'auditor': roleText = '安全审计员'; break;
+                                        // case 'super_admin': roleText = '超级管理员'; break;
+                                        default: roleText = user.role;
+                                    }
+                                    document.getElementById('password-role').textContent = roleText;
+                                    passwordModal.style.display = 'flex';
+                                }
+                            }
+                        });
+                    }
+
+                    // 日志记录函数（切换到平台 F_writelog 接口）
+                    function logAttempt(module, username, success, message) {
+                        const payload = {
+                            command: 'write_log',
+                            username: username || localStorage.getItem('username') || 'unknown',
+                            device_type: 'ISM',
+                            module: module, // 统一记录为用户管理模块
+                            log_type: 'OPERLOG(1)',
+                            content: message,
+                            result: success ? 'success' : 'failure',
+                            pri: 51
+                        };
+
+                        fetch('/cgi-bin/F_writelog.cgi', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(payload)
+                        })
+                        .then(response => {
+                            if (response.ok) {
+                                console.log('平台日志记录成功');
+                            } else {
+                                console.warn('平台日志记录失败');
+                            }
+                        })
+                        .catch(error => {
+                            console.warn('平台日志记录异常:', error);
+                        });
+                    }
+
+                    // 添加用户API
+                    function addUser(userData) {
+                        return fetch('/cgi-bin/user_management.cgi', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                command: 'addUser',
+                                data: {
+                                    username: userData.username,
+                                    role: userData.role
+                                }
+                            })
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.result === 'success') {
+                                    alert('添加用户成功');
+                                    // 添加日志记录
+                                    logAttempt('user_management', localStorage.getItem('username'), true, `添加用户成功: ${userData.username}, 角色: ${roleMappings[userData.role] || userData.role}`);
+                                    return true;
+                                } else {
+                                    alert('添加用户失败: ' + data.message);
+                                    // 添加日志记录
+                                    logAttempt('user_management', localStorage.getItem('username'), false, `添加用户失败: ${userData.username}, 错误: ${data.message}`);
+                                    return false;
+                                }
+                            })
+                            .catch(error => {
+                                alert('添加用户错误: ' + error.message);
+                                // 添加日志记录
+                                logAttempt('user_management', localStorage.getItem('username'), false, `添加用户异常: ${userData.username}, 错误: ${error.message}`);
+                                return false;
+                            });
+                    }
+
+                    // 删除用户API
+                    function deleteUsers(userIds) {
+                        // 获取被删除用户的用户名列表
+                        const usernames = userIds.map(id => {
+                            const user = users.find(u => u.id === id);
+                            return user ? user.username : `ID:${id}`;
+                        });
+
+                        return fetch('/cgi-bin/user_management.cgi', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                command: 'deleteUser',
+                                data: {
+                                    userIds: userIds
+                                }
+                            })
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.result === 'success') {
+                                    alert(data.message || '删除用户成功');
+                                    // 添加日志记录 - 显示被删除的用户名
+                                    logAttempt('user_management', localStorage.getItem('username') || 'unknown', true, `删除用户成功: ${usernames.join(', ')}`);
+                                    return true;
+                                } else {
+                                    alert('删除用户失败: ' + data.message);
+                                    // 添加日志记录 - 显示被删除的用户名
+                                    logAttempt('user_management', localStorage.getItem('username') || 'unknown', false, `删除用户失败: ${usernames.join(', ')}, 错误: ${data.message}`);
+                                    return false;
+                                }
+                            })
+                            .catch(error => {
+                                alert('删除用户错误: ' + error.message);
+                                // 异常情况不记录日志
+                                return false;
+                            });
+                    }
+
+                    // 编辑用户API
+                    function editUser(userData) {
+                        return fetch('/cgi-bin/user_management.cgi', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                command: 'editUser',
+                                data: {
+                                    id: userData.id,
+                                    username: userData.username,
+                                    role: userData.role
+                                }
+                            })
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.result === 'success') {
+                                    alert('编辑用户成功');
+                                    // 添加日志记录
+                                    logAttempt('user_management', localStorage.getItem('username'), true, `编辑用户成功: ${userData.username}, 新角色: ${roleMappings[userData.role] || userData.role}`);
+                                    return true;
+                                } else {
+                                    alert('编辑用户失败: ' + data.message);
+                                    // 添加日志记录
+                                    logAttempt('user_management', localStorage.getItem('username'), false, `编辑用户失败: ${userData.username}, 错误: ${data.message}`);
+                                    return false;
+                                }
+                            })
+                            .catch(error => {
+                                alert('编辑用户错误: ' + error.message);
+                                // 添加日志记录
+                                logAttempt('user_management', localStorage.getItem('username'), false, `编辑用户异常: ${userData.username}, 错误: ${error.message}`);
+                                return false;
+                            });
+                    }
+
+                    // 重置密码API
+                    function resetPassword(userId, oldPassword, newPassword) {
+                        return fetch('/cgi-bin/user_management.cgi', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                command: 'resetPassword',
+                                data: {
+                                    id: userId,
+                                    oldPassword: oldPassword,
+                                    newPassword: newPassword
+                                }
+                            })
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.result === 'success') {
+                                    alert('密码重置成功');
+                                    // 添加日志记录 - 显示被操作的用户名
+                                    logAttempt('user_management', localStorage.getItem('username') || 'unknown', true, `重置密码成功: ${resetPasswordUsername || 'unknown'}`);
+                                    return true;
+                                } else {
+                                    alert('密码重置失败: ' + data.message);
+                                    // 添加日志记录 - 显示被操作的用户名
+                                    logAttempt('user_management', localStorage.getItem('username') || 'unknown', false, `重置密码失败: ${resetPasswordUsername || 'unknown'}, 错误: ${data.message}`);
+                                    return false;
+                                }
+                            })
+                            .catch(error => {
+                                alert('密码重置错误: ' + error.message);
+                                // 异常情况不记录日志
+                                return false;
+                            });
+                    }
+
+                    // 启用用户API
+                    function enableUsers(userIds) {
+                        // 获取被启用用户的用户名列表
+                        const usernames = userIds.map(id => {
+                            const user = users.find(u => u.id === id);
+                            return user ? user.username : `ID:${id}`;
+                        });
+
+                        return fetch('/cgi-bin/user_management.cgi', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                command: 'enableUser',
+                                data: {
+                                    userIds: userIds
+                                }
+                            })
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.result === 'success') {
+                                    alert(data.message || '启用用户成功');
+                                    // 添加日志记录 - 显示被启用的用户名
+                                    logAttempt('user_management', localStorage.getItem('username') || 'unknown', true, `启用用户成功: ${usernames.join(', ')}`);
+                                    return true;
+                                } else {
+                                    alert('启用用户失败: ' + data.message);
+                                    // 添加日志记录 - 显示被启用的用户名
+                                    logAttempt('user_management', localStorage.getItem('username') || 'unknown', false, `启用用户失败: ${usernames.join(', ')}, 错误: ${data.message}`);
+                                    return false;
+                                }
+                            })
+                            .catch(error => {
+                                alert('启用用户错误: ' + error.message);
+                                // 异常情况不记录日志
+                                return false;
+                            });
+                    }
+
+                    // 禁用用户API
+                    function disableUsers(userIds) {
+                        // 获取被禁用用户的用户名列表
+                        const usernames = userIds.map(id => {
+                            const user = users.find(u => u.id === id);
+                            return user ? user.username : `ID:${id}`;
+                        });
+
+                        return fetch('/cgi-bin/user_management.cgi', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                command: 'disableUser',
+                                data: {
+                                    userIds: userIds
+                                }
+                            })
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.result === 'success') {
+                                    alert(data.message || '禁用用户成功');
+                                    // 添加日志记录 - 显示被禁用的用户名
+                                    logAttempt('user_management', localStorage.getItem('username') || 'unknown', true, `禁用用户成功: ${usernames.join(', ')}`);
+                                    return true;
+                                } else {
+                                    alert('禁用用户失败: ' + data.message);
+                                    // 添加日志记录 - 显示被禁用的用户名
+                                    logAttempt('user_management', localStorage.getItem('username') || 'unknown', false, `禁用用户失败: ${usernames.join(', ')}, 错误: ${data.message}`);
+                                    return false;
+                                }
+                            })
+                            .catch(error => {
+                                alert('禁用用户错误: ' + error.message);
+                                // 异常情况不记录日志
+                                return false;
+                            });
+                    }
+
+                    // 初始化页面
+                    document.addEventListener('DOMContentLoaded', () => {
+                        // 初始化时获取用户列表
+                        fetchUserList();
+                        // 设置导航和权限控制
+                        setupNavigation();
+                
+                        // 添加用户按钮事件监听器（只添加一次）
+                        document.getElementById('add-user-btn').addEventListener('click', () => {
+                            editingUserId = null;
+                            document.getElementById('modal-title').textContent = '添加用户';
+                            document.getElementById('username').value = '';
+                            // document.getElementById('email').value = '';
+                            document.getElementById('role').value = 'auditor';
+                            userModal.style.display = 'flex';
+                        });
+
+                        // 添加/编辑用户确认按钮
+                        document.getElementById('modal-confirm').addEventListener('click', () => {
+                            const username = document.getElementById('username').value;
+                            //  const email = document.getElementById('email').value;
+                            const role = document.getElementById('role').value;
+
+                            if (!username) {
+                                alert('用户名不能为空');
+                                return;
+                            }
+
+                            if (editingUserId === null) {
+                                // 添加新用户
+                                addUser({
+                                    username,
+                                    role
+                                }).then(success => {
+                                    if (success) {
+                                        console.log('添加用户成功，开始刷新列表');
+                                        // 添加成功后刷新用户列表
+                                        fetchUserList();
+                                        userModal.style.display = 'none';
+                                    } else {
+                                        console.log('添加用户失败');
+                                    }
+                                });
+                            } else {
+                                // 编辑现有用户
+                                editUser({
+                                    id: editingUserId,
+                                    username,
+                                    role
+                                }).then(success => {
+                                    if (success) {
+                                        console.log('编辑用户成功，开始刷新列表');
+                                        // 编辑成功后刷新用户列表
+                                        fetchUserList();
+                                        userModal.style.display = 'none';
+                                    } else {
+                                        console.log('编辑用户失败');
+                                    }
+                                });
+                            }
+                        });
+
+                        // 删除用户按钮
+                        document.getElementById('delete-user-btn').addEventListener('click', () => {
+                            const selectedCheckboxes = document.querySelectorAll('.user-checkbox:checked');
+
+                            if (selectedCheckboxes.length === 0) {
+                                alert('请选择要删除的用户');
+                                return;
+                            }
+
+                            if (confirm(`确定要删除选中的 ${selectedCheckboxes.length} 个用户吗？`)) {
+                                const userIds = Array.from(selectedCheckboxes).map(checkbox =>
+                                    parseInt(checkbox.dataset.id));
+
+                                deleteUsers(userIds).then(success => {
+                                    if (success) {
+                                        console.log('删除用户成功，开始刷新列表');
+                                        // 删除成功后刷新用户列表
+                                        fetchUserList();
+                                    } else {
+                                        console.log('删除用户失败');
+                                    }
+                                });
+                            }
+                        });
+
+                        // 启用用户按钮
+                        document.getElementById('enable-user-btn').addEventListener('click', () => {
+                            const selectedCheckboxes = document.querySelectorAll('.user-checkbox:checked');
+
+                            if (selectedCheckboxes.length === 0) {
+                                alert('请选择要启用的用户');
+                                return;
+                            }
+
+                            const userIds = Array.from(selectedCheckboxes).map(checkbox =>
+                                parseInt(checkbox.dataset.id));
+
+                            enableUsers(userIds).then(success => {
+                                if (success) {
+                                    // 启用成功后刷新用户列表
+                                    fetchUserList();
+                                }
+                            });
+                        });
+
+                        // 禁用用户按钮
+                        document.getElementById('disable-user-btn').addEventListener('click', () => {
+                            const selectedCheckboxes = document.querySelectorAll('.user-checkbox:checked');
+
+                            if (selectedCheckboxes.length === 0) {
+                                alert('请选择要禁用的用户');
+                                return;
+                            }
+
+                            const userIds = Array.from(selectedCheckboxes).map(checkbox =>
+                                parseInt(checkbox.dataset.id));
+
+                            disableUsers(userIds).then(success => {
+                                if (success) {
+                                    // 禁用成功后刷新用户列表
+                                    fetchUserList();
+                                }
+                            });
+                        });
+
+                        // 刷新按钮
+                        document.getElementById('refresh-btn').addEventListener('click', () => {
+                            fetchUserList();
+                            alert('用户列表已刷新');
+                        });
+
+                        // 恢复出厂设置按钮
+                        document.getElementById('factory-reset-btn').addEventListener('click', () => {
+                            document.getElementById('factory-reset-modal').style.display = 'flex';
+                        });
+
+                        // 恢复出厂设置模态框 - 取消按钮
+                        document.getElementById('factory-reset-cancel').addEventListener('click', () => {
+                            document.getElementById('factory-reset-modal').style.display = 'none';
+                        });
+
+                        // 恢复出厂设置模态框 - 确定按钮
+                        document.getElementById('factory-reset-confirm').addEventListener('click', () => {
+                            const confirmBtn = document.getElementById('factory-reset-confirm');
+                            confirmBtn.disabled = true;
+
+                            const statusModal = document.getElementById('factory-reset-status-modal');
+                            const statusIcon = document.getElementById('factory-reset-status-icon');
+                            const statusText = document.getElementById('factory-reset-status-text');
+                            const statusClose = document.getElementById('factory-reset-status-close');
+                            const statusCloseX = document.getElementById('factory-progress-close-x');
+
+                            // 初始化为等待状态
+                            statusIcon.className = 'bi bi-arrow-repeat';
+                            statusIcon.style.color = '#007bff';
+                            statusText.textContent = '系统正在恢复出厂设置，请稍候...';
+                            statusClose.style.display = 'none';
+                            if (statusCloseX) statusCloseX.style.display = 'none';
+
+                            // 显示状态弹框，关闭确认框
+                            document.getElementById('factory-reset-modal').style.display = 'none';
+                            statusModal.style.display = 'flex';
+
+                            // 调用后端API进行恢复出厂设置
+                            fetch('/cgi-bin/softconfig.cgi', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    action: 'factory_reset'
+                                })
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.result === 'success') {
+                                    // 更新为成功状态
+                                    statusIcon.className = 'bi bi-check-circle';
+                                    statusIcon.style.color = '#28a745';
+                                    statusText.textContent = '恢复出厂设置成功！';
+                                    statusClose.style.display = 'inline-block';
+                                    if (statusCloseX) statusCloseX.style.display = 'inline-block';
+
+                                    // 记录平台日志：恢复出厂设置成功
+                                    fetch('/cgi-bin/F_writelog.cgi', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({
+                                            command: 'write_log',
+                                            username: localStorage.getItem('username') || 'unknown',
+                                            device_type: 'ISM',
+                                            module: 'operation',
+                                            log_type: 'OPERLOG(1)',
+                                            content: '恢复出厂设置成功',
+                                            result: 'success',
+                                            pri: 10
+                                        })
+                                    });
+                                } else {
+                                    // 更新为失败状态
+                                    statusIcon.className = 'bi bi-exclamation-triangle';
+                                    statusIcon.style.color = '#dc3545';
+                                    statusText.textContent = '恢复出厂设置失败：' + (data.message || '未知错误');
+                                    statusClose.style.display = 'inline-block';
+                                    if (statusCloseX) statusCloseX.style.display = 'inline-block';
+
+                                    // 记录平台日志：恢复出厂设置失败
+                                    fetch('/cgi-bin/F_writelog.cgi', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({
+                                            command: 'write_log',
+                                            username: localStorage.getItem('username') || 'unknown',
+                                            device_type: 'ISM',
+                                            module: 'operation',
+                                            log_type: 'OPERLOG(1)',
+                                            content: `恢复出厂设置失败：${data.message}`,
+                                            result: 'failure',
+                                            pri: 10
+                                        })
+                                    });
+                                }
+                            })
+                            .catch(error => {
+                                console.error('恢复出厂设置出错:', error);
+                                // 更新为异常状态
+                                statusIcon.className = 'bi bi-exclamation-triangle';
+                                statusIcon.style.color = '#dc3545';
+                                statusText.textContent = '恢复出厂设置出错：' + error.message;
+                                statusClose.style.display = 'inline-block';
+                                if (statusCloseX) statusCloseX.style.display = 'inline-block';
+
+                                // 记录平台日志：恢复出厂设置异常
+                                fetch('/cgi-bin/F_writelog.cgi', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({
+                                        command: 'write_log',
+                                        username: localStorage.getItem('username') || 'unknown',
+                                        device_type: 'ISM',
+                                        module: 'operation',
+                                        log_type: 'OPERLOG(1)',
+                                        content: `恢复出厂设置异常：${error.message}`,
+                                        result: 'failure',
+                                        pri: 10
+                                    })
+                                });
+                            })
+                            .finally(() => {
+                                confirmBtn.disabled = false;
+                            });
+                        });
+
+                        // 重置密码提交按钮 - 只绑定一次，避免重复弹窗
+                        document.getElementById('password-submit').addEventListener('click', () => {
+                            if (!resetPasswordUserId) {
+                                alert('未选择用户');
+                                return;
+                            }
+
+                            const oldPassword = document.getElementById('old-password').value;
+                            const newPassword = document.getElementById('new-password').value;
+                            const confirmPassword = document.getElementById('confirm-password').value;
+
+                            // 验证旧密码
+                            if (!oldPassword) {
+                                alert('请输入原密码');
+                                return;
+                            }
+
+                            // 验证新密码
+                            if (!newPassword) {
+                                alert('请输入新密码');
+                                return;
+                            }
+
+                            if (newPassword.length < 6) {
+                                alert('新密码长度至少6位');
+                                return;
+                            }
+                            // // 验证密码复杂度：必须包含字母和数字
+                            // if (!/[a-zA-Z]/.test(newPassword) || !/[0-9]/.test(newPassword)) {
+                            //     alert('新密码必须包含字母和数字');
+                            //     return;
+                            // }
+                            // 验证确认密码
+                            if (!confirmPassword) {
+                                alert('请确认新密码');
+                                return;
+                            }
+
+                            if (newPassword !== confirmPassword) {
+                                alert('两次输入的新密码不一致');
+                                return;
+                            }
+
+                            resetPassword(resetPasswordUserId, oldPassword, newPassword).then(success => {
+                                if (success) {
+                                    passwordModal.style.display = 'none';
+                                    // 清空密码输入框
+                                    document.getElementById('old-password').value = '';
+                                    document.getElementById('new-password').value = '';
+                                    document.getElementById('confirm-password').value = '';
+                                }
+                            });
+                        });
+
+                        // 模态框关闭按钮
+                        document.querySelectorAll('.close-btn').forEach(btn => {
+                            btn.addEventListener('click', (e) => {
+                                const modal = e.target.closest('.modal');
+                                if (modal) modal.style.display = 'none';
+                            });
+                        });
+
+                        const statusModalCloseBtn = document.getElementById('factory-reset-status-close');
+                        if (statusModalCloseBtn) {
+                            statusModalCloseBtn.addEventListener('click', () => {
+                                document.getElementById('factory-reset-status-modal').style.display = 'none';
+                            });
+                        }
+
+                        // 模态框取消按钮
+                        document.getElementById('modal-cancel').addEventListener('click', () => {
+                            userModal.style.display = 'none';
+                        });
+
+                        // 查看模态框关闭按钮
+                        document.getElementById('view-close').addEventListener('click', () => {
+                            viewModal.style.display = 'none';
+                        });
+
+                        document.getElementById('password-cancel').addEventListener('click', () => {
+                            passwordModal.style.display = 'none';
+                            document.getElementById('old-password').value = '';
+                            document.getElementById('new-password').value = '';
+                            document.getElementById('confirm-password').value = '';
+                            resetPasswordUserId = null;
+                            resetPasswordUsername = null;
+                        });
+
+                        // 注释掉重复的事件监听器，避免冲突
+                        // 此处的事件监听器与前面1524行的事件监听器重复，导致事件冲突
+                        /*
+                        document.getElementById('password-submit').addEventListener('click', () => {
+                            const oldPassword = document.getElementById('old-password').value;
+                            const newPassword = document.getElementById('new-password').value;
+                            const confirmPassword = document.getElementById('confirm-password').value;
+    
+                            if (!oldPassword) {
+                                alert('原密码不能为空');
+                                return;
+                            }
+    
+                            if (oldPassword !== '123456') { // 假设原密码是123456
+                                alert('原密码输入错误');
+                                return;
+                            }
+                        */
+
+                        /*
+                            if (!newPassword) {
+                                alert('新密码不能为空');
+                                return;
+                            }
+    
+                            if (newPassword.length < 8) {
+                                alert('新密码长度至少8位');
+                                return;
+                            }
+    
+                            if (newPassword !== confirmPassword) {
+                                alert('两次输入的新密码不一致');
+                        */
+                        /*
+                                return;
+                            }
+    
+                            alert('密码重置成功');
+                            passwordModal.style.display = 'none';
+                        });
+                        */
+                        renderUserList();
+                    });
+
+
+                </script>
+
+                <script>
+
+                    // 更新当前时间
+                    function updateCurrentTime() {
+                        const now = new Date();
+                        const year = now.getFullYear();
+                        const month = String(now.getMonth() + 1).padStart(2, '0');
+                        const day = String(now.getDate()).padStart(2, '0');
+                        const hours = String(now.getHours()).padStart(2, '0');
+                        const minutes = String(now.getMinutes()).padStart(2, '0');
+                        const seconds = String(now.getSeconds()).padStart(2, '0');
+
+                        document.getElementById('current-time').textContent =
+                            `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+                    }
+
+                    // 更新系统运行时间
+                    function updateSystemUptime() {
+                        const uptimeElement = document.getElementById('system-uptime');
+                        if (uptimeElement) {
+                            const parts = uptimeElement.textContent.split(' ');
+                            let days = parseInt(parts[0]);
+                            let [hours, minutes, seconds] = parts[2].split(':').map(Number);
+
+                            seconds++;
+                            if (seconds >= 60) {
+                                seconds = 0;
+                                minutes++;
+                            }
+                            if (minutes >= 60) {
+                                minutes = 0;
+                                hours++;
+                            }
+                            if (hours >= 24) {
+                                hours = 0;
+                                days++;
+                            }
+
+                            uptimeElement.textContent = `${days}天 ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                        }
+                    }
+
+                    // 初始更新时间
+                    updateCurrentTime();
+
+                    // 每秒更新一次时间
+                    setInterval(updateCurrentTime, 1000);
+                    setInterval(updateSystemUptime, 1000);
+
+
+
+                    // 维护模式开关
+                    const maintenanceSwitch = document.getElementById('maintenanceMode');
+                    if (maintenanceSwitch) {
+                        maintenanceSwitch.addEventListener('change', function () {
+                            if (this.checked) {
+                                alert('维护模式已开启，用户将无法访问系统');
+                            } else {
+                                alert('维护模式已关闭，系统恢复正常访问');
+                            }
+                        });
+                    } else {
+                        console.log('维护模式开关元素未找到，跳过绑定');
+                    }
+
+
+
+                    // 检查系统更新
+                    function checkForUpdates() {
+                        showUploadResult('正在检查系统更新...', 'info');
+
+                        // 模拟检查更新的请求
+                        setTimeout(() => {
+                            showUploadResult('当前已是最新版本 v2.3.1', 'success');
+                        }, 2000);
+                    }
+
+
+                </script>
+
+                <script>
+                    // 根据用户角色控制导航栏显示
+                    function setupNavigation() {
+                        // 获取用户角色
+                        const userRole = localStorage.getItem('userRole') || 'user';
+                        console.log('获取到的角色:', userRole);
+                        console.log('角色类型:', typeof userRole);
+                        console.log('角色长度:', userRole.length);
+                        console.log('角色字符编码:', Array.from(userRole).map(c => c.charCodeAt(0)));
+
+                        // 根据角色控制导航栏显示
+                        const navItems = document.querySelectorAll('.top-nav .nav-item');
+
+                        // 设置不同角色可见的导航项
+                        if (userRole === 'admin') {
+                            // 管理员可以看到所有导航项
+                            console.log('管理员角色：显示所有导航项');
+                        } else if (userRole === 'operator') {
+                            // 操作员可以看到首页、配置管理和告警管理
+                            console.log('操作员角色：隐藏审计和管理导航项');
+                            const auditLink = document.querySelector('a[href="audit.html"]');
+                            const adminLink = document.querySelector('a[href="admin.html"]');
+                            if (auditLink) auditLink.style.display = 'none';
+                            if (adminLink) adminLink.style.display = 'none';
+                        }
+                        else if (userRole === 'auditor') {
+                            console.log('审计员角色：隐藏配置、告警和管理导航项');
+                            const configLink = document.querySelector('a[href="config.html"]');
+                            const alertLink = document.querySelector('a[href="alert.html"]');
+                            const adminLink = document.querySelector('a[href="admin.html"]');
+                            if (configLink) configLink.style.display = 'none';
+                            if (alertLink) alertLink.style.display = 'none';
+                            if (adminLink) adminLink.style.display = 'none';
+                        }
+                        else {
+                            // 普通用户只能看到首页和告警管理
+                            console.log('普通用户角色');
+                            const configLink = document.querySelector('a[href="config.html"]');
+                            const auditLink = document.querySelector('a[href="audit.html"]');
+                            const adminLink = document.querySelector('a[href="admin.html"]');
+                            if (configLink) configLink.style.display = 'none';
+                            if (auditLink) auditLink.style.display = 'none';
+                            if (adminLink) adminLink.style.display = 'none';
+                        }
+
+                        // 更新用户信息显示
+                        const userInfoElement = document.querySelector('.user-info');
+                        const userInfoSpan = document.getElementById('user-info-span');
+                        if (userInfoElement && userInfoSpan) {
+                            // 将英文角色名转换为中文
+                            let roleText = '';
+                            switch (userRole) {
+                                case 'admin': roleText = '系统管理员'; break;
+                                case 'operator': roleText = '安全操作员'; break;
+                                case 'auditor': roleText = '安全审计员'; break;
+                                default: roleText = '普通用户';
+                            }
+                            const username = localStorage.getItem('username') || '';
+                            // 更新span标签内容
+                            userInfoSpan.textContent = `${roleText} ${username ? '(' + username + ')' : ''}`;
+                            console.log('更新用户信息:', roleText, username); // 添加调试输出
+                        }
+
+                        // 隐藏普通用户的所有内容
+                        hideAllContentForNormalUser();
+                    }
+
+                    function showDebugInfo(debugMessages) {
+                        // 创建调试信息弹窗
+                        const debugModal = document.createElement('div');
+                        debugModal.style.position = 'fixed';
+                        debugModal.style.top = '50%';
+                        debugModal.style.left = '50%';
+                        debugModal.style.transform = 'translate(-50%, -50%)';
+                        debugModal.style.backgroundColor = 'white';
+                        debugModal.style.padding = '20px';
+                        debugModal.style.borderRadius = '10px';
+                        debugModal.style.boxShadow = '0 0 20px rgba(0, 0, 0, 0.3)';
+                        debugModal.style.zIndex = '1000';
+                        debugModal.style.maxWidth = '80%';
+                        debugModal.style.maxHeight = '80%';
+                        debugModal.style.overflow = 'auto';
+
+                        // 创建标题
+                        const title = document.createElement('h3');
+                        title.textContent = '调试信息';
+                        title.style.marginTop = '0';
+                        title.style.color = '#2c3e50';
+                        debugModal.appendChild(title);
+
+                        // 创建调试信息列表
+                        const list = document.createElement('ul');
+                        list.style.paddingLeft = '20px';
+
+                        debugMessages.forEach(message => {
+                            const item = document.createElement('li');
+                            item.textContent = message;
+                            item.style.marginBottom = '8px';
+                            item.style.fontFamily = 'monospace';
+                            item.style.fontSize = '14px';
+                            list.appendChild(item);
+                        });
+
+                        debugModal.appendChild(list);
+
+                        // 创建关闭按钮
+                        const closeButton = document.createElement('button');
+                        closeButton.textContent = '关闭';
+                        closeButton.style.marginTop = '15px';
+                        closeButton.style.padding = '8px 16px';
+                        closeButton.style.backgroundColor = '#3498db';
+                        closeButton.style.color = 'white';
+                        closeButton.style.border = 'none';
+                        closeButton.style.borderRadius = '4px';
+                        closeButton.style.cursor = 'pointer';
+
+                        closeButton.onclick = function () {
+                            document.body.removeChild(debugModal);
+                            document.body.removeChild(overlay);
+                        };
+
+                        debugModal.appendChild(closeButton);
+
+                        // 创建遮罩层
+                        const overlay = document.createElement('div');
+                        overlay.style.position = 'fixed';
+                        overlay.style.top = '0';
+                        overlay.style.left = '0';
+                        overlay.style.width = '100%';
+                        overlay.style.height = '100%';
+                        overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+                        overlay.style.zIndex = '999';
+
+                        // 添加到文档
+                        document.body.appendChild(overlay);
+                        document.body.appendChild(debugModal);
+                    }
+
+
+                </script>
+               
+				
+ <script>
+ 
+    // 恢复出厂设置按钮
+    document.getElementById('factory-reset-btn').addEventListener('click', () => {
+        document.getElementById('factory-reset-modal').style.display = 'flex';
+    });
+
+    // 恢复出厂设置模态框 - 取消按钮
+    document.getElementById('factory-reset-cancel').addEventListener('click', () => {
+        document.getElementById('factory-reset-modal').style.display = 'none';
+    });
+
+ </script>
+
+ <script>
+    // 配置导入导出功能
+    let selectedImportPath = '';
+    let selectedExportPath = '';
+
+    // 打开导入模态框
+    document.getElementById('import-btn').addEventListener('click', function() {
+        openModal('import-modal');
+        checkUSBStatus('import');
+    });
+
+    // 打开导出模态框
+    document.getElementById('export-btn').addEventListener('click', function() {
+        openModal('export-modal');
+        checkUSBStatus('export');
+    });
+
+    // 关闭模态框
+    document.getElementById('import-cancel-btn').addEventListener('click', function() {
+        closeModal('import-modal');
+    });
+
+    document.getElementById('export-cancel-btn').addEventListener('click', function() {
+        closeModal('export-modal');
+    });
+
+    // 检查U盘状态
+    function checkUSBStatus(type) {
+        const statusElement = document.getElementById(type + '-usb-status');
+        const fileTreeElement = document.getElementById(type + '-file-tree');
+        const startButton = document.getElementById(type + '-start-btn');
+        const resultElement = document.getElementById(type + '-result');
+        
+        statusElement.innerHTML = '<div style="color: #007bff;">正在检查U盘状态...</div>';
+        fileTreeElement.style.display = 'none';
+        startButton.disabled = true;
+        resultElement.innerHTML = '';
+
+        // 调用CGI检查U盘状态
+        fetch('/cgi-bin/softconfig.cgi', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                action: 'check_usb'
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.result === 'success') {
+                if (data.usb_mounted) {
+                    statusElement.innerHTML = '<div style="color: #28a745;">✓ U盘已插入</div>';
+					if(type==='import') {
+                        // 导入：从U盘选择文件
+                        loadFileTree(type, '/mnt/usb/sda');
+                    } else {
+                        // 导出：直接启用导出按钮，不需要文件树
+                        startButton.disabled = false;
+                    }
+                } else {
+                    statusElement.innerHTML = '<div style="color: #dc3545;">✗ 未检测到U盘，请插入U盘后重试</div>';
+                }
+            } else {
+                statusElement.innerHTML = '<div style="color: #dc3545;">检查U盘状态失败: ' + data.message + '</div>';
+            }
+        })
+        .catch(error => {
+            statusElement.innerHTML = '<div style="color: #dc3545;">检查U盘状态出错: ' + error.message + '</div>';
+        });
+    }
+
+    // 加载文件树
+    function loadFileTree(type, path) {
+        const fileTreeElement = document.getElementById(type + '-file-tree');
+        const startButton = document.getElementById(type + '-start-btn');
+        
+        fileTreeElement.innerHTML = '<div>正在加载文件列表...</div>';
+        fileTreeElement.style.display = 'block';
+
+        fetch('/cgi-bin/softconfig.cgi', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                action: 'list_files',
+                path: path
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+			 
+            if (data.result === 'success') {
+                fileTreeElement.innerHTML = '';
+                const tree = buildFileTree(data.files, type, path);
+                fileTreeElement.appendChild(tree);
+                startButton.disabled = false;
+            } else {
+                fileTreeElement.innerHTML = '<div style="color: #dc3545;">加载文件列表失败: ' + data.message + '</div>';
+            }
+        })
+        .catch(error => {
+            fileTreeElement.innerHTML = '<div style="color: #dc3545;">加载文件列表出错: ' + error.message + '</div>';
+        });
+    }
+
+    // 构建文件树
+    function buildFileTree(files, type, currentPath) {
+        const container = document.createElement('div');
+        
+        if (files.length === 0) {
+            const emptyMsg = document.createElement('div');
+            emptyMsg.className = 'empty';
+            emptyMsg.textContent = '目录为空';
+            container.appendChild(emptyMsg);
+            return container;
+        }
+
+        const ul = document.createElement('ul');
+        ul.style.listStyleType = 'none';
+        ul.style.paddingLeft = '20px';
+        
+        files.forEach(item => {
+            // 如果是文件但不是JSON格式，直接跳过，不创建任何元素
+            if (item.type === 'file' && !item.name.toLowerCase().endsWith('.json')) {
+                return; // 跳过非JSON文件
+            }
+            
+            const li = document.createElement('li');
+            li.style.marginBottom = '5px';
+            
+            if (item.type === 'directory') {
+                const folderDiv = document.createElement('div');
+                folderDiv.className = 'folder';
+                folderDiv.style.cursor = 'pointer';
+                folderDiv.style.padding = '5px';
+                folderDiv.style.borderRadius = '3px';
+                
+                const expandIcon = document.createElement('span');
+                expandIcon.className = 'expand-icon';
+                expandIcon.textContent = '▶';
+                expandIcon.style.marginRight = '5px';
+                expandIcon.onclick = function(e) {
+                    e.stopPropagation();
+                    const wasExpanded = li.classList.contains('expanded');
+                    
+                    if (wasExpanded) {
+                        // 折叠
+                        li.classList.remove('expanded');
+                        expandIcon.textContent = '▶';
+                        const childUl = li.querySelector('ul');
+                        if (childUl) {
+                            childUl.style.display = 'none';
+                        }
+                    } else {
+                        // 展开
+                        li.classList.add('expanded');
+                        expandIcon.textContent = '▼';
+                        let childUl = li.querySelector('ul');
+                        
+                        if (!childUl) {
+                            // 加载子目录
+                            loadSubDirectory(item.path, li, type);
+                        } else {
+                            childUl.style.display = 'block';
+                        }
+                    }
+                };
+                
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = item.name;
+                nameSpan.onclick = function() {
+                    // 选择目录
+                    clearSelection(type);
+                    li.classList.add('selected');
+                    folderDiv.style.backgroundColor = '#e3f2fd';
+                    if (type === 'import') {
+                        selectedImportPath = item.path;
+                    } else {
+                        selectedExportPath = item.path;
+                    }
+                    updateStartButton(type);
+                };
+                
+                folderDiv.appendChild(expandIcon);
+                folderDiv.appendChild(nameSpan);
+                li.appendChild(folderDiv);
+                
+                // 添加空的子目录容器
+                const childUl = document.createElement('ul');
+                childUl.style.display = 'none';
+                childUl.style.listStyleType = 'none';
+                childUl.style.paddingLeft = '20px';
+                li.appendChild(childUl);
+                
+            } else {
+                // 处理JSON文件（因为非JSON文件已经在前面被过滤掉了）
+                const fileDiv = document.createElement('div');
+                fileDiv.className = 'file';
+                fileDiv.style.cursor = 'pointer';
+                fileDiv.style.padding = '5px';
+                fileDiv.style.borderRadius = '3px';
+                fileDiv.innerHTML = '📄 ' + item.name;
+                fileDiv.onclick = function() {
+                    // 选择文件
+                    clearSelection(type);
+                    li.classList.add('selected');
+                    fileDiv.style.backgroundColor = '#e3f2fd';
+                    if (type === 'import') {
+                        selectedImportPath = item.path;
+                    } else {
+                        selectedExportPath = item.path;
+                    }
+                    updateStartButton(type);
+                };
+                li.appendChild(fileDiv);
+            }
+            
+            ul.appendChild(li);
+        });
+        
+        container.appendChild(ul);
+        return container;
+    }
+
+    // 加载子目录
+    function loadSubDirectory(path, parentLi, type) {
+        const childUl = parentLi.querySelector('ul');
+        childUl.innerHTML = '<li><div class="empty">加载中...</div></li>';
+        
+        fetch('/cgi-bin/softconfig.cgi', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                action: 'list_files',
+                path: path
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.result === 'success') {
+                childUl.innerHTML = '';
+                const subTree = buildFileTree(data.files, type, path);
+                childUl.appendChild(subTree);
+            } else {
+                childUl.innerHTML = '<li><div class="empty">加载失败</div></li>';
+            }
+        })
+        .catch(error => {
+            childUl.innerHTML = '<li><div class="empty">加载出错</div></li>';
+        });
+    }
+
+    // 清除选择
+    function clearSelection(type) {
+        const fileTree = document.getElementById(type + '-file-tree');
+        fileTree.querySelectorAll('.selected').forEach(item => {
+            item.classList.remove('selected');
+            const div = item.querySelector('div');
+            if (div) {
+                div.style.backgroundColor = '';
+            }
+        });
+        
+        if (type === 'import') {
+            selectedImportPath = '';
+        } else {
+            selectedExportPath = '';
+        }
+        
+        updateStartButton(type);
+    }
+
+    // 更新开始按钮状态
+    function updateStartButton(type) {
+        const startButton = document.getElementById(type + '-start-btn');
+        if (type === 'import') {
+            startButton.disabled = !selectedImportPath;
+        } else {
+            // 导出按钮始终启用（在USB检测成功后）
+            // startButton.disabled = false; // 由checkUSBStatus控制
+        }
+    }
+
+    // 验证JSON文件格式
+    function validateJsonFile(filePath) {
+        return new Promise((resolve, reject) => {
+            // 首先检查文件扩展名
+            if (!filePath.toLowerCase().endsWith('.json')) {
+                reject('文件必须是JSON格式');
+                return;
+            }
+            
+            // 通过后端验证JSON文件内容
+            fetch('/cgi-bin/softconfig.cgi', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    action: 'validate_json',
+                    file_path: filePath
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result === 'success') {
+                    resolve();
+                } else {
+                    reject(data.message || '无效的JSON文件');
+                }
+            })
+            .catch(error => {
+                reject('验证JSON文件时出错: ' + error.message);
+            });
+        });
+    }
+
+    // 开始导入
+    document.getElementById('import-start-btn').addEventListener('click', function() {
+        if (!selectedImportPath) {
+            alert('请选择要导入的文件或目录');
+            return;
+        }
+        
+        // 验证JSON文件格式
+        validateJsonFile(selectedImportPath)
+            .then(() => {
+                importConfig();
+            })
+            .catch(error => {
+                alert('文件格式验证失败: ' + error);
+            });
+    });
+
+    // 开始导出
+    document.getElementById('export-start-btn').addEventListener('click', function() {
+        exportConfig();
+    });
+
+    // 导入配置
+                    function importConfig() {
+                        const progressWrap = document.getElementById('import-progress');
+                        const progressBar = document.getElementById('import-progress-bar');
+                        const resultEl = document.getElementById('import-result');
+                        const startButton = document.getElementById('import-start-btn');
+        
+        progressWrap.style.display = 'block';
+        progressBar.style.width = '0%';
+        progressBar.textContent = '0%';
+        resultEl.innerHTML = '<div style="color: #007bff;">开始导入配置...</div>';
+        startButton.disabled = true;
+
+        fetch('/cgi-bin/softconfig.cgi', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                action: 'import',
+                source_path: selectedImportPath
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+             
+            if (data.result === 'success') {
+                progressBar.style.width = '100%';
+                progressBar.textContent = '100%';
+                resultEl.innerHTML = '<div style="color: #28a745;">✓ 配置导入完成</div>';
+                // 记录平台日志：配置导入成功
+                fetch('/cgi-bin/F_writelog.cgi', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        command: 'write_log',
+                        username: localStorage.getItem('username') || 'unknown',
+                        device_type: 'ISM',
+                        module: 'operation',
+                        log_type: 'OPERLOG(1)',
+                        content: `配置导入完成: ${selectedImportPath}`,
+                        result: 'success',
+                        pri: 10
+                    })
+                });
+                setTimeout(() => {
+                    closeModal('import-modal');
+                }, 2000);
+            } else {
+                resultEl.innerHTML = '<div style="color: #dc3545;">✗ 导入失败: ' + data.message + '</div>';
+                startButton.disabled = false;
+                // 记录平台日志：配置导入失败
+                fetch('/cgi-bin/F_writelog.cgi', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        command: 'write_log',
+                        username: localStorage.getItem('username') || 'unknown',
+                        device_type: 'ISM',
+                        module: 'system_config',
+                        log_type: 'OPERLOG(1)',
+                        content: `配置导入失败: ${selectedImportPath}, 错误: ${data.message}`,
+                        result: 'failure',
+                        pri: 10
+                    })
+                });
+            }
+        })
+        .catch(error => {
+            resultEl.innerHTML = '<div style="color: #dc3545;">✗ 导入出错: ' + error.message + '</div>';
+            startButton.disabled = false;
+            // 记录平台日志：配置导入异常
+            fetch('/cgi-bin/F_writelog.cgi', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    command: 'write_log',
+                    username: localStorage.getItem('username') || 'unknown',
+                    device_type: 'ISM',
+                    module: 'system_config',
+                    log_type: 'OPERLOG(1)',
+                    content: `配置导入异常: ${error.message}`,
+                    result: 'failure',
+                    pri: 10
+                })
+            });
+        });
+    }
+
+    // 导出配置
+    function exportConfig() {
+        const progressWrap = document.getElementById('export-progress');
+        const progressBar = document.getElementById('export-progress-bar');
+        const resultEl = document.getElementById('export-result');
+        const startButton = document.getElementById('export-start-btn');
+        
+        progressWrap.style.display = 'block';
+        progressBar.style.width = '0%';
+        progressBar.textContent = '导出进度 0%';
+        resultEl.innerHTML = '<div style="color: #007bff;">开始导出主配置文件...</div>';
+        startButton.disabled = true;
+
+        fetch('/cgi-bin/softconfig.cgi', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                action: 'export',
+                target_path: '/mnt/usb/sda'
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.result === 'success') {
+                progressBar.style.width = '100%';
+                progressBar.textContent = '导出进度 100%';
+                resultEl.innerHTML = '<div style="color: #28a745;">✓ 主配置文件导出完成</div>';
+                // 记录平台日志：配置导出成功
+                fetch('/cgi-bin/F_writelog.cgi', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        command: 'write_log',
+                        username: localStorage.getItem('username') || 'unknown',
+                        device_type: 'ISM',
+                        module: 'operation',
+                        log_type: 'OPERLOG(1)',
+                        content: `主配置文件导出完成: /mnt/usb/sda/master_config.json`,
+                        result: 'success',
+                        pri: 10
+                    })
+                });
+                setTimeout(() => {
+                    closeModal('export-modal');
+                }, 2000);
+            } else {
+                resultEl.innerHTML = '<div style="color: #dc3545;">✗ 导出失败: ' + data.message + '</div>';
+                startButton.disabled = false;
+                // 记录平台日志：配置导出失败
+                fetch('/cgi-bin/F_writelog.cgi', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        command: 'write_log',
+                        username: localStorage.getItem('username') || 'unknown',
+                        device_type: 'ISM',
+                        module: 'operation',
+                        log_type: 'OPERLOG(1)',
+                        content: `主配置文件导出失败: /mnt/usb/sda/master_config.json, 错误: ${data.message}`,
+                        result: 'failure',
+                        pri: 10
+                    })
+                });
+            }
+        })
+        .catch(error => {
+            resultEl.innerHTML = '<div style="color: #dc3545;">✗ 导出出错: ' + error.message + '</div>';
+            startButton.disabled = false;
+            // 记录平台日志：配置导出异常
+            fetch('/cgi-bin/F_writelog.cgi', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    command: 'write_log',
+                    username: localStorage.getItem('username') || 'unknown',
+                    device_type: 'ISM',
+                    module: 'operation',
+                    log_type: 'OPERLOG(1)',
+                    content: `配置导出异常: ${error.message}`,
+                    result: 'failure',
+                    pri: 10
+                })
+            });
+        });
+    }
+
+    // 打开模态框
+    function openModal(modalId) {
+        document.getElementById(modalId).style.display = 'flex';
+    }
+
+    // 关闭模态框
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = 'none';
+        // 重置状态
+        selectedImportPath = '';
+        selectedExportPath = '';
+        
+        // 重置进度条和结果
+        const progressWrap = document.getElementById(modalId.replace('modal', 'progress'));
+        const resultEl = document.getElementById(modalId.replace('modal', 'result'));
+        if (progressWrap) progressWrap.style.display = 'none';
+        if (resultEl) resultEl.innerHTML = '';
+        
+        // 重新启用开始按钮
+        const startButton = document.getElementById(modalId.replace('modal', 'start-btn'));
+        if (startButton) startButton.disabled = true;
+    }
+
+    // 隐藏普通用户的所有内容（与其他页面一致）
+    function hideAllContentForNormalUser() {
+        const userRole = localStorage.getItem('userRole') || 'user';
+        if (userRole === 'user') {
+            const body = document.body;
+            body.innerHTML = `
+                <div style="display: flex; justify-content: center; align-items: center; height: 100vh; background: #f5f5f5;">
+                    <div style="text-align: center; padding: 40px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                        <h2 style="color: #666; margin-bottom: 20px;">提示</h2>
+                        <p style="color: #999; margin-bottom: 30px;">请登录账号</p>
+                        <button onclick="location.href='index.html'" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                            返回登录页面
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    // 页面加载时初始化导航
+    document.addEventListener('DOMContentLoaded', function() {
+        setupNavigation();
+        setupLogrotateEventListeners();
+    });
+
+    window.addEventListener('load', function() {
+        setupNavigation();
+        loadLogrotateConfig();
+    });
+
+    // 加载日志轮转配置
+    function loadLogrotateConfig() {
+        fetch('/cgi-bin/logrotate_config.cgi', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                action: 'get'
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log('[loadLogrotateConfig] 返回数据:', data);
+            if (data.success == 1 || data.success === true) {
+                document.getElementById('logrotate-count').value = data.rotate_count || 8;
+                document.getElementById('logrotate-frequency').value = data.rotate_frequency || 'weekly';
+            } else {
+                // 即使 success 不为 1，也给默认值，避免空白
+                document.getElementById('logrotate-count').value = 8;
+                document.getElementById('logrotate-frequency').value = 'weekly';
+                console.warn('[loadLogrotateConfig] success != 1，使用默认值');
+            }
+        })
+        .catch(error => {
+            console.error('加载日志轮转配置失败:', error);
+            // 网络异常时也填默认值
+            document.getElementById('logrotate-count').value = 8;
+            document.getElementById('logrotate-frequency').value = 'weekly';
+        });
+    }
+
+    // 设置日志轮转事件监听器
+    function setupLogrotateEventListeners() {
+        const saveButton = document.getElementById('save-logrotate-config');
+        const statusSpan = document.getElementById('logrotate-save-status');
+
+        saveButton.addEventListener('click', function() {
+            const rotateCount = parseInt(document.getElementById('logrotate-count').value);
+            const rotateFrequency = document.getElementById('logrotate-frequency').value;
+
+            if (rotateCount < 1 || rotateCount > 52) {
+                showStatus(statusSpan, '保留文件数量必须在1-52之间', 'error');
+                return;
+            }
+
+            saveButton.disabled = true;
+            showStatus(statusSpan, '保存中...', 'loading');
+
+            fetch('/cgi-bin/logrotate_config.cgi', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    action: 'save',
+                    rotate_count: rotateCount,
+                    rotate_frequency: rotateFrequency
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success == 1 || data.success === true || data.result === 'success') {
+                    showStatus(statusSpan, '保存成功', 'success');
+                    // 记录平台日志：日志轮转配置保存成功
+                    fetch('/cgi-bin/F_writelog.cgi', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            command: 'write_log',
+                            username: localStorage.getItem('username') || 'unknown',
+                            device_type: 'ISM',
+                            module: 'system_config',
+                            log_type: 'OPERLOG(1)',
+                            content: `日志告警存储周期设置已更新: 保留${rotateCount}个文件, 轮转频率${rotateFrequency}`,
+                            result: 'success',
+                            pri: 10
+                        })
+                    });
+                } else {
+                    showStatus(statusSpan, '保存失败: ' + data.message, 'error');
+                }
+            })
+            .catch(error => {
+                showStatus(statusSpan, '保存出错: ' + error.message, 'error');
+                console.error('保存日志轮转配置失败:', error);
+            })
+            .finally(() => {
+                setTimeout(() => {
+                    statusSpan.style.display = 'none';
+                    saveButton.disabled = false;
+                }, 3000);
+            });
+        });
+    }
+
+    // 显示状态信息
+    function showStatus(element, message, type) {
+        element.textContent = message;
+        element.style.display = 'inline';
+        element.style.marginLeft = '10px';
+        
+        if (type === 'success') {
+            element.style.color = '#28a745';
+        } else if (type === 'error') {
+            element.style.color = '#dc3545';
+        } else if (type === 'loading') {
+            element.style.color = '#007bff';
+        }
+    }
+</script>
+
+</body>
+
+</html>
